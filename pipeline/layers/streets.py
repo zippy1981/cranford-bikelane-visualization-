@@ -208,6 +208,28 @@ def parks(**opts) -> gpd.GeoDataFrame:
     )
 
 
+def town_parks(parcels: gpd.GeoDataFrame, got) -> gpd.GeoDataFrame:
+    """Town parks listed in pois.yaml that OSM has no outline for, drawn from the state's parcels."""
+    rows = []
+    for spec in load("pois")["town_parks_from_state"]:
+        own = parcels[
+            (parcels["FEE_SIMPLE_NAME"] == spec["state_name"])
+            & (parcels["MUNICIPALITY"] == spec["municipality"])
+        ]
+        if len(own):
+            rows.append({"name": spec["name"], "class": "park", "geometry": own.union_all()})
+    if not rows:
+        return parcels[:0][["geometry"]].to_crs(CRS)
+    return stamp(
+        gpd.GeoDataFrame(rows, crs=METRIC).to_crs(CRS),
+        "parks",
+        source="NJDEP State, Local and Nonprofit Open Space",
+        source_url=got.meta["url"],
+        retrieved_at=got.retrieved_at,
+        notes="Municipal parkland parcels. OpenStreetMap marks the park with a point only",
+    ).assign(county_park=False)
+
+
 def check_parks_against_openspace(
     park_layer: gpd.GeoDataFrame, **opts
 ) -> tuple[gpd.GeoDataFrame, pd.DataFrame | None, list[dict]]:
@@ -259,7 +281,8 @@ def check_parks_against_openspace(
         notes="County parkland parcels that OpenStreetMap does not map as a park",
     )
     extra["county_park"] = True
-    joined = pd.concat([out, extra], ignore_index=True)
+    town = town_parks(parcels, got)
+    joined = pd.concat([out, extra, town], ignore_index=True)
     joined["feature_id"] = [f"parks-{i:05d}" for i in range(len(joined))]
     table = pd.DataFrame(
         {"name": out["name"], "share_in_njdep": share.round(2), "share_county_run": county_share.round(2)}

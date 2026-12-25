@@ -3,12 +3,15 @@
 import json
 
 import geopandas as gpd
+import pandas as pd
 import pytest
 import shapely
 
-from pipeline import validate
+from pipeline import cache, validate
 from pipeline.config import BOUNDS, CRS, METRIC, PROCESSED, load
+from pipeline.layers import bike, places
 from pipeline.provenance import LAYER_INFO, read
+from pipeline.sources import remote
 
 # From the project brief: requests out of 32 responses.
 BRIEF = {
@@ -77,6 +80,83 @@ def test_fatalities_never_name_anyone_and_need_a_second_source():
         assert (layer["second_source"].fillna("") != "").all()
         # News pages give names, so none are linked.
         assert not layer["second_source"].str.contains("http").any()
+
+
+def test_newer_deaths_sit_where_the_police_put_them():
+    deaths = read("cyclist_fatalities").set_index("date").to_crs(METRIC)
+    streets = read("streets").to_crs(METRIC)
+    spots = {
+        "2025-08-04": ("Westfield", "North Avenue West", "Edgewood Avenue"),
+        "2026-08-06": ("Mountainside", "New Providence Road", ""),
+    }
+    for date, (town, *names) in spots.items():
+        for name in filter(None, names):
+            street = streets[(streets["name"] == name) & (streets["town"] == town)]
+            assert street.distance(deaths.loc[date, "geometry"]).min() < 20, name
+
+
+def test_state_police_list_is_read_without_losing_or_adding_deaths(tmp_path):
+    crash = (
+        "<ACCIDENT DATE='08/04/2025'><LOCATION>County 610  MP 2</LOCATION><FATAL_B>{}</FATAL_B></ACCIDENT>"
+    )
+    towns = f"<MUNICIPALITY MNAME='ROSELLE PARK BORO'>{crash.format(1)}{crash.format(0)}</MUNICIPALITY>"
+    path = tmp_path / "list.xml"
+    path.write_text(f"<S><COUNTY CNAME='Union'>{towns}</COUNTY><COUNTY CNAME='Salem'/></S>")
+    found = remote.njsp_cyclist_deaths(cache.Cached(path, {}))
+    assert found.to_dict("records") == [
+        {"date": "2025-08-04", "county": "Union", "town": "Roselle Park", "road": "County 610 MP 2"}
+    ]
+
+
+def test_a_death_without_a_second_source_is_listed_but_not_drawn():
+    police = pd.DataFrame(
+        [
+            ["2025-01-02", "Union", "Cranford", "Elm St", "", ""],
+            ["2025-01-02", "Hunterdon", "Union", "", "", ""],
+        ],
+        columns=["date", "county", "town", "road", "source_url", "retrieved_at"],
+    )
+    layer, listing, issues = bike.newer_fatalities(police, None, read("towns"), None)
+    assert layer.empty and len(listing) == len(issues) == 1
+
+
+def test_neighbouring_services_are_not_duplicates():
+    names = set(read("poi_municipal")["name"])
+    assert {"Cranford Fire Department", "Cranford Police Department"} <= names
+    at = gpd.GeoSeries([shapely.Point(-74.30, 40.65)] * 3, crs=CRS)
+    twins = gpd.GeoDataFrame(
+        {
+            "name": ["Elm Police Department", "Elm Fire Department", "Elm Fire Department HQ"],
+            "confidence": [0.9, 0.9, 0.8],
+            "address_key": "",
+        },
+        geometry=at,
+    )
+    assert sorted(places.dedupe(twins)["name"]) == ["Elm Fire Department", "Elm Police Department"]
+
+
+def test_listing_backed_by_osm_is_not_moved_to_a_far_address_point():
+    food = read("poi_food").to_crs(METRIC)
+    osm = gpd.GeoSeries([shapely.Point(-74.3078482, 40.6542226)], crs=CRS).to_crs(METRIC).iloc[0]
+    assert food[food["name"] == "Dunkin'"].distance(osm).min() < 20
+
+
+def test_places_of_the_old_map_are_back():
+    for layer, name in {
+        "poi_schools": "Union College",
+        "poi_municipal": "Cranford Community Center",
+        "poi_local": "Children's Specialized Hospital",
+        "poi_shopping": "Clark Commons",
+        "poi_worship": "St Michael's Church",
+    }.items():
+        assert name in set(read(layer)["name"]), name
+
+
+def test_road_checklist_offers_the_locust_of_the_old_map():
+    offered = load("survey_roads")["highlight_shortlist"]
+    streets = read("streets")
+    towns = {n: set(streets.loc[streets["name"] == n, "town"]) for n in offered}
+    assert {"Roselle", "Roselle Park"} <= towns["Locust Street"] and "Locust Avenue" not in offered
 
 
 def test_county_corridors_match_their_mileposts():

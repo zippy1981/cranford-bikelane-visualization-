@@ -2,8 +2,8 @@
 
 ## Unreleased: first version of the rebuilt map
 
-What differs from the old hand-built map, based on the project brief. The old files are not in `inputs/` yet. Once they
-are, `uv run pipeline diff` writes a feature by feature comparison to `docs/old_map_diff.md`.
+What differs from the old hand-built map. The feature by feature comparison is in `docs/old_map_diff.md`: of 159 old
+features, 142 match, 10 moved and 7 are not in the new data.
 
 ### Changed
 
@@ -12,7 +12,9 @@ are, `uv run pipeline diff` writes a feature by feature comparison to `docs/old_
   Centennial Ave CR 615 and South Ave CR 610. The other seven drawn roads are local.
 - Parks are real outlines. County parks are the ones NJDEP records as county-run.
 - Places sit on their address point.
-- Cyclist deaths come from the federal FARS record and are confirmed by NJDOT's. Three are shown, with no names.
+- Cyclist deaths come from the federal FARS record and the State Police list, each confirmed by a second source. Five are
+  shown, with no names. The one in Westfield moved 1.6 km west, to the block the police gave.
+- Locust Ave in the road checklist is now Locust Street, the road the old map drew.
 - Rail lines are marked in use, disused or abandoned.
 - The poster is made from the same data, at 24 x 36 inches and 300 DPI.
 
@@ -32,4 +34,8 @@ are, `uv run pipeline diff` writes a feature by feature comparison to `docs/old_
 
 ### Not carried over
 
+- The September 2025 deaths on Burnside Avenue, until the project owner decides. The State Police do not list them as
+  traffic deaths.
+- Three gas stations in Linden, because places are listed only for the 11 towns around Cranford.
+- Geraldine Nursery School and an unnamed place of worship on Hamilton Ave, because no current source names them.
 - Springfield Ave as a county Safe Streets corridor, because the county's list does not include it.

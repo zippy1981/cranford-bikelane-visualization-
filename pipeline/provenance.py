@@ -39,6 +39,7 @@ LAYER_INFO = {
     "poi_bike_shops": {"title": "Bike shops", "group": "places"},
     "poi_dairy_queen": {"title": "Dairy Queen", "group": "places"},
     "poi_named": {"title": "Son Rise, Town Hardware, Card$mart", "group": "places"},
+    "poi_local": {"title": "Other local places", "group": "places"},
 }
 
 # Metres of simplification for the web copy. The stored layer keeps full detail.

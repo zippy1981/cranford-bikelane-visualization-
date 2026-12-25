@@ -52,7 +52,9 @@ second_ave_lane:
   from_street: Locust Street
   notes: >-
     Location from the project owner: from Locust St east to almost Warinanco Park. The east end is taken as the end of
-    2nd Ave, about 150 m short of the park. OpenStreetMap does not tag a bike lane here.
+    2nd Ave, about 150 m short of the park. OpenStreetMap does not tag a bike lane here, and the state's 2020 aerial
+    photo shows none. The old map cites a state project with bike lanes from Sterling Pl, west of Locust St, to
+    Sheridan Ave, about 470 m short of the park.
 
 # TODO: Cranford's own bike map, https://cranfordnj.org/2002/Cranford-Bike-Ways-Map, is only published on Scribble Maps.
 # Open it there, export GeoJSON (or KML, converted), save it as `file` and fill in `exported_on`. The next build adds

@@ -1,5 +1,10 @@
 case_id,date,location,second_source,source
-2018-340302,2018-06-27,Cr-617 Michigan Ave,NJDOT crash records,NHTSA FARS
+2018-340302,2018-06-27,Cr-617 Michigan Ave,"NJDOT crash records, State Police",NHTSA FARS
 2018-340412,2018-07-07,Sr-124,NJDOT crash records,NHTSA FARS
-2023-340490,2023-09-11,I-78,NJDOT crash records,NHTSA FARS
+2023-340490,2023-09-11,I-78,"NJDOT crash records, State Police",NHTSA FARS
 ,2023,"Mountainside Boro, route 22",,NJDOT crash records
+,2025-08-04,"Westfield, West North Avenue","Westfield Police release of August 4, 2025",New Jersey State Police
+,2025-05-03,"Plainfield, New St",,New Jersey State Police
+,2025-03-01,"Newark, Mayor Kenneth A. Gibson Blvd",,New Jersey State Police
+,2026-10-10,"Newark, State Highway 27",,New Jersey State Police
+,2026-08-06,"Mountainside, US 22 at New Providence Road",Local news reports of August 2026,New Jersey State Police

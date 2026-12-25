@@ -9,6 +9,7 @@ import io
 import json
 import time
 import zipfile
+from xml.etree import ElementTree
 
 import geopandas as gpd
 import pandas as pd
@@ -193,6 +194,30 @@ def fars(year: int, **opts) -> Cached:
     return cached(
         "fars", str(year), "zip", url, f"FARS {year} national CSV", lambda: http_get(url, timeout=600), **opts
     )
+
+
+def njsp(year: int, **opts) -> Cached:
+    url = f"https://www.nj.gov/njsp/info/fatalacc/FAUQStats{year}.xml"
+    return cached("njsp_crashes", str(year), "xml", url, f"{year} list", lambda: http_get(url), **opts)
+
+
+def njsp_cyclist_deaths(got: Cached) -> pd.DataFrame:
+    """Date, county, town and road of each crash that killed a cyclist. The list gives nothing about the person."""
+    rows = []
+    for county in ElementTree.parse(got.path).getroot().iter("COUNTY"):
+        for town in county.iter("MUNICIPALITY"):
+            for crash in town.iter("ACCIDENT"):
+                if int(crash.findtext("FATAL_B") or 0):
+                    month, day, year = crash.get("DATE").split("/")
+                    rows.append(
+                        {
+                            "date": f"{year}-{month}-{day}",
+                            "county": county.get("CNAME"),
+                            "town": town.get("MNAME").rsplit(" ", 1)[0].title(),
+                            "road": " ".join((crash.findtext("LOCATION") or "").split()),
+                        }
+                    )
+    return pd.DataFrame(rows, columns=["date", "county", "town", "road"])
 
 
 def fars_cyclist_deaths(got: Cached) -> gpd.GeoDataFrame:

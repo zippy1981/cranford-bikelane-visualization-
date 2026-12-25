@@ -59,6 +59,7 @@ GROUPS = [
             "poi_bike_shops",
             "poi_dairy_queen",
             "poi_named",
+            "poi_local",
         ],
     ),
 ]
@@ -101,6 +102,7 @@ ICON_KEYS = {
     "poi_bike_shops": ["bike_shop"],
     "poi_dairy_queen": ["dairy_queen"],
     "poi_named": ["named"],
+    "poi_local": ["local"],
     "train_stations": ["station"],
     "wadsworth_path": ["bollard"],
     "cyclist_fatalities": ["fatality"],

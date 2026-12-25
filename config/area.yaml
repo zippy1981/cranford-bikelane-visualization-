@@ -12,6 +12,7 @@ core_towns: [Cranford, Garwood, Westfield, Clark, Winfield, Roselle, Roselle Par
 overture_release: "2026-12-16.0"
 tiger_year: 2025
 fars_years: [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+newer_years: [2025, 2026]   # FARS has not published these yet; the State Police list covers them
 
 # Bus routes the old map drew by hand; they must be present after filtering GTFS.
 required_bus_routes: ["59", "113", "58", "66"]

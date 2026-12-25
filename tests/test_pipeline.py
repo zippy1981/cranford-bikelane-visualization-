@@ -6,6 +6,7 @@ import pandas as pd
 import pytest
 import requests
 import shapely
+import shapely.affinity
 from PIL import Image
 
 from pipeline import cache, diff_old, export, poster
@@ -101,6 +102,48 @@ def test_old_map_diff(monkeypatch, tmp_path):
         "Lost Park": "not in new data",
     }
     assert 160 < table.loc["Moved Shop", "distance_m"] < 180
+
+
+def test_old_map_diff_compares_roads_by_course_and_parks_by_ground():
+    line = shapely.LineString([(-74.31, 40.65), (-74.29, 40.65)])
+    halves = [
+        shapely.LineString([(-74.31, 40.65), (-74.30, 40.65)]),
+        shapely.LineString([(-74.30, 40.65), (-74.29, 40.65)]),
+    ]
+    far, park = shapely.affinity.translate(line, yoff=0.01), shapely.Point(-74.32, 40.66).buffer(0.002)
+    old = gpd.GeoDataFrame(
+        {
+            "old_name": ["Elm Ave", "Oak Ave", "Memorial Park", "Exxon"],
+            "old_kind": ["highlight_road", "highlight_road", "park", "poi"],
+            "gas": [False, False, False, True],
+        },
+        geometry=[line, far, park, shapely.Point(-74.33, 40.65)],
+        crs=CRS,
+    )
+    new = gpd.GeoDataFrame(
+        {
+            "layer": ["streets", "streets", "streets", "parks", "poi_gas"],
+            "name": ["West Elm Avenue", "Elm Boulevard", "Oak Avenue", "", "Shell"],
+            "route": "",
+        },
+        geometry=[*halves, line, park, shapely.Point(-74.3301, 40.65)],
+        crs=CRS,
+    )
+    table = diff_old.compare(old, new).set_index("old_name")
+    results = {
+        "Elm Ave": "matches",
+        "Oak Ave": "not in new data",
+        "Memorial Park": "matches",
+        "Exxon": "matches",
+    }
+    assert table["result"].to_dict() == results
+    assert "Elm Boulevard" in table.loc["Elm Ave", "detail"] and table.loc["Exxon", "detail"] == "now Shell"
+
+
+def test_a_memorial_park_is_not_taken_for_a_crash_record():
+    park = pd.Series({"name": "Memorial Park", "layer": "park"})
+    crash = pd.Series({"name": "Jo Example", "layer": "poi", "category_code": "fatal"})
+    assert not diff_old._is_crash(park) and diff_old._is_crash(crash)
 
 
 def test_poster_is_24_by_36_at_300_dpi_without_transit(tmp_path, monkeypatch):

@@ -82,6 +82,6 @@ def test_layer_toggles_and_highlight(page):
     page.wait_for_function(f"document.querySelectorAll('{streets}').length > 3000")
     page.get_by_label("Schools", exact=True).check()
     page.wait_for_selector("img[src*='school'], .leaflet-marker-icon")
-    page.get_by_label("Locust Avenue").check()
+    page.get_by_label("Locust Street").check()
     page.wait_for_timeout(1500)
     assert page.locator("path[stroke='#000000'], path[stroke='#000']").count() > 0

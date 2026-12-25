@@ -49,6 +49,7 @@ PLACES = [
     ("poi_bike_shops", "bike_shop", "Bike shop"),
     ("poi_dairy_queen", "dairy_queen", "Dairy Queen"),
     ("poi_named", "named", "Son Rise, Town Hardware, Card$mart".replace("$", r"\$")),
+    ("poi_local", "local", "Other local place"),
 ]
 WORSHIP = {"cross": "cross", "star_of_david": "star_of_david", "other": "worship"}
 
@@ -172,8 +173,11 @@ class Labels:
                 )
                 return
 
-    def beside(self, at, text: str, size: float, keep_clear) -> None:
-        """Right or left of a marker: the side that hides less of the bike lines."""
+    def beside(self, at, text: str, size: float, keep_clear, optional: bool = False) -> None:
+        """Right or left of a marker: the side that hides less of the bike lines.
+
+        An optional label is left out when both sides would cover another label.
+        """
         half = len(text) * size * 0.35 * self.metres_per_point
         gap = 13 * self.metres_per_point
 
@@ -185,7 +189,15 @@ class Labels:
                 .length
             )
 
-        side = min((1, -1), key=hidden)
+        def crowded(side):
+            x = at.x + side * (gap + half)
+            box = shapely.box(x - half, at.y - gap, x + half, at.y + gap)
+            return any(box.intersects(t) for t in self.taken)
+
+        sides = [s for s in (1, -1) if not (optional and crowded(s))]
+        if not sides:
+            return
+        side = min(sides, key=hidden)
         x = at.x + side * (gap + half)
         self.taken.append(shapely.box(x - half, at.y - gap, x + half, at.y + gap))
         style = {"fontsize": size, "weight": "bold", "path_effects": HALO, "zorder": 45}
@@ -316,7 +328,7 @@ def draw_map(ax) -> None:
                 WORSHIP[p.symbol] if name == "poi_worship" else icon,
                 p.geometry.x,
                 p.geometry.y,
-                0.24 if name in ("poi_named", "poi_dairy_queen", "poi_bike_shops") else 0.17,
+                0.24 if name in ("poi_named", "poi_local", "poi_dairy_queen", "poi_bike_shops") else 0.17,
             )
     for p in path[path["kind"] == "bollard"].itertuples():
         draw_icon(ax, "bollard", p.geometry.x, p.geometry.y, 0.26)
@@ -351,8 +363,9 @@ def draw_map(ax) -> None:
     lines_to_keep_clear = shapely.union_all(
         [g for n in ("survey_routes", "walnut_extension", "rail_trails_proposed") for g in layer[n].geometry]
     )
-    for p in layer["poi_named"].itertuples():
-        labels.beside(p.geometry, p.name.replace("$", r"\$"), 13, lines_to_keep_clear)
+    for p in [*layer["poi_named"].itertuples(), *layer["poi_local"].itertuples()]:
+        minor = p.layer == "poi_local"
+        labels.beside(p.geometry, p.name.replace("$", r"\$"), 13, lines_to_keep_clear, optional=minor)
     frame = shapely.box(ax.get_xlim()[0], ax.get_ylim()[0], ax.get_xlim()[1], ax.get_ylim()[1])
     for t in layer["towns"].sort_values("core", ascending=False).itertuples():
         visible = max(shapely.get_parts(t.geometry.intersection(frame)), key=lambda p: p.area)
@@ -483,8 +496,9 @@ def legend(fig, top: float) -> None:
     entries[2:2] = [("star_of_david", "Temple"), ("worship", "Other place of worship")]
     if len(read("cyclist_fatalities")):
         entries.append(("fatality", "Cyclist killed"))
+    step = 72.6 / (len(entries) - 1)  # ends above the credits
     for i, (icon, text) in enumerate(entries):
-        y = 90 - i * 6.6
+        y = 90 - i * step
         draw_icon(ax, icon, x + 1.2, y, 0.3)
         ax.text(x + 3.6, y, text, fontsize=size, va="center")
     credit = (

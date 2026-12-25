@@ -1,0 +1,160 @@
+old_name,old_kind,result,new_layer,new_name,distance_m,detail
+Hillside Avenue School,poi,moved,poi_schools,Hillside Avenue School,129.0,
+Bloomingdale Avenue School,poi,matches,poi_schools,Bloomingdale Avenue School,21.0,
+Lincoln School,poi,matches,poi_schools,Lincoln School,0.0,
+Geraldine Nursery School,poi,not in new data,,,,
+Jardine Academy,poi,moved,poi_schools,The Jardine Academy,215.0,
+Cranford High School,poi,matches,poi_schools,Cranford High School,43.0,
+Union College,poi,matches,poi_schools,Union College,10.0,
+Orange Avenue School,poi,matches,poi_schools,Orange Avenue School,35.0,
+St. Michael's School,poi,moved,poi_schools,St Michael School,61.0,
+First Presbyterian Church,poi,matches,poi_worship,First Presbyterian Church of Cranford,24.0,
+St Michael's Church,poi,matches,poi_worship,St Michael's Church,0.0,
+Calvary Lutheran Church,poi,matches,poi_worship,Calvary Lutheran Church Cranford,49.0,
+World Mission Society Church of God,poi,matches,poi_worship,World Mission Society Church Of God,26.0,
+St Mark's AME Church,poi,matches,poi_worship,St Mark's AME Church,17.0,
+Cranford Alliance Church,poi,matches,poi_worship,Cranford Alliance Church,16.0,
+First Baptist Church,poi,matches,poi_worship,First Baptist Church of Cranford,10.0,
+Jehovah's Witnesses Kingdom Hall,poi,matches,poi_worship,Kingdom Hall of Jehovah's Witnesses,9.0,
+Temple Beth-El Mekor Chayim,poi,matches,poi_worship,Temple Beth-El Mekor Chayim,18.0,
+Place of worship (Hamilton Ave),poi,not in new data,,,,
+Cranford Municipal Building,poi,matches,poi_municipal,Cranford Municipal Building,15.0,
+Cranford Police Department,poi,matches,poi_municipal,Cranford Police Department,40.0,
+Cranford Fire Department,poi,matches,poi_municipal,Cranford Fire Department,18.0,
+Cranford Public Library,poi,matches,poi_municipal,Cranford Public Library,12.0,
+Cranford Community Center,poi,matches,poi_municipal,Cranford Community Center,39.0,
+Cranford Post Office,poi,matches,poi_local,Cranford Post Office,2.0,
+Centennial Avenue Pool,poi,matches,poi_pools,Centennial Avenue Pool,38.0,
+Orange Avenue Pool,poi,moved,poi_pools,Orange Avenue Pool,96.0,
+Dairy Queen,poi,matches,poi_dairy_queen,Dairy Queen,10.0,
+Hilltop Bicycles,poi,matches,poi_bike_shops,Hilltop NJ Bicycles,3.0,
+Conservation Center,poi,moved,poi_local,Cranford Conservation Center,247.0,
+Wawa,poi,matches,poi_local,Wawa,9.0,
+QuickChek,poi,matches,poi_gas,QuickChek,23.0,
+Clark Commons,poi,moved,poi_shopping,Clark Commons,86.0,
+Dunkin',poi,matches,poi_food,Dunkin',7.0,
+Dunkin',poi,matches,poi_food,Dunkin',4.0,
+Dunkin',poi,matches,poi_food,Dunkin',5.0,
+Starbucks,poi,matches,poi_food,Starbucks,5.0,
+Starbucks,poi,matches,poi_food,Starbucks,6.0,
+Track 5 Coffee,poi,matches,poi_food,Track 5 Coffee,10.0,
+ShopRite of Garwood,poi,matches,poi_local,ShopRite of Garwood,3.0,
+Children's Specialized Hospital,poi,matches,poi_local,Children's Specialized Hospital,43.0,
+"(crash record, name withheld)",fatality,not in new data,,,,
+"(crash record, name withheld)",fatality,matches,cyclist_fatalities,Cyclist killed,7.0,
+"(crash record, name withheld)",fatality,moved,cyclist_fatalities,Cyclist killed,1641.0,
+Yale Terrace Brewery,poi,matches,poi_local,Yale Terrace Brewery,0.0,
+Son Rise,poi,matches,poi_named,Son Rise,0.0,
+Westfield station,poi,matches,train_stations,Westfield Station,18.0,
+Garwood station,poi,matches,train_stations,Garwood Station,25.0,
+Cranford station,poi,matches,train_stations,Cranford Station,36.0,
+Roselle Park station,poi,matches,train_stations,Roselle Park Station,24.0,
+Express Fuel,poi,matches,poi_gas,Express Fuel,15.0,
+Fuel 1,poi,matches,poi_gas,Fuel 1,0.0,
+Speedway,poi,not in new data,,,,"in Linden, where the new map does not list places"
+Exxon,poi,not in new data,,,,"in Linden, where the new map does not list places"
+Delta,poi,not in new data,,,,"in Linden, where the new map does not list places"
+Costco Gasoline,poi,matches,poi_gas,Costco Gasoline,0.0,
+Lukoil,poi,matches,poi_gas,BP,15.0,now BP
+Gas station (unnamed),poi,matches,poi_gas,Shell,1.0,now Shell
+Delta,poi,matches,poi_gas,Dalta,0.0,
+Speedway,poi,matches,poi_gas,Speedway,0.0,
+Sunoco,poi,matches,poi_gas,Sunoco,8.0,
+Gas station (unnamed),poi,not in new data,,,,
+Gas station (unnamed),poi,matches,poi_gas,Raceway,1.0,now Raceway
+Sunoco,poi,matches,poi_gas,Sunoco Gas Station,20.0,
+Exxon,poi,matches,poi_gas,Amoco,13.0,now Amoco
+RaceWay,poi,matches,poi_gas,Raceway,20.0,
+BP,poi,matches,poi_gas,BP,14.0,
+Shell,poi,matches,poi_gas,Shell,13.0,
+Exxon,poi,matches,poi_gas,Exxon,6.0,
+Citgo,poi,matches,poi_gas,Cranford Citgo,11.0,
+Delta,poi,matches,poi_gas,Delta,0.0,
+Sunoco,poi,matches,poi_gas,Sunoco,19.0,
+Conoco,poi,matches,poi_gas,Conoco,5.0,
+Exxon,poi,matches,poi_gas,Exxon,8.0,
+Shell,poi,matches,poi_gas,Shell,4.0,
+Gas station (unnamed),poi,matches,poi_gas,Shell,5.0,now Shell
+Exxon,poi,matches,poi_gas,Exxon,7.0,
+Delta,poi,matches,poi_gas,Sunoco,20.0,now Sunoco
+Citgo,poi,matches,poi_gas,Springfield Citgo,6.0,
+Shell,poi,matches,poi_gas,Shell,5.0,
+Gas station (unnamed),poi,matches,poi_gas,Express Fuel,25.0,now Express Fuel
+Gas station (unnamed),poi,matches,poi_gas,Delta,9.0,now Delta
+QuickChek,poi,matches,poi_gas,QuickChek,0.0,
+Gas station (unnamed),poi,matches,poi_gas,Locust Exxon,4.0,now Locust Exxon
+Mobil,poi,matches,poi_gas,Mobil,14.0,
+Valero,poi,matches,poi_gas,Valero,1.0,
+Delta,poi,matches,poi_gas,Delta,0.0,
+Nomahegan Park,park,matches,parks,Nomahegan Park,,98% of the old outline is park in the new data
+Lenape Park,park,matches,parks,Lenape Park,,91% of the old outline is park in the new data
+Blackbrook Park,park,matches,parks,Blackbrook Park,,98% of the old outline is park in the new data
+Unami Park,park,matches,parks,Unami Park,,95% of the old outline is park in the new data
+Rahway River Park,park,matches,parks,Rahway River Park,,100% of the old outline is park in the new data
+Theodore Roosevelt Park,park,matches,parks,Theodore Roosevelt Park,,100% of the old outline is park in the new data
+Sperry Park,park,matches,parks,Sperry Park,,92% of the old outline is park in the new data
+Sperry Park (North Section),park,matches,parks,Sperry Park (North Section),,83% of the old outline is park in the new data
+Sherman Park,park,matches,parks,Sherman Park,,95% of the old outline is park in the new data
+McConnell Park,park,matches,parks,McConnell Park,,100% of the old outline is park in the new data
+Hampton Park,park,matches,parks,Hampton Park,,94% of the old outline is park in the new data
+9/11 Memorial Park,park,matches,parks,9/11 Memorial Park,,96% of the old outline is park in the new data
+Girl Scout Park (Cranford),park,matches,parks,Girl Scout Park,,100% of the old outline is park in the new data
+"Park (unnamed, off Walnut Ave)",park,matches,parks,,,97% of the old outline is park in the new data
+"Park (unnamed, Rahway River greenway)",park,matches,parks,Rahway River Parkway,,87% of the old outline is park in the new data
+Deerfield Park (Linden),park,matches,parks,Deerfield Park,,100% of the old outline is park in the new data
+Weiser Park (Linden),park,matches,parks,Weiser Park,,100% of the old outline is park in the new data
+Newton Park (Linden),park,matches,parks,Newton Park,,100% of the old outline is park in the new data
+Friberger Park (Union),park,matches,parks,Friberger Park,,100% of the old outline is park in the new data
+Irene Hoppe Park (Union),park,matches,parks,Irene Hoppe Park,,100% of the old outline is park in the new data
+Esther Egbert Park (Union),park,matches,parks,Esther Egbert Park,,100% of the old outline is park in the new data
+Tamaques Park (Westfield),park,matches,parks,Tamaques Park,,94% of the old outline is park in the new data
+Mindowaskin Park (Westfield),park,matches,parks,Mindowaskin Park,,95% of the old outline is park in the new data
+Clark Memorial Park (Westfield),park,matches,parks,Clark Memorial Park,,93% of the old outline is park in the new data
+Windsor Park (Westfield),park,matches,parks,Windsor Park,,100% of the old outline is park in the new data
+Cacciola Mini Park (Westfield),park,matches,parks,Cacciola Mini Park,,100% of the old outline is park in the new data
+Westfield Girl Scout Park,park,matches,parks,Westfield Girl Scout Park,,100% of the old outline is park in the new data
+Michigan Park (Kenilworth),park,matches,parks,Michigan Park,,97% of the old outline is park in the new data
+Sixteenth Street Park (Kenilworth),park,matches,parks,Sixteenth Street Park,,88% of the old outline is park in the new data
+Charles E. Vitale Jr. Park (Kenilworth),park,matches,parks,Charles E. Vitale Jr. Park,,100% of the old outline is park in the new data
+Garwood Park,park,matches,parks,Garwood Park,,96% of the old outline is park in the new data
+YMCA Park (Garwood),park,matches,parks,YMCA Park,,100% of the old outline is park in the new data
+Gumbert Park (Westfield),park,matches,parks,Gumbert Park,,93% of the old outline is park in the new data
+Lamonaco Perry Memorial Park (Roselle Park),park,matches,parks,Lamonaco Perry Memorial Park,,93% of the old outline is park in the new data
+Grove Street Park (Roselle),park,matches,parks,Grove Street Park,,98% of the old outline is park in the new data
+Harry E. Hartman Memorial Park (Garwood),park,matches,parks,Harry E. Hartman Memorial Park,,100% of the old outline is park in the new data
+Michael J. Mauri Park (Roselle Park),park,matches,parks,Michael J. Mauri Park,,78% of the old outline is park in the new data
+Dr. Charles C. Polk Memorial Park (Roselle),park,matches,parks,Dr. Charles C. Polk Memorial Park,,100% of the old outline is park in the new data
+"Park (unnamed, Union)",park,moved,parks,,,70% of the old outline is park in the new data
+"Park (unnamed, Westfield)",park,matches,parks,,,100% of the old outline is park in the new data
+"Park (unnamed, Kenilworth)",park,matches,parks,,,99% of the old outline is park in the new data
+Hansen Park,park,matches,parks,Hansen Park,,95% of the old outline is park in the new data
+Lincoln Park (Cranford),park,matches,parks,Lincoln Park,,95% of the old outline is park in the new data
+Memorial Park (Cranford),park,matches,parks,Memorial Park,,100% of the old outline is park in the new data
+Warinanco Park,park,matches,parks,Warinanco Park,,100% of the old outline is park in the new data
+Buchanan Park,park,matches,parks,Cranford recreation complex (Buchanan Park),0.0,now Cranford recreation complex (Buchanan Park)
+Echo Lake Park,park,matches,parks,Echo Lake Park,0.0,
+Springfield Ave,survey_route,matches,streets,Springfield Avenue,,100% of the old line is on the new road
+Walnut Ave,survey_route,matches,streets,Walnut Avenue,,100% of the old line is on the new road
+Centennial Ave,survey_route,matches,streets,Centennial Avenue,,99% of the old line is on the new road
+South Ave,survey_route,matches,streets,North Avenue,,100% of the old line is on the new road
+Orange Ave,survey_route,matches,streets,Orange Avenue,,100% of the old line is on the new road
+Bloomingdale Ave,survey_route,matches,streets,Bloomingdale Avenue,,100% of the old line is on the new road
+North Union Ave,survey_route,matches,streets,Union Avenue,,94% of the old line is on the new road
+South Union Ave,survey_route,matches,streets,Union Avenue,,100% of the old line is on the new road
+Elizabeth Ave,survey_route,matches,streets,Elizabeth Avenue,,100% of the old line is on the new road
+North Ave (NJ Route 28),context_road,matches,streets,North Avenue,,100% of the old line is on the new road
+Raritan Rd,context_road,moved,streets,Raritan Road,,71% of the old line is on the new road
+Kenilworth Blvd,context_road,matches,streets,Kenilworth Boulevard,,99% of the old line is on the new road; part of it is called Boulevard
+Lincoln Ave,context_road,matches,streets,Lincoln Avenue,,100% of the old line is on the new road
+Locust Ave,highlight_road,matches,streets,Locust Street,,"100% of the old line is on the new road, which is called Locust Street"
+Colfax Ave,highlight_road,matches,streets,Colfax Avenue West,,97% of the old line is on the new road
+New Providence Rd,highlight_road,matches,streets,New Providence Road,,100% of the old line is on the new road
+Route 22,highlight_road,matches,streets,,,91% of the old line is on the new road
+Second Ave bike lane,highlight_road,matches,streets,2nd Avenue,,96% of the old line is on the new road
+Garden State Pkwy,highlight_road,matches,streets,Garden State Parkway,,100% of the old line is on the new road
+"NJ Transit 59 (South Ave, Garwood to Westfield; approx.)",bus_route,matches,bus_routes,Route 59,,91% of the old line is within 40 m of the new one
+"NJ Transit 113 (North Ave / Route 28, Westfield to Roselle Park; approx.)",bus_route,matches,bus_routes,Route 113,,100% of the old line is within 40 m of the new one
+"NJ Transit 58 (Kenilworth Blvd, Galloping Hill Rd to Union College; approx.)",bus_route,moved,bus_routes,Route 58,,56% of the old line is within 40 m of the new one
+NJ Transit 66 (Springfield Ave to Union College; approx.),bus_route,matches,bus_routes,Route 66,,93% of the old line is within 40 m of the new one
+NJ Transit 114 (Route 22 through Mountainside; approx.),bus_route,matches,bus_routes,Route 114,,97% of the old line is within 40 m of the new one
+Raritan Valley Line and rail corridors,rail,matches,rail,,,96% of the old line is within 40 m of the new one

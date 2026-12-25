@@ -2,6 +2,10 @@
   is number 8 (mileposts 5 to 6.29), along 82% of the requested stretch. Checked in Appendix H, sheets 1 and 2.
 - The brief places the 2nd Ave bike lane in Roselle Park. The project owner's description, from 2nd and Locust east to
   almost Warinanco Park, puts it in Roselle. It is drawn from Locust St to the end of East 2nd Ave.
+- The old map's note on that lane cites a state project with bike lanes from Sterling Pl to Sheridan Ave. That would start
+  about 370 m further west and end about 580 m sooner, 470 m short of the park. No state or borough page about the
+  project was found. The state's 2020 aerial photo shows no bike lane at four spots along the street.
+- The brief's "Locust Ave" is Locust Street, CR 619, in Roselle and Roselle Park. The old map draws it there.
 - The brief speaks of extending the Walnut Ave bike lane. OSM shows no bike lane on Walnut Ave, or on any street in
   Cranford. Only the extension is drawn.
 - Broadway runs beside Westfield Ave and meets it at about the Clark and Rahway line. That point is used as the end.
@@ -16,7 +20,17 @@
   $1.25 million state grant in 2024 for a bikeway there, and that the council later voted down the design contract. The
   map does not repeat this. Ask the borough.
 - FARS and NJDOT disagree on a death on Route 22 in Mountainside in 2023. NJDOT records a cyclist. FARS records someone on
-  a personal conveyance, such as a scooter. It is not drawn.
+  a personal conveyance, such as a scooter, and the State Police list has no cyclist death there. It is not drawn.
+- The old map puts the August 2025 death in Westfield on the 100 block of West North Avenue. The police release says the
+  1000 block, and the State Police milepost falls there too, 1.6 km further west. It is drawn there.
+- The old map also shows two people on an e-bike killed on Burnside Avenue in Cranford in September 2025. They are not
+  drawn. The State Police list of traffic deaths does not have them, and news reports, seen only as search summaries, say
+  it is being prosecuted as a homicide. Whether it belongs on this map is for the project owner to decide.
+- The old map's bus 58 follows Galloping Hill Road, where NJ Transit's published route does not go. Its Raritan Road drifts
+  240 m off the road in Clark. Its Conservation Center pin is 250 m from 210 Birchwood Avenue.
+- Three gas stations have another brand in OSM: Amoco or Exxon at 421 Central Ave in Westfield, Sunoco or Delta in
+  Springfield, and BP or Lukoil on Route 22 in Union. The popup gives both.
+- Geraldine Nursery School is on the old map, but only an old gazetteer entry backs it. It is not drawn.
 
 ## Still low confidence
 
@@ -31,7 +45,8 @@
 
 ## What you can provide
 
-- The files listed in `inputs/README.md`. The survey tests and the comparison with the old map run once they are there.
+- The survey file listed in `inputs/README.md`. The survey tests run once it is there.
+- Whether the Burnside Avenue deaths belong on the map.
 - An export of the Cranford Bike Ways Map.
 - Trail alignments from Union County Connects or the county.
 - A review of the 2nd Ave bike lane. Set `reviewed: true` under `second_ave_lane` in `config/proposals.yaml` when done.

@@ -10,7 +10,7 @@ layers:
   poi_worship:
     title: Places of worship
     taxonomy_regex: 'place_of_worship$'
-    exclude: 'ministries inc|daycare|day care|preschool|nursery|school|cemetery|office|thrift|food pantry|youth|\batm\b|bitcoin'
+    exclude: 'ministries inc|daycare|day care|preschool|nursery|school|cemetery|office|thrift|food pantry|youth|parish center|^feast of|\batm\b|bitcoin'
     core_towns_only: true
   poi_municipal:
     title: Municipal buildings
@@ -50,11 +50,26 @@ layers:
     title: Dairy Queen
     include: '^dairy queen'
 
-# Places named in the brief. Placed on their address point, which is checked against any place record.
+# Places listed one by one: those named in the brief, and those on the old map that the rules above leave out.
+# Placed on their address point, which is checked against any place record. `layer` defaults to poi_named.
 named_places:
   - {name: Son Rise, address: 615 W Westfield Ave, number: '615', street: West Westfield Avenue, town: Roselle Park, postcode: '07204'}
   - {name: Town Hardware, address: 26 Westfield Ave, number: '26', street: Westfield Avenue, town: Clark, postcode: '07066', place_regex: '^town hardware'}
   - {name: 'Card$mart', address: 170 Westfield Ave, number: '170', street: Westfield Avenue, town: Clark, postcode: '07066', place_regex: 'card.?(?:\$|s)?mart'}
+  - {name: Union College, address: 1033 Springfield Ave, number: '1033', street: Springfield Avenue, town: Cranford, postcode: '07016', place_regex: '^union (?:county )?college', layer: poi_schools, campus: true}
+  - {name: The Jardine Academy, address: 75 Rod Smith Pl, number: '75', street: Rod Smith Place, town: Cranford, postcode: '07016', place_regex: 'jardine academy', layer: poi_schools, campus: true}
+  - {name: Cranford Community Center, address: 220 Walnut Ave, number: '220', street: Walnut Avenue, town: Cranford, postcode: '07016', layer: poi_municipal, said_by: the old map}
+  - {name: Clark Commons, address: 1255 Raritan Rd, number: '1255', street: Raritan Road, town: Clark, postcode: '07066', place_regex: 'clark commons', layer: poi_shopping, campus: true}
+  - {name: Children's Specialized Hospital, address: 150 New Providence Rd, number: '150', street: New Providence Road, town: Mountainside, postcode: '07092', place_regex: "^children's specialized hospital$", layer: poi_local, campus: true}
+  - {name: Wawa, address: 500 North Ave E, number: '500', street: North Avenue East, town: Roselle Park, postcode: '07016', place_regex: '^wawa$', layer: poi_local}
+  - {name: ShopRite of Garwood, address: 563 North Ave, number: '563', street: North Avenue, town: Garwood, postcode: '07027', place_regex: '^shoprite$', layer: poi_local}
+  - {name: Yale Terrace Brewery, address: 26 Eastman St, number: '26', street: Eastman Street, town: Cranford, postcode: '07016', place_regex: '^yale terrace', layer: poi_local}
+  - {name: Cranford Post Office, address: 3 Miln St, number: '3', street: Miln Street, town: Cranford, postcode: '07016', place_regex: '^cranford post office', layer: poi_local}
+  - {name: Cranford Conservation Center, address: 210 Birchwood Ave, number: '210', street: Birchwood Avenue, town: Cranford, postcode: '07016', layer: poi_local, said_by: the old map and the township's recycling pages}
+
+# Town parks that OpenStreetMap only marks with a point. Their outline is the state's municipal parkland of this name.
+town_parks_from_state:
+  - {name: Cranford recreation complex (Buchanan Park), state_name: Rec Complex, municipality: Cranford Township}
 
 # Union County park system, used to shade county parks darker. Verify against NJDEP open space (OWNER).
 county_parks:

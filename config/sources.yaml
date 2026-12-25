@@ -70,6 +70,13 @@ fars:
   license_url: https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars
   attribution: NHTSA FARS
   decision: replace
+njsp_crashes:
+  title: New Jersey State Police fatal crash list
+  url: https://www.nj.gov/njsp/info/fatalacc/
+  license: Public record of the State of New Jersey, preliminary
+  license_url: https://www.nj.gov/njsp/info/fatalacc/
+  attribution: New Jersey State Police
+  decision: add
 njdot_crashes:
   title: NJDOT pedestrian and bicycle crash records, 2017 to 2024
   url: https://services.arcgis.com/HggmsDF7UJsNN1FK/ArcGIS/rest/services/PedestrianCrashData2017to2024/FeatureServer/0

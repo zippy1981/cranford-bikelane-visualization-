@@ -18,8 +18,10 @@
 - **Parks** keep OSM's shapes, which are more detailed. NJDEP's open space parcels decide which are county-run and add
   county parkland that OSM lacks. Where a name list and NJDEP disagree, NJDEP wins.
 - **Cyclist deaths** come from FARS, 2015 to 2024. A point is drawn only when NJDOT's crash records, which start in 2017,
-  show a cyclist killed there in the same year. A case NJDOT misses can be confirmed by hand in
-  `config/fatality_checks.yaml`. Names are never stored, and news pages are not linked because they give names.
+  or the State Police list has the same death. FARS runs about two years behind, so for 2025 and 2026 the State Police
+  list is the first source. It gives a date, town and road but no coordinates, so each of those deaths also needs an entry
+  in `config/fatality_checks.yaml` with its milepost or corner and a second source. Names are never stored, and news pages
+  are not linked because they give names.
 
 ### Added
 

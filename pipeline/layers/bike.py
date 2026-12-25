@@ -8,7 +8,8 @@ import shapely
 import shapely.ops
 
 from pipeline.cache import SourceUnavailable
-from pipeline.config import AREA, BOUNDS, CRS, HOME, METRIC, ROOT, SURVEY_PUBLIC, load
+from pipeline.config import AREA, BOUNDS, CORE_TOWNS, CRS, HOME, METRIC, ROOT, SURVEY_PUBLIC, load
+from pipeline.layers.streets import with_town
 from pipeline.provenance import clip, empty, stamp
 from pipeline.sources import overture, remote
 
@@ -530,8 +531,106 @@ def between_mileposts(route: gpd.GeoDataFrame, start: float, end: float):
 CRASH_MATCH_M = 500  # FARS and NJDOT place the same crash up to a few hundred metres apart
 
 
-def fatalities(**opts) -> tuple[gpd.GeoDataFrame, pd.DataFrame, list[dict]]:
-    """FARS cyclist deaths, drawn only when a second source has them: NJDOT's crash data, or a hand-checked report."""
+def fatalities(roads, towns, state_roads, **opts) -> tuple[gpd.GeoDataFrame, pd.DataFrame, list[dict]]:
+    """Cyclist deaths, drawn only when a second source has them.
+
+    FARS gives the position. NJDOT's and the State Police's own lists are checked for the same death. For years FARS has
+    not published, the State Police list comes first; see `newer_fatalities`.
+    """
+    police = njsp_cyclist_deaths(**opts)
+    recent, recent_listing, recent_issues = newer_fatalities(police, roads, towns, state_roads)
+    layer, listing, issues = fars_fatalities(police, towns, **opts)
+    drawn = [g.drop(columns="feature_id") for g in (layer, recent) if len(g)]
+    if drawn:
+        both = gpd.GeoDataFrame(pd.concat(drawn, ignore_index=True), crs=CRS)
+        layer = stamp(both, "cyclist_fatalities", source="", source_url="", retrieved_at="")
+    return layer, pd.concat([listing, recent_listing], ignore_index=True), issues + recent_issues
+
+
+def njsp_cyclist_deaths(**opts) -> pd.DataFrame:
+    frames = [pd.DataFrame(columns=["date", "county", "town", "road", "source_url", "retrieved_at"])]
+    for year in AREA["fars_years"] + AREA["newer_years"]:
+        try:
+            got = remote.njsp(year, **opts)
+        except SourceUnavailable:
+            continue
+        found = remote.njsp_cyclist_deaths(got)
+        if len(found):
+            frames.append(found.assign(source_url=got.meta["url"], retrieved_at=got.retrieved_at))
+    return pd.concat(frames, ignore_index=True)
+
+
+def newer_fatalities(police: pd.DataFrame, roads, towns, state_roads):
+    """Deaths FARS has not published yet. Each needs a hand-checked entry that says where on the road it was."""
+    counties = {"Union", "Essex", "Middlesex"}  # another county has a Union too
+    police = police[police["date"].str[:4].astype(int).isin(AREA["newer_years"])]
+    police = police[police["county"].isin(counties) & police["town"].isin(towns["name"])]
+    placed = {(str(e["date"]), e["town"]): e for e in load("fatality_checks")["recent"]}
+    rows, listing, issues = [], [], []
+    for p in police.itertuples():
+        entry = placed.get((p.date, p.town))
+        point = place_crash(entry, roads, state_roads) if entry else None
+        listing.append(
+            {
+                "case_id": "",
+                "date": p.date,
+                "location": f"{p.town}, {entry['location'] if entry else p.road}",
+                "second_source": entry["second_source"] if point else "",
+                "source": "New Jersey State Police",
+            }
+        )
+        if point is None:
+            detail = (
+                "not drawn; add its place and a second source to config/fatality_checks.yaml"
+                if p.town in CORE_TOWNS
+                else "not drawn; only part of the town is on this map"
+            )
+            issues.append(
+                {
+                    "corridor": f"{p.town}, {p.road}",
+                    "issue": f"cyclist death on {p.date} only in the State Police list",
+                    "detail": detail,
+                }
+            )
+            continue
+        rows.append(
+            listing[-1]
+            | {
+                "name": "Cyclist killed",
+                "source_url": p.source_url,
+                "retrieved_at": p.retrieved_at,
+                "confidence": entry["confidence"],
+                "notes": entry["notes"],
+                "geometry": point,
+            }
+        )
+    listing = pd.DataFrame(listing, columns=["case_id", "date", "location", "second_source", "source"])
+    if not rows:
+        return empty("cyclist_fatalities"), listing, issues
+    layer = gpd.GeoDataFrame(rows, crs=METRIC).to_crs(CRS)
+    return (
+        stamp(layer, "cyclist_fatalities", source="", source_url="", retrieved_at=""),
+        listing,
+        issues,
+    )
+
+
+def place_crash(entry: dict, roads, state_roads) -> shapely.Point | None:
+    """Metric point from a milepost on a state route line, or from the corner of a route and a street."""
+    if "milepost" in entry:
+        if state_roads is None:
+            return None
+        route = state_roads[state_roads["SRI"] == entry["sri"]]
+        spot = between_mileposts(route, entry["milepost"] - 0.005, entry["milepost"] + 0.005)
+        return None if spot is None else spot.centroid
+    town = roads[roads["town"] == entry["town"]].to_crs(METRIC)
+    route = town[town["route"] == entry["corner"]["route"]].union_all()
+    corner = route.intersection(town[town["name"] == entry["corner"]["street"]].union_all())
+    return None if corner.is_empty else corner.centroid
+
+
+def fars_fatalities(police: pd.DataFrame, towns, **opts):
+    """FARS cyclist deaths that NJDOT, the State Police or a hand-checked report also has."""
     found = []
     for year in AREA["fars_years"]:
         try:
@@ -565,6 +664,12 @@ def fatalities(**opts) -> tuple[gpd.GeoDataFrame, pd.DataFrame, list[dict]]:
         elif case in by_hand:
             crashes.loc[i, "second_source"] = by_hand[case]
             crashes.loc[i, "notes"] = "FARS location. Second source checked by hand."
+    for i, town in zip(crashes.index, with_town(crashes, towns), strict=True):
+        if ((police["date"] == crashes.loc[i, "date"]) & (police["town"] == town)).any():
+            others = crashes.loc[i, "second_source"]
+            crashes.loc[i, "second_source"] = f"{others}, State Police" if others else "State Police"
+            note = crashes.loc[i, "notes"] or "FARS location."
+            crashes.loc[i, "notes"] = f"{note} The State Police list has the same date and town."
     keep = ["case_id", "date", "location", "second_source"]
     listing = pd.DataFrame(crashes[keep]).assign(source="NHTSA FARS")
     other = state[~state.index.isin(used)].to_crs(CRS)

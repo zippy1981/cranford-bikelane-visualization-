@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-25T06:03:40Z",
+ "built_at": "2026-12-25T06:19:08Z",
  "bounds": [
   -74.385,
   40.6,
@@ -15,7 +15,7 @@
    "id": "parks",
    "title": "Parks",
    "group": "base",
-   "features": 185,
+   "features": 186,
    "sources": [
     "NJDEP State, Local and Nonprofit Open Space",
     "OpenStreetMap via Overture land use"
@@ -24,7 +24,7 @@
    "retrieved_at": "2026-12-25T04:03:17Z",
    "confidence": {
     "high": 127,
-    "medium": 58
+    "medium": 59
    }
   },
   {
@@ -181,14 +181,16 @@
    "id": "cyclist_fatalities",
    "title": "Cyclist fatalities",
    "group": "safety",
-   "features": 3,
+   "features": 5,
    "sources": [
-    "NHTSA FARS"
+    "NHTSA FARS",
+    "New Jersey State Police"
    ],
    "source_url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2018/National/FARS2018NationalCSV.zip",
-   "retrieved_at": "2026-12-25T04:03:37Z",
+   "retrieved_at": "2026-12-25T06:13:26Z",
    "confidence": {
-    "high": 3
+    "high": 4,
+    "medium": 1
    }
   },
   {
@@ -230,15 +232,16 @@
    "id": "poi_schools",
    "title": "Schools",
    "group": "places",
-   "features": 79,
+   "features": 81,
    "sources": [
+    "National Address Database (US DOT) via Overture addresses",
     "OpenStreetMap via Overpass",
     "Overture Maps places"
    ],
    "source_url": "https://docs.overturemaps.org/guides/places/",
-   "retrieved_at": "2026-12-25T02:08:59Z",
+   "retrieved_at": "2026-12-25T02:09:08Z",
    "confidence": {
-    "high": 60,
+    "high": 62,
     "medium": 19
    }
   },
@@ -263,16 +266,17 @@
    "id": "poi_municipal",
    "title": "Municipal buildings",
    "group": "places",
-   "features": 45,
+   "features": 49,
    "sources": [
+    "National Address Database (US DOT) via Overture addresses",
     "OpenStreetMap via Overpass",
     "Overture Maps places"
    ],
    "source_url": "https://docs.overturemaps.org/guides/places/",
-   "retrieved_at": "2026-12-25T02:08:59Z",
+   "retrieved_at": "2026-12-25T02:09:08Z",
    "confidence": {
-    "high": 34,
-    "medium": 11
+    "high": 37,
+    "medium": 12
    }
   },
   {
@@ -304,8 +308,9 @@
    "source_url": "https://docs.overturemaps.org/guides/places/",
    "retrieved_at": "2026-12-25T02:08:59Z",
    "confidence": {
-    "high": 62,
-    "medium": 21
+    "high": 60,
+    "medium": 20,
+    "low": 3
    }
   },
   {
@@ -319,8 +324,8 @@
    "source_url": "https://docs.overturemaps.org/guides/places/",
    "retrieved_at": "2026-12-25T02:08:59Z",
    "confidence": {
-    "high": 726,
-    "medium": 126,
+    "high": 728,
+    "medium": 124,
     "low": 22
    }
   },
@@ -328,14 +333,15 @@
    "id": "poi_shopping",
    "title": "Shopping centers",
    "group": "places",
-   "features": 12,
+   "features": 13,
    "sources": [
+    "National Address Database (US DOT) via Overture addresses",
     "Overture Maps places"
    ],
    "source_url": "https://docs.overturemaps.org/guides/places/",
-   "retrieved_at": "2026-12-25T02:08:59Z",
+   "retrieved_at": "2026-12-25T02:09:08Z",
    "confidence": {
-    "high": 7,
+    "high": 8,
     "medium": 4,
     "low": 1
    }
@@ -381,6 +387,21 @@
    "confidence": {
     "medium": 2,
     "high": 1
+   }
+  },
+  {
+   "id": "poi_local",
+   "title": "Other local places",
+   "group": "places",
+   "features": 6,
+   "sources": [
+    "National Address Database (US DOT) via Overture addresses"
+   ],
+   "source_url": "https://www.transportation.gov/gis/national-address-database",
+   "retrieved_at": "2026-12-25T02:09:08Z",
+   "confidence": {
+    "high": 5,
+    "medium": 1
    }
   }
  ]

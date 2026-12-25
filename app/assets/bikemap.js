@@ -6,6 +6,7 @@ window.dashExtensions = Object.assign({}, window.dashExtensions, {
     const ICONS = {
       poi_schools: "school", poi_municipal: "municipal", poi_pools: "pool", poi_gas: "gas", poi_food: "food",
       poi_shopping: "shopping", poi_bike_shops: "bike_shop", poi_dairy_queen: "dairy_queen", poi_named: "named",
+      poi_local: "local",
       train_stations: "station", cyclist_fatalities: "fatality",
     };
     const WORSHIP = { cross: "cross", star_of_david: "star_of_david", other: "worship" };
@@ -78,7 +79,7 @@ window.dashExtensions = Object.assign({}, window.dashExtensions, {
         return L.marker(latlng, { icon: L.divIcon({ className: "poi", iconSize: [26, 26], html: image("bollard", 18) }) });
       }
       const icon = p.layer === "poi_worship" ? WORSHIP[p.symbol] || "worship" : ICONS[p.layer] || "named";
-      const label = p.layer === "poi_named" ? `<span class="poi-label">${esc(p.name)}</span>` : "";
+      const label = ["poi_named", "poi_local"].includes(p.layer) ? `<span class="poi-label">${esc(p.name)}</span>` : "";
       return L.marker(latlng, { title: p.name, alt: p.name,
         icon: L.divIcon({ className: "poi", iconSize: [22, 22], html: image(icon, 15) + label }) });
     }

@@ -17,6 +17,7 @@ FAR_M = 50  # the brief's threshold for "these two sources disagree"
 SHARED = 4  # this many listings at one address means a mall or campus, where the listing's own spot is better
 DUPLICATE_M = 150
 OSM_NEAR_M = 150
+CAMPUS_M = 250  # a hospital or college listing can sit well inside its grounds
 CENSUS_FAR_M = 150  # the Census geocoder interpolates along a block, so allow it about one block
 
 
@@ -126,6 +127,15 @@ def select(places: gpd.GeoDataFrame, rule: dict, floor: float) -> gpd.GeoDataFra
     return places[keep].copy()
 
 
+SERVICES = re.compile(r"\b(?:police|fire|library|elementary|middle|high)\b", re.I)
+
+
+def _different_service(a: str, b: str) -> bool:
+    """A police and a fire department share a street and most of a name, but they are two places."""
+    kinds = [{w.lower() for w in SERVICES.findall(n)} for n in (a, b)]
+    return bool(kinds[0] and kinds[1]) and not kinds[0] & kinds[1]
+
+
 def dedupe(gdf: gpd.GeoDataFrame, radius: float = DUPLICATE_M) -> gpd.GeoDataFrame:
     """Keep the most confident record among neighbours with matching names, or like names at one address."""
     gdf = gdf.sort_values(["confidence", "name"], ascending=[False, True]).reset_index(drop=True)
@@ -140,14 +150,16 @@ def dedupe(gdf: gpd.GeoDataFrame, radius: float = DUPLICATE_M) -> gpd.GeoDataFra
             continue
         near = {int(j) for j in tree.query(points[i].buffer(radius)) if similar(names[i], names[j]) >= 85}
         same = {int(j) for j in positions.get(keys[i], []) if similar(names[i], names[j]) >= 55}
-        dropped |= {j for j in near | same if j > i}
+        dropped |= {j for j in near | same if j > i and not _different_service(names[i], names[j])}
     return gdf.drop(index=sorted(dropped)).reset_index(drop=True)
 
 
 def thin(gdf: gpd.GeoDataFrame, metres: float) -> gpd.GeoDataFrame:
-    """Keep one point, the most confident, per cluster of points closer than `metres`."""
-    order = {"high": 0, "medium": 1, "low": 2}
-    gdf = gdf.sort_values("confidence", key=lambda c: c.map(order), kind="stable").reset_index(drop=True)
+    """Keep one point per cluster closer than `metres`: the one OSM also names, else the most confident."""
+    rank = gdf["confidence"].map({"high": 0, "medium": 1, "low": 2})
+    if "osm_agrees" in gdf:
+        rank = rank - 3 * gdf["osm_agrees"]
+    gdf = gdf.loc[rank.sort_values(kind="stable").index].reset_index(drop=True)
     points = gdf.geometry.to_crs(METRIC).values
     kept: list[int] = []
     for i, point in enumerate(points):
@@ -185,16 +197,27 @@ def census_points(**opts) -> dict[str, shapely.Point]:
     return dict(zip(metric.index, metric, strict=True))
 
 
-def check_addresses(gdf: gpd.GeoDataFrame, book: AddressBook, census: dict) -> gpd.GeoDataFrame:
+def check_addresses(
+    gdf: gpd.GeoDataFrame, book: AddressBook, census: dict, mapped: gpd.GeoDataFrame | None = None
+) -> gpd.GeoDataFrame:
     """Compare each POI with its address point: agree within 50 m, or move to the address point and say so.
+
+    A like-named place in `mapped` (OpenStreetMap, metric CRS) that sits by the listing, and not by the address point,
+    keeps the listing where it is: address points for ranges such as "6-20 South Ave" can be a block away.
 
     Without an address point, the Census geocoder can confirm a listing. It estimates positions along the street, so
     a mismatch there only lowers confidence and never moves a point.
     """
     metric = gdf.geometry.to_crs(METRIC)
     level, notes, offset, census_offset, geoms = [], [], [], [], []
-    for point, address, town, shared, postcode in zip(
-        metric, gdf["address"], gdf["town"], gdf["shared_address"], gdf["postcode"], strict=True
+    for point, name, address, town, shared, postcode in zip(
+        metric,
+        gdf["name"],
+        gdf["address"],
+        gdf["town"],
+        gdf["shared_address"],
+        gdf["postcode"],
+        strict=True,
     ):
         found = book.nearest(address, point, town) if address else None
         estimate = census.get(census_key(address, postcode))
@@ -221,6 +244,8 @@ def check_addresses(gdf: gpd.GeoDataFrame, book: AddressBook, census: dict) -> g
             notes.append(
                 f"{gap} m from its address point; kept, because the address covers a whole mall or campus"
             )
+        elif _mapped_at(point, found, name, mapped):
+            notes.append(f"Listing is {gap} m from its address point, but kept in place")
         else:
             # Listings are often placed at a street or lot centre. Address points are surveyed.
             notes.append(f"Listing was {gap} m from its address point; shown at the address point")
@@ -230,6 +255,23 @@ def check_addresses(gdf: gpd.GeoDataFrame, book: AddressBook, census: dict) -> g
     out["census_offset_m"] = census_offset
     out["geometry"] = gpd.GeoSeries(geoms, crs=METRIC).to_crs(CRS).values
     return out
+
+
+def _mapped_at(listing: shapely.Point, address: shapely.Point, name: str, mapped) -> bool:
+    """Whether OSM places it within 50 m of the listing and closer to that than to the address point."""
+    if mapped is None:
+        return False
+    near = mapped[mapped.distance(listing) <= FAR_M]
+    return any(
+        similar(name, n) >= 85 and p.distance(listing) < p.distance(address)
+        for n, p in zip(near["name"], near.geometry, strict=True)
+    )
+
+
+def of_kind(osm: gpd.GeoDataFrame | None, layer: str) -> gpd.GeoDataFrame | None:
+    if osm is None:
+        return None
+    return osm[[any(t.get(k) in v for k, v in OSM_KINDS[layer].items()) for t in osm["tags"]]]
 
 
 OSM_KINDS = {
@@ -268,15 +310,28 @@ def confirm_with_osm(gdf: gpd.GeoDataFrame, layer: str, osm: gpd.GeoDataFrame | 
     """A like-named OSM amenity of the same kind close by is a second source, so the place scores high."""
     if osm is None:
         return gdf
-    same = osm[[any(t.get(k) in v for k, v in OSM_KINDS[layer].items()) for t in osm["tags"]]]
-    tree, out = shapely.STRtree(same.geometry.values), gdf.copy()
+    same = of_kind(osm, layer)
+    tree, out = shapely.STRtree(same.geometry.values), gdf.assign(osm_agrees=False)
     for i, point in zip(gdf.index, gdf.geometry.to_crs(METRIC), strict=True):
         near = [same.iloc[j] for j in tree.query(point.buffer(OSM_NEAR_M))]
         near = [n for n in near if similar(gdf.loc[i, "name"], n["name"]) >= 85]
         if near:
             gap = round(min(n.geometry.distance(point) for n in near))
-            out.loc[i, "confidence"] = "high"
+            out.loc[i, "confidence"], out.loc[i, "osm_agrees"] = "high", True
             out.loc[i, "notes"] = f"{gdf.loc[i, 'notes']}. OpenStreetMap has it {gap} m away"
+    return out
+
+
+def flag_brands(gdf: gpd.GeoDataFrame, osm: gpd.GeoDataFrame | None) -> gpd.GeoDataFrame:
+    """Lower a gas station's confidence when OSM has the same forecourt under another brand."""
+    pumps, out = of_kind(osm, "poi_gas"), gdf.copy()
+    if pumps is None:
+        return out
+    for i, point in gdf.geometry.to_crs(METRIC).items():
+        here = set(pumps.loc[pumps.distance(point) <= 40, "name"])
+        if here and not any(similar(gdf.loc[i, "name"], n) >= 80 for n in here):
+            out.loc[i, "confidence"] = "low"
+            out.loc[i, "notes"] = f"{gdf.loc[i, 'notes']}. OpenStreetMap calls it {' / '.join(sorted(here))}"
     return out
 
 
@@ -342,23 +397,36 @@ def poi_layers(town_layer, **opts) -> tuple[dict[str, gpd.GeoDataFrame], pd.Data
     layers = {}
     for layer, rule in rules["layers"].items():
         found = dedupe(select(places, rule, rules["defaults"]["min_confidence"]))
-        found = confirm_with_osm(check_addresses(found, book, census), layer, osm)
+        found = confirm_with_osm(check_addresses(found, book, census, of_kind(osm, layer)), layer, osm)
         # Moving to address points can stack two listings of one place, so dedupe again, tightly.
         found = dedupe(found, radius=30)
         if "one_per_m" in rule:
             found = thin(found, rule["one_per_m"])
         found, listed = add_from_osm(found, layer, osm)
         review += listed
+        if layer == "poi_gas":
+            found = flag_brands(found, osm)
         if layer == "poi_worship":
             found["symbol"] = found["taxonomy"].map(symbol)
         layers[layer] = stamp(
-            found.drop(columns=["basic_category", "address_key", "shared_address", "postcode"]),
+            found.drop(
+                columns=["basic_category", "address_key", "shared_address", "postcode", "osm_agrees"],
+                errors="ignore",
+            ),
             layer,
             source="Overture Maps places",
             source_url="https://docs.overturemaps.org/guides/places/",
             retrieved_at=got.retrieved_at,
         )
-    layers["poi_named"] = named(places, book, **opts)
+    for layer, extra in named(places, book, **opts).items():
+        both = [layers[layer], extra] if layer in layers else [extra]
+        layers[layer] = stamp(
+            gpd.GeoDataFrame(pd.concat(both, ignore_index=True), crs=CRS).drop(columns="feature_id"),
+            layer,
+            source="",
+            source_url="",
+            retrieved_at="",
+        )
     return layers, pd.DataFrame(review)
 
 
@@ -380,25 +448,27 @@ def slug(name: str) -> str:
     return name.lower().replace(" ", "_").replace("$", "s")
 
 
-def named(places: gpd.GeoDataFrame, book: AddressBook, **opts) -> gpd.GeoDataFrame:
-    """Businesses the brief names by address. A missing address is left out, never guessed."""
+def named(places: gpd.GeoDataFrame, book: AddressBook, **opts) -> dict[str, gpd.GeoDataFrame]:
+    """Places listed one by one in pois.yaml, by layer. A missing address is left out, never guessed."""
     metric = places.to_crs(METRIC)
     rows = []
     for spec in load("pois")["named_places"]:
         point = book.lookup(spec["number"], spec["street"], spec["postcode"])
         if point is None:
             continue
+        said = spec.get("said_by", "the project brief")
         hits = (
             metric[metric["name"].str.contains(spec["place_regex"], case=False)]
             if "place_regex" in spec
             else metric[:0]
         )
         gap = round(hits.distance(point).min()) if len(hits) else None
-        agrees = gap is not None and gap <= FAR_M
+        agrees = gap is not None and gap <= (CAMPUS_M if spec.get("campus") else FAR_M)
         census = census_gap(spec, point, **opts)
         checked = "" if census is None else f" The Census geocoder puts the address {census} m away."
         rows.append(
             {
+                "layer": spec.get("layer", "poi_named"),
                 "name": spec["name"],
                 "address": spec["address"],
                 "town": spec["town"],
@@ -409,16 +479,19 @@ def named(places: gpd.GeoDataFrame, book: AddressBook, **opts) -> gpd.GeoDataFra
                 "notes": (
                     f"Address point, and a business listing {gap} m away agrees."
                     if agrees
-                    else "Address point is confirmed. That this business is there comes from the project brief only."
+                    else f"Address point is confirmed. That it is there comes from {said} only."
                 )
                 + checked,
             }
         )
     gdf = gpd.GeoDataFrame(rows, crs=METRIC).to_crs(CRS)
-    return stamp(
-        gdf,
-        "poi_named",
-        source="National Address Database (US DOT) via Overture addresses",
-        source_url="https://www.transportation.gov/gis/national-address-database",
-        retrieved_at=book.got.retrieved_at,
-    )
+    return {
+        layer: stamp(
+            found.drop(columns="layer"),
+            layer,
+            source="National Address Database (US DOT) via Overture addresses",
+            source_url="https://www.transportation.gov/gis/national-address-database",
+            retrieved_at=book.got.retrieved_at,
+        )
+        for layer, found in gdf.groupby("layer")
+    }

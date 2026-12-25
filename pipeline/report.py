@@ -128,8 +128,8 @@ def accuracy() -> str:
     if len(crashes):
         out += [
             f"- **Cyclist deaths.** FARS lists {(crashes['source'] == 'NHTSA FARS').sum()} inside the map for "
-            f"{AREA['fars_years'][0]} to {AREA['fars_years'][-1]}. NJDOT's crash records, which start in 2017, or another "
-            f"source confirm {crashes['second_source'].notna().sum()}, and only those are drawn."
+            f"{AREA['fars_years'][0]} to {AREA['fars_years'][-1]}. For later years the State Police list comes first. "
+            f"{crashes['second_source'].notna().sum()} deaths have a second source, and only those are drawn."
         ]
 
     out += [

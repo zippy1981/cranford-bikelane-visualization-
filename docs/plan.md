@@ -25,7 +25,7 @@ asked for next to what exists and what is proposed.
 | Parks | Hand trace | OSM shapes, county parks from NJDEP | OSM has the shapes, the state has the manager |
 | Bus, stations | Hand trace | NJ Transit GTFS | Official and refreshable |
 | Places | Hand-placed points | Overture places on address points, checked with OSM and the Census geocoder | Three independent checks |
-| Cyclist deaths | News | FARS, drawn only when NJDOT's crash records agree | Two official records |
+| Cyclist deaths | News | FARS, then the State Police list for 2025 and 2026, drawn only with a second source | Two records of each death |
 | Rail trails | Hand trace | OSM disused and abandoned rail | No official alignment was found. Low confidence |
 | Existing bike routes | None | OSM, plus a slot for the township's map | The township's map needs a manual export |
 | County safety corridors | None | Appendix H mileposts on NJDOT lines | Exact limits from the county |

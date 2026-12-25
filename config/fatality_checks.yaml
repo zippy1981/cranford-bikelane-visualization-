@@ -1,4 +1,27 @@
-# Cyclist deaths come from FARS and are drawn only when a second source has them. NJDOT's crash records are checked
-# automatically. For a FARS case they miss, someone can read another source and add it here as `case id: source`.
-# The case ids are in data/processed/checks/cyclist_deaths.csv. Never add a name, or a link to a page that gives one.
+# Cyclist deaths are drawn only when two sources have them. Never add a name, an age, or a link to a page that gives one.
+
+# FARS cases that neither NJDOT nor the State Police list has, but someone has checked elsewhere: `case id: source`.
+# The case ids are in data/processed/checks/cyclist_deaths.csv.
 confirmed: {}
+
+# FARS runs about two years behind. For newer years the State Police list gives the date, town and road. A death on it is
+# drawn once it has an entry here, with its place (a milepost, or the corner of a route and a street) and a second source.
+recent:
+  - date: 2025-08-04
+    town: Westfield
+    location: West North Avenue
+    sri: '20000610__'   # quoted, or YAML reads it as a number
+    milepost: 2.04
+    second_source: Westfield Police release of August 4, 2025
+    confidence: high
+    notes: >-
+      Placed at milepost 2.04 of County Route 610, as the State Police list says. The police release gives the 1000 block
+      of West North Avenue, which is the same spot.
+  - date: 2026-08-06
+    town: Mountainside
+    location: US 22 at New Providence Road
+    corner: {route: US 22, street: New Providence Road}
+    second_source: Local news reports of August 2026
+    confidence: medium
+    notes: >-
+      The State Police list gives the date, the town and Route 22. The corner comes from news reports only.

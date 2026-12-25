@@ -37,6 +37,8 @@ def jobs() -> list[tuple[str, object]]:
         ),
     ]
     listed += [(f"fars/{y}", partial(remote.fars, y)) for y in AREA["fars_years"]]
+    years = AREA["fars_years"] + AREA["newer_years"]
+    listed += [(f"njsp_crashes/{y}", partial(remote.njsp, y)) for y in years]
     listed.append(
         (
             "ss4a/appendix_h",

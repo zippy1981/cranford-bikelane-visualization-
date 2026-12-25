@@ -11,9 +11,9 @@ poi_food,Smashburger,1000 Morris Ave,Union,249.0,85.0,high
 poi_food,Applebee's Grill + Bar,1721 Morris Ave,Union,246.0,248.0,high
 poi_pools,Summit Family Aquatic Center,100 Ashwood Ave,Summit,244.0,5.0,medium
 poi_food,Starbucks,1000 Morris Ave,Union,231.0,85.0,high
-poi_food,Dunkin',6-20 South Ave E,Cranford,231.0,38.0,medium
+poi_food,Dunkin',6-20 South Ave E,Cranford,231.0,38.0,high
 poi_food,Blaze Pizza,1255 Raritan Rd,Clark,223.0,240.0,high
-poi_food,Applebee's,1255 Raritan Rd. Unit #310,Clark,220.0,240.0,medium
+poi_food,Applebee's,1255 Raritan Rd. Unit #310,Clark,220.0,240.0,high
 poi_food,Smashburger,1255 Raritan Rd.,Clark,213.0,240.0,high
 poi_food,Au Bon Pain,1000 Morris Ave,Union,202.0,85.0,medium
 poi_food,Jersey Mike's Subs,1000 Morris Ave,Union,196.0,85.0,high
@@ -23,8 +23,9 @@ poi_food,Chipotle Mexican Grill,1255 Raritan Rd,Clark,178.0,240.0,high
 poi_food,McDonald's,900 Springfield Rd,Union,171.0,155.0,medium
 poi_worship,Holy Spirit Roman Catholic Church,971 Suburban Rd,Union,166.0,83.0,high
 poi_food,Panera Bread,1255 Raritan Road,Clark,165.0,240.0,high
-poi_food,Sbp Inc,1074 Raritan Rd,Clark,141.0,41.0,medium
+poi_shopping,Clark Commons,1255 Raritan Rd,Clark,162.0,240.0,high
 poi_food,Clark Lunch Box,1074 Raritan Rd,Clark,141.0,41.0,medium
+poi_food,Sbp Inc,1074 Raritan Rd,Clark,141.0,41.0,medium
 poi_food,Vintage Coffee,901 Mountain Ave Ste 8,Springfield,131.0,139.0,medium
 poi_food,Dunkin',900 Springfield Road,Union,130.0,155.0,medium
 poi_food,Taste Of Flava,1255 Stuyvesant Ave,Union,108.0,127.0,medium
@@ -37,16 +38,16 @@ poi_food,Manhattan Bagel,1350 Galloping Hill Rd,Union,83.0,78.0,high
 poi_food,Così,200 Sheffield St  Ste 108,Mountainside,82.0,53.0,medium
 poi_pools,Westfield Pool Complex,713 Cumberland St,Westfield,77.0,,medium
 poi_food,Planet Smoothie,"1101 Morris Ave, Suite E",Union,77.0,122.0,medium
-poi_food,Wawel Delicatessen,571 Raritan Rd,Roselle,73.0,52.0,medium
 poi_worship,St. Michael the Archangel Roman Catholic Church,1212 Kelly St,Union,73.0,72.0,medium
+poi_food,Wawel Delicatessen,571 Raritan Rd,Roselle,73.0,52.0,medium
 poi_food,Taste It Presents- Gourmet Desserts,200 Sumner Ave,Roselle Park,73.0,,medium
 poi_schools,David Brearley Middle and High School,401 Monroe Ave,Kenilworth,72.0,257.0,medium
 poi_worship,Saint Joseph the Carpenter Church,140 E 3rd Ave,Roselle,71.0,67.0,high
 poi_schools,Washington Elementary School,900 St Marks Ave,Westfield,69.0,66.0,medium
 poi_schools,Cranford High School,201 West End Pl,Cranford,68.0,82.0,medium
 poi_worship,St. James the Apostle Roman Catholic Church,45 S Springfield Ave,Springfield,68.0,30.0,high
-poi_schools,Livingston Avenue School,75 Livingston Ave,Cranford,65.0,76.0,medium
 poi_worship,Destiny Living Ministries,570 South Ave E,Cranford,65.0,213.0,medium
+poi_schools,Livingston Avenue School,75 Livingston Ave,Cranford,65.0,76.0,medium
 poi_schools,Walnut Avenue Elementary School,370 Walnut Ave,Cranford,64.0,142.0,medium
 poi_food,First Watch,1235 W Chestnut Street,Union,62.0,83.0,medium
 poi_schools,Roselle Catholic High School,350 Raritan Rd,Roselle,61.0,49.0,medium
@@ -61,758 +62,768 @@ poi_schools,Union High School,2350 N 3rd St,Union,55.0,37.0,high
 poi_worship,Cranford United Methodist Church,201 Lincoln Ave E,Cranford,54.0,56.0,medium
 poi_food,Mr. Bin Sushi & Grill,123 N Union Ave #3,Cranford,54.0,108.0,high
 poi_food,River and Rail Cantina,230 South Avenue East,Cranford,53.0,96.0,high
-poi_food,Baskin-Robbins,2639 Morris Ave,Union,52.0,46.0,medium
 poi_food,Phoenix Bar and Grill,103 Union Ave,Union,52.0,,medium
 poi_food,Pmpm Inc,2443 Vauxhall Rd,Union,52.0,89.0,medium
-poi_food,Tacos Mexican Grill 2,1255 Stuyvesant Ave,Union,51.0,127.0,medium
-poi_pools,Summit Hill Pool,100 Stone Hill Rd,Springfield,51.0,547.0,medium
+poi_food,Baskin-Robbins,2639 Morris Ave,Union,52.0,46.0,medium
 poi_food,Mike's Bagel Deli & Pizza,711 E 1st Ave,Roselle,51.0,88.0,medium
 poi_schools,St Theresa's School,540 Washington Ave,Kenilworth,51.0,35.0,medium
 poi_schools,Carl H Kumpf Middle School,59 Mildred Terrace,Clark,51.0,104.0,medium
-poi_shopping,Central Plaza,142 Central Ave,Clark,50.0,,high
+poi_pools,Summit Hill Pool,100 Stone Hill Rd,Springfield,51.0,547.0,medium
+poi_food,Tacos Mexican Grill 2,1255 Stuyvesant Ave,Union,51.0,127.0,medium
 poi_schools,Bloomingdale Avenue School,200 Bloomingdale Ave,Cranford,50.0,,high
-poi_food,Crumbl - Union,1235 W Chestnut St  Unit 5c,Union,47.0,83.0,high
+poi_shopping,Central Plaza,142 Central Ave,Clark,50.0,,high
 poi_food,D'Colombia Restaurant & Bakery,711 E 1st Ave,Roselle,47.0,88.0,high
-poi_food,Bubbakoo's Burritos,301 Central Ave,Clark,47.0,,high
 poi_food,Aj Business Enterprise Llc,1235 W Chestnut St,Union,47.0,83.0,high
-poi_schools,Roselle Park High School,185 W Webster Ave,Roselle Park,46.0,172.0,high
-poi_schools,Holy Trinity School,336 1st St,Westfield,46.0,66.0,high
+poi_food,Bubbakoo's Burritos,301 Central Ave,Clark,47.0,,high
+poi_food,Crumbl - Union,1235 W Chestnut St  Unit 5c,Union,47.0,83.0,high
 poi_schools,Thelma L Sandmeier School,666 S Springfield Ave,Springfield,46.0,125.0,high
-poi_worship,Dharmachakra Buddhist Center,2933 Vauxhall Rd,Union,45.0,82.0,high
+poi_schools,Holy Trinity School,336 1st St,Westfield,46.0,66.0,high
+poi_schools,Roselle Park High School,185 W Webster Ave,Roselle Park,46.0,172.0,high
 poi_shopping,Central Center-Shoprite,76 Central Ave,Clark,45.0,338.0,high
 poi_food,Cinnaholic,18 Elm St,Westfield,45.0,28.0,high
-poi_shopping,Garwood Plaza,329 North Ave,Garwood,44.0,33.0,high
-poi_worship,Holy Trinity Roman Catholic,315 1st St,Westfield,44.0,17.0,high
+poi_worship,Dharmachakra Buddhist Center,2933 Vauxhall Rd,Union,45.0,82.0,high
 poi_food,Wei's Buffet,711 E 1st Ave,Roselle,44.0,88.0,high
+poi_worship,Holy Trinity Roman Catholic,315 1st St,Westfield,44.0,17.0,high
+poi_shopping,Garwood Plaza,329 North Ave,Garwood,44.0,33.0,high
 poi_food,Baskin-Robbins,705 Boulevard,Kenilworth,42.0,35.0,high
 poi_shopping,Commerce Center East and West,1060 Raritan Rd,Clark,41.0,107.0,high
-poi_food,Smarties,1091 Lousons Rd,Union,40.0,116.0,high
-poi_food,Rita's Italian Ice & Frozen Custard,108 Chestnut St,Roselle,40.0,53.0,high
 poi_food,Five Guys,2933 Vauxhall Rd,Union,40.0,60.0,high
+poi_food,Smarties,1091 Lousons Rd,Union,40.0,116.0,high
 poi_gas,Sunoco,401 North Ave E,Cranford,40.0,50.0,high
+poi_food,Rita's Italian Ice & Frozen Custard,108 Chestnut St,Roselle,40.0,53.0,high
 poi_food,Burgerim.union,1235 W Chestnut St,Union,40.0,83.0,high
 poi_worship,First Congregational Church,125 Elmer St,Westfield,39.0,73.0,high
 poi_food,Chen's 22,901 Mountain Ave Ste 9,Springfield,39.0,139.0,high
-poi_municipal,Township of Union Police Department,981 Caldwell Ave #1,Union,38.0,103.0,high
-poi_food,American Melts,515 Springfield Rd,Union,38.0,62.0,high
-poi_gas,Amoco,421 Central Ave,Westfield,38.0,65.0,high
-poi_worship,Connecticut Farms Presbyterian Church,888 Stuyvesant Ave,Union,38.0,134.0,high
 poi_food,Cajun Union Llc,965 Jefferson Ave,Union,38.0,31.0,high
-poi_food,Jersey Mike's,301 Central Ave,Clark,37.0,,high
+poi_worship,Connecticut Farms Presbyterian Church,888 Stuyvesant Ave,Union,38.0,134.0,high
+poi_food,American Melts,515 Springfield Rd,Union,38.0,62.0,high
+poi_gas,Amoco,421 Central Ave,Westfield,38.0,65.0,low
+poi_municipal,Township of Union Police Department,981 Caldwell Ave #1,Union,38.0,103.0,high
 poi_food,"Willow Kacie, Llc",600 W Westfield Ave,Roselle Park,37.0,36.0,high
+poi_food,Jersey Mike's,301 Central Ave,Clark,37.0,,high
 poi_worship,First Presbyterian Church of Cranford,11 Springfield Ave,Cranford,37.0,86.0,high
+poi_local,ShopRite of Garwood,563 North Ave,Garwood,36.0,84.0,high
+poi_municipal,Township of Union Fire Department Station 2,2493 Vauxhall Rd,Union,35.0,50.0,high
+poi_municipal,Garwood Fire Department,403 South Ave,Garwood,35.0,48.0,high
+poi_food,Believe And Excel Llc,13 Eastman St,Cranford,35.0,51.0,high
+poi_food,Cake Artist Cafe,8 Eastman St,Cranford,35.0,37.0,high
 poi_schools,Valley Road Elementary School,150 Valley Rd,Clark,35.0,173.0,high
 poi_schools,Mother Seton Regional High School,1 Valley Rd,Clark,35.0,79.0,high
-poi_worship,Temple Emanu-El,756 E Broad St,Westfield,35.0,34.0,high
-poi_municipal,Garwood Fire Department,403 South Ave,Garwood,35.0,48.0,high
-poi_municipal,Township of Union Fire Department Station 2,2493 Vauxhall Rd,Union,35.0,50.0,high
-poi_food,Believe And Excel Llc,13 Eastman St,Cranford,35.0,51.0,high
 poi_pools,Centennial Avenue Pool,401 Centennial Ave,Cranford,35.0,262.0,high
-poi_food,Cake Artist Cafe,8 Eastman St,Cranford,35.0,37.0,high
+poi_worship,Temple Emanu-El,756 E Broad St,Westfield,35.0,34.0,high
+poi_food,Prima Pizza,"719 Mountain Ave, 719 Mountain Ave",Springfield,34.0,24.0,high
 poi_food,Bubbakoo's Burritos,1350 Galloping Hill Rd,Union,34.0,132.0,high
 poi_food,Subway,108 Chestnut Street,Roselle,34.0,53.0,high
-poi_food,Prima Pizza,"719 Mountain Ave, 719 Mountain Ave",Springfield,34.0,24.0,high
 poi_schools,Leonard V. Moore Middle School,720 Locust St,Roselle,33.0,104.0,high
-poi_worship,Redeemer Lutheran Church,229 Cowperthwaite Pl,Westfield,33.0,28.0,high
 poi_worship,Calvary Lutheran Church Cranford,108 Eastman St,Cranford,33.0,39.0,high
 poi_worship,St Luke and All Saints Episcopal,398 Chestnut St,Union,33.0,46.0,high
+poi_worship,Redeemer Lutheran Church,229 Cowperthwaite Pl,Westfield,33.0,28.0,high
 poi_gas,Sunoco Gas Station,437 Lehigh Ave,Union,32.0,28.0,high
 poi_food,Dunkin',323 North Ave,Garwood,32.0,68.0,high
-poi_food,Moe's Southwest Grill,315 North Ave,Garwood,31.0,,high
+poi_food,Beach Tacos Mexican Grill,905 Mountain Ave,Springfield,31.0,87.0,high
+poi_worship,Macedonia Christian Church,186 Burkley Pl,Union,31.0,15.0,high
 poi_schools,The Patrick School,501 Green Ln,Union,31.0,,high
 poi_food,Manhattan Bagel,210 South Ave W,Westfield,31.0,93.0,high
-poi_worship,Macedonia Christian Church,186 Burkley Pl,Union,31.0,15.0,high
-poi_food,Beach Tacos Mexican Grill,905 Mountain Ave,Springfield,31.0,87.0,high
 poi_food,YU Noodles,323 North Ave,Garwood,31.0,68.0,high
-poi_gas,Shell,809 Central Ave,Westfield,30.0,48.0,high
+poi_food,Moe's Southwest Grill,315 North Ave,Garwood,31.0,,high
 poi_food,"Jm Clark, Llc",301 Central Ave Unit 4,Clark,30.0,,high
 poi_schools,Trivium Academy of New Jersey,229 Cowperthwaite Pl,Westfield,30.0,28.0,high
 poi_food,The Hub,36 Valley Rd,Clark,29.0,56.0,high
-poi_food,Ciao Bello Restaurants,220 South Avenue East,Cranford,28.0,53.0,high
-poi_dairy_queen,Dairy Queen,2625 Morris Ave,Union,28.0,81.0,high
-poi_schools,Beadleston High School,1571 Lamberts Mill Rd,Westfield,28.0,117.0,high
-poi_schools,Dr. Charles C. Polk Elementary,1100 Warren St,Roselle,28.0,62.0,high
-poi_schools,James Caldwell Elementary School,36 Caldwell Pl,Springfield,28.0,26.0,high
-poi_food,Deaf Shark Coffee,900 Green Ln,Union,28.0,4560.0,high
 poi_worship,Calvary Assembly of God,242 Shunpike Rd,Springfield,28.0,104.0,high
+poi_schools,James Caldwell Elementary School,36 Caldwell Pl,Springfield,28.0,26.0,high
+poi_schools,Dr. Charles C. Polk Elementary,1100 Warren St,Roselle,28.0,62.0,high
+poi_schools,Beadleston High School,1571 Lamberts Mill Rd,Westfield,28.0,117.0,high
+poi_food,Ciao Bello Restaurants,220 South Avenue East,Cranford,28.0,53.0,high
+poi_local,Cranford Post Office,3 Miln St,Cranford,28.0,46.0,high
+poi_food,Deaf Shark Coffee,900 Green Ln,Union,28.0,4560.0,high
 poi_food,Dunkin',719 Mountain Ave,Springfield,28.0,24.0,high
-poi_food,Joe's Pizza & Pasta,2062 Springfield Ave,Union,27.0,54.0,high
+poi_dairy_queen,Dairy Queen,2625 Morris Ave,Union,28.0,81.0,high
 poi_schools,Ernest J Finizio-Aldene Elementary School,339 W Webster Ave,Roselle Park,27.0,116.0,high
-poi_food,Rockn' Joe Coffeehouse and Bistro,5 Eastman St,Cranford,27.0,31.0,high
-poi_schools,St Michael School,100 Alden St,Cranford,27.0,34.0,high
 poi_food,Pao da Casa,945 Stuyvesant Ave.,Union,27.0,53.0,high
-poi_food,Ebenezer Mexican Food & Pizzeria,521 Westfield Ave W,Roselle Park,26.0,58.0,high
+poi_schools,St Michael School,100 Alden St,Cranford,27.0,34.0,high
+poi_municipal,Garwood Police Department,403 South Ave,Garwood,27.0,48.0,high
+poi_food,Rockn' Joe Coffeehouse and Bistro,5 Eastman St,Cranford,27.0,31.0,high
+poi_food,Joe's Pizza & Pasta,2062 Springfield Ave,Union,27.0,54.0,high
+poi_worship,World Mission Society Church Of God,478 South Ave E,Cranford,26.0,20.0,high
 poi_food,CAVA,1235 W Chestnut St,Union,26.0,83.0,high
 poi_food,Chimichanga Taqueria,521 Westfield Ave W,Roselle Park,26.0,58.0,high
-poi_worship,World Mission Society Church Of God,478 South Ave E,Cranford,26.0,20.0,high
-poi_food,Amazon Cafe,20 N Union Ave,Cranford,25.0,70.0,high
-poi_food,La Braise African Grill,247 Morris Ave,Springfield,25.0,4.0,high
-poi_food,KouKou Coffee,1065 Raritan Rd,Clark,25.0,28.0,high
-poi_food,Turning Point of Westfield,137 Central Ave,Westfield,25.0,26.0,high
-poi_municipal,Mountainside Fire Department,210 New Providence Rd,Mountainside,25.0,73.0,high
-poi_schools,Jonathan Dayton High School,139 Mountain Ave,Springfield,25.0,77.0,high
+poi_food,Ebenezer Mexican Food & Pizzeria,521 Westfield Ave W,Roselle Park,26.0,58.0,high
 poi_schools,Florence M Gaudineer Middle School,75 S Springfield Ave,Springfield,25.0,155.0,high
 poi_food,1958 Cuban Cuisine,301 South Ave W,Westfield,25.0,38.0,high
+poi_food,Amazon Cafe,20 N Union Ave,Cranford,25.0,70.0,high
 poi_worship,St Paul's Episcopal Church,414 E Broad St,Westfield,25.0,24.0,high
+poi_schools,Jonathan Dayton High School,139 Mountain Ave,Springfield,25.0,77.0,high
 poi_municipal,Springfield Police Department,100 Mountain Ave,Springfield,25.0,,high
+poi_food,La Braise African Grill,247 Morris Ave,Springfield,25.0,4.0,high
+poi_food,KouKou Coffee,1065 Raritan Rd,Clark,25.0,28.0,high
+poi_municipal,Mountainside Fire Department,210 New Providence Rd,Mountainside,25.0,73.0,high
+poi_schools,Union College,1033 Springfield Ave,Cranford,25.0,153.0,high
+poi_food,Turning Point of Westfield,137 Central Ave,Westfield,25.0,26.0,high
 poi_schools,Roosevelt Intermediate School,301 Clark St,Westfield,24.0,43.0,high
-poi_food,Addams Tavern,115 Elm St,Westfield,24.0,36.0,high
 poi_food,Yi Noodle&Sushi Taco,1018 Stuyvesant Ave,Union,24.0,29.0,high
-poi_gas,US Gas,1444 Stuyvesant Ave,Union,24.0,35.0,high
 poi_municipal,Roselle Borough Hall,210 Chestnut St,Roselle,24.0,46.0,high
+poi_gas,US Gas,1444 Stuyvesant Ave,Union,24.0,35.0,high
 poi_gas,Speedway,1201 Springfield Rd,Union,24.0,35.0,high
-poi_worship,Liquid Church,1180 Spruce Dr,Mountainside,24.0,286.0,high
+poi_food,Addams Tavern,115 Elm St,Westfield,24.0,36.0,high
 poi_worship,Groundbreakers Church NJ,60 Astor Pl,Springfield,24.0,65.0,high
 poi_food,Rye Deli,779 Mountain Ave,Springfield,24.0,28.0,high
-poi_food,Se Salio el Pollo 2,711 E 1st Ave,Roselle,23.0,88.0,high
-poi_food,Spoonful Masala,200 South Ave E,Cranford,23.0,31.0,high
-poi_schools,Washington Elementary School,501 Washington Ave,Roselle,23.0,71.0,high
+poi_worship,Liquid Church,1180 Spruce Dr,Mountainside,24.0,286.0,high
 poi_schools,Roselle Park Middle School,57 W Grant Ave,Roselle Park,23.0,73.0,high
-poi_worship,Holy Cross Lutheran Church,108 Eastman St  Unit 2,Cranford,23.0,39.0,high
+poi_schools,Washington Elementary School,501 Washington Ave,Roselle,23.0,71.0,high
+poi_food,Se Salio el Pollo 2,711 E 1st Ave,Roselle,23.0,88.0,high
 poi_worship,Temple Beth Or Beth Torah,111 Valley Rd,Clark,23.0,57.0,high
 poi_food,China Tasty,115 Westfield Ave W,Roselle Park,23.0,35.0,high
-poi_schools,Harrison Elementary School,310 Harrison Ave,Roselle,23.0,55.0,high
+poi_worship,Holy Cross Lutheran Church,108 Eastman St  Unit 2,Cranford,23.0,39.0,high
 poi_schools,Battle Hill Elementary School,2600 Killian Pl,Union,23.0,68.0,high
-poi_gas,Conoco,361 Centennial Ave,Cranford,22.0,28.0,high
+poi_schools,Harrison Elementary School,310 Harrison Ave,Roselle,23.0,55.0,high
+poi_food,Spoonful Masala,200 South Ave E,Cranford,23.0,31.0,high
 poi_food,Clkdin Llc,1030 Raritan Rd,Clark,22.0,,high
-poi_food,Cafe Teasia,1 South Ave E,Cranford,22.0,51.0,high
 poi_food,Burnet Deli and Grill,1774 Burnet Ave,Union,22.0,34.0,high
-poi_municipal,Cranford Public Library,224 Walnut Ave,Cranford,21.0,105.0,high
-poi_schools,Jefferson Elementary School,1200 Boulevard,Westfield,21.0,84.0,high
+poi_food,Cafe Teasia,1 South Ave E,Cranford,22.0,51.0,high
+poi_gas,Conoco,361 Centennial Ave,Cranford,22.0,28.0,high
 poi_food,Yeung's Chinese Kitchen,132 Chestnut St,Roselle,21.0,76.0,high
-poi_schools,Jefferson Elementary School,155 Hilton Ave,Union,21.0,175.0,high
-poi_food,Clove Garden Garwood,348 North Ave,Garwood,21.0,28.0,high
-poi_food,Boxwood Coffee Roasters,143 E Broad St,Westfield,21.0,33.0,high
-poi_food,Schmalz's European Provisions,66 Fadem Rd,Springfield,21.0,84.0,high
+poi_schools,Jefferson Elementary School,1200 Boulevard,Westfield,21.0,84.0,high
+poi_municipal,Cranford Public Library,224 Walnut Ave,Cranford,21.0,105.0,high
 poi_food,Triple J Bagels Llc,1350 Galloping Hill Rd,Union,21.0,132.0,high
-poi_food,Lc Roselle Park Nj Llc,74 W Westfield Ave,Roselle Park,21.0,35.0,high
-poi_food,Planet Smoothie,23 Elm St,Westfield,21.0,18.0,high
+poi_schools,Jefferson Elementary School,155 Hilton Ave,Union,21.0,175.0,high
 poi_food,Kennedy Fried Chicken,1201 E St Georges Ave,Roselle,21.0,59.0,high
 poi_food,Las Americas Bakery II,202 Chestnut St,Roselle,21.0,23.0,high
+poi_food,Lc Roselle Park Nj Llc,74 W Westfield Ave,Roselle Park,21.0,35.0,high
+poi_food,Boxwood Coffee Roasters,143 E Broad St,Westfield,21.0,33.0,high
 poi_worship,The Salvation Army New Jersey Division,4 Gary Rd,Union,21.0,27.0,high
 poi_worship,Temple Beth-El Mekor Chayim,338 Walnut Ave,Cranford,21.0,107.0,high
-poi_food,Welsh Farm Garwood,252 North Ave,Garwood,20.0,80.0,high
-poi_food,Wang Wok N Roll Llc,2626 Morris Ave Unit A,Union,20.0,17.0,high
-poi_food,New Lins Garden,400 Amsterdam Ave,Roselle,20.0,16.0,high
-poi_food,MrBeast Burger,124 Locust St,Roselle,20.0,81.0,high
+poi_food,Schmalz's European Provisions,66 Fadem Rd,Springfield,21.0,84.0,high
+poi_food,Planet Smoothie,23 Elm St,Westfield,21.0,18.0,high
+poi_food,Clove Garden Garwood,348 North Ave,Garwood,21.0,28.0,high
 poi_food,The Salem Roadhouse Cafe,829 Salem Rd,Union,20.0,47.0,high
 poi_food,Starbucks,200 S Ave E Suite 101,Cranford,20.0,,high
-poi_schools,Cornerstone Day School,1101 Bristol Rd,Mountainside,20.0,129.0,high
-poi_schools,Hannah Caldwell Elementary School,1120 Commerce Ave,Union,20.0,104.0,high
-poi_schools,Burnet Middle School,1000 Caldwell Ave,Union,20.0,124.0,high
-poi_food,8thai Restaurant,103 Miln St,Cranford,20.0,26.0,high
-poi_gas,Express Fuel,636 Boulevard,Kenilworth,20.0,100.0,high
-poi_gas,Shell,575 Chestnut St,Union,20.0,29.0,high
-poi_schools,Hamilton School,1231 Burnet Ave,Union,20.0,49.0,high
-poi_gas,"CRANFORD FUEL, LLC",464 SOUTH AVE E,Cranford,20.0,60.0,high
-poi_food,O' Sole Mio Pizzeria Ristorante,1210 Raritan Rd,Cranford,20.0,54.0,high
-poi_food,Scaturro's Pizzeria & Cafe,1210 Raritan Rd,Cranford,20.0,54.0,high
+poi_municipal,Clark Police Department,315 Westfield Ave,Clark,20.0,45.0,high
 poi_food,Pho Way,1040D Stuyvesant Ave.,Union,20.0,40.0,high
 poi_food,Farinolio Westfield NJ,121 E Broad St,Westfield,20.0,27.0,high
-poi_food,Boston Market - 195,523 Chestnut St,Union,20.0,38.0,high
 poi_food,Daisy's Taste of Cuba,2 North Ave,Garwood,20.0,37.0,high
+poi_food,8thai Restaurant,103 Miln St,Cranford,20.0,26.0,high
+poi_schools,Hamilton School,1231 Burnet Ave,Union,20.0,49.0,high
+poi_food,Scaturro's Pizzeria & Cafe,1210 Raritan Rd,Cranford,20.0,54.0,high
+poi_gas,Shell,575 Chestnut St,Union,20.0,29.0,high
+poi_food,O' Sole Mio Pizzeria Ristorante,1210 Raritan Rd,Cranford,20.0,54.0,high
+poi_food,Wang Wok N Roll Llc,2626 Morris Ave Unit A,Union,20.0,17.0,high
+poi_gas,Express Fuel,636 Boulevard,Kenilworth,20.0,100.0,high
+poi_food,New Lins Garden,400 Amsterdam Ave,Roselle,20.0,16.0,high
+poi_food,MrBeast Burger,124 Locust St,Roselle,20.0,81.0,high
 poi_food,Big Apple Pizza,700 Boulevard,Kenilworth,20.0,53.0,high
-poi_municipal,Clark Police Department,315 Westfield Ave,Clark,20.0,45.0,high
+poi_food,Boston Market - 195,523 Chestnut St,Union,20.0,38.0,high
+poi_food,Welsh Farm Garwood,252 North Ave,Garwood,20.0,80.0,high
+poi_schools,Cornerstone Day School,1101 Bristol Rd,Mountainside,20.0,129.0,high
+poi_schools,Burnet Middle School,1000 Caldwell Ave,Union,20.0,124.0,high
+poi_schools,Hannah Caldwell Elementary School,1120 Commerce Ave,Union,20.0,104.0,high
 poi_schools,Lincoln Franklin Elementary,400 2nd Ave,Garwood,20.0,56.0,high
-poi_food,G & R Guarda Llc,1100 South Ave W,Westfield,19.0,48.0,high
-poi_food,La Famiglia Sorrento,631 Central Ave,Westfield,19.0,73.0,high
-poi_worship,Ernest Leonard Ministries,301 Tucker Ave,Union,19.0,45.0,high
-poi_food,Quick N Out Deli,1774 Burnet Ave,Union,19.0,34.0,high
-poi_food,Rock 'n' Joe,20 Prospect St,Westfield,19.0,32.0,high
 poi_worship,Christ Embassy,20 Stahuber Ave,Union,19.0,65.0,high
-poi_food,Papa Ganache Cranford,106 N Union Ave,Cranford,19.0,12.0,high
-poi_food,Dunkin',315 Central Ave,Clark,19.0,,high
-poi_municipal,Cranford Municipal Building,8 Springfield Ave,Cranford,19.0,53.0,high
-poi_food,China Star,550 North Ave,Union,19.0,249.0,high
 poi_municipal,Cranford Police Department,8 Springfield Ave,Cranford,19.0,53.0,high
 poi_gas,BP,1701 Stuyvesant Ave,Union,19.0,41.0,high
-poi_gas,Power Gas,2445 Morris Ave,Union,19.0,34.0,high
-poi_pools,Springfield Community Pool,44 Morrison Rd,Springfield,19.0,226.0,high
 poi_food,lin's MaLa,1018 Stuyvesant Ave.,Union,19.0,29.0,high
-poi_food,Siano Group Inc,20 Commerce Dr,Cranford,18.0,94.0,high
-poi_gas,BP,2195 Springfield Ave,Union,18.0,31.0,high
-poi_food,Jersey Mike's,1350 Galloping Hill Rd,Union,18.0,83.0,high
+poi_pools,Springfield Community Pool,44 Morrison Rd,Springfield,19.0,226.0,high
+poi_food,Quick N Out Deli,1774 Burnet Ave,Union,19.0,34.0,high
+poi_food,Rock 'n' Joe,20 Prospect St,Westfield,19.0,32.0,high
+poi_food,Papa Ganache Cranford,106 N Union Ave,Cranford,19.0,12.0,high
+poi_worship,Ernest Leonard Ministries,301 Tucker Ave,Union,19.0,45.0,high
+poi_local,Children's Specialized Hospital,150 New Providence Rd,Mountainside,19.0,99.0,high
+poi_food,China Star,550 North Ave,Union,19.0,249.0,high
+poi_food,Dunkin',315 Central Ave,Clark,19.0,,high
+poi_gas,Power Gas,2445 Morris Ave,Union,19.0,34.0,high
+poi_food,G & R Guarda Llc,1100 South Ave W,Westfield,19.0,48.0,high
+poi_municipal,Winfield Fire Department,14 Gulfstream Ave,Winfield,19.0,78.0,high
+poi_municipal,Cranford Municipal Building,8 Springfield Ave,Cranford,19.0,53.0,high
+poi_food,La Famiglia Sorrento,631 Central Ave,Westfield,19.0,73.0,high
+poi_worship,Mision Cristiana El Calvario,1150 Morris Ave,Union,18.0,29.0,high
 poi_food,Roosterspin,251 N Ave W,Westfield,18.0,,high
-poi_food,Burger & Brisket,111 E Westfield Ave,Roselle Park,18.0,30.0,high
-poi_food,Big Lous,595 Chestnut St,Union,18.0,34.0,high
+poi_food,Siano Group Inc,20 Commerce Dr,Cranford,18.0,94.0,high
+poi_food,Jersey Mike's,1350 Galloping Hill Rd,Union,18.0,83.0,high
+poi_worship,Iglesia Cristiana Amor Agape,301 Chestnut St,Roselle Park,18.0,43.0,high
 poi_food,El rancho mini market,11 W Westfield Ave,Roselle Park,18.0,17.0,high
 poi_food,Carlo's Bakery,21 E Broad St,Westfield,18.0,48.0,high
-poi_worship,Mision Cristiana El Calvario,1150 Morris Ave,Union,18.0,29.0,high
-poi_worship,Iglesia Cristiana Amor Agape,301 Chestnut St,Roselle Park,18.0,43.0,high
 poi_food,Crepes & Co Lokal Coffee,103 Miln St,Cranford,18.0,26.0,high
-poi_bike_shops,Cranford Bike Shop,109 N Union Ave,Cranford,17.0,28.0,high
-poi_gas,Shell,1568 Stuyvesant Ave,Union,17.0,31.0,high
-poi_food,Taco Bell,160 South Avenue,Garwood,17.0,35.0,high
-poi_food,Splash Of Thai,321 South Ave W,Westfield,17.0,81.0,high
-poi_food,Tarantella's Ristorante,1199 Raritan Rd,Clark,17.0,49.0,high
-poi_food,Bfelm Inc,35 Elm St,Westfield,17.0,17.0,high
-poi_food,Welshfarm nealtican fiestas,521 W Westfield Ave,Roselle Park,17.0,58.0,high
-poi_worship,St Paul's Calvary United Church of God,2780 Vauxhall Rd,Union,17.0,29.0,high
-poi_worship,Temple Beth Ahm Yisrael,60 Temple Dr,Springfield,17.0,99.0,high
-poi_food,Pencil Point Kids Entertainment Cafe,973 Stuyvesant Ave,Union,17.0,28.0,high
-poi_food,POKE HOUSE INC,22 EASTMAN St,Cranford,17.0,30.0,high
-poi_municipal,Clark Volunteer Fire Department,865 Raritan Rd,Clark,17.0,33.0,high
-poi_food,It's Delicious Ice Cream,152 Central Ave,Clark,17.0,,high
-poi_food,Chipotle Mexican Grill,1101 Morris Ave,Union,17.0,122.0,high
-poi_worship,Saint Luke African Methodist Episcopal Zion Church,500 Downer St,Westfield,17.0,22.0,high
-poi_worship,St. Theresa's Roman Catholic Church,541 Washington Ave,Kenilworth,17.0,51.0,high
-poi_schools,The Arc Kohler School,1137 Globe Ave,Mountainside,17.0,54.0,high
-poi_food,Hook & Reel Cajun Seafood & Bar,965 Jefferson Ave,Union,17.0,31.0,high
-poi_food,Folklore Artisanal Taco,101 N Ave W,Cranford,17.0,,high
-poi_food,Track 5 Coffee,5 Eastman St,Cranford,17.0,31.0,high
-poi_food,Dazzling Group Llc,321 South Ave W,Westfield,17.0,81.0,high
+poi_gas,BP,2195 Springfield Ave,Union,18.0,31.0,high
+poi_food,Burger & Brisket,111 E Westfield Ave,Roselle Park,18.0,30.0,high
+poi_food,Big Lous,595 Chestnut St,Union,18.0,34.0,high
 poi_schools,Orange Avenue School,901 Orange Ave,Cranford,17.0,190.0,high
+poi_food,Track 5 Coffee,5 Eastman St,Cranford,17.0,31.0,high
+poi_food,Welshfarm nealtican fiestas,521 W Westfield Ave,Roselle Park,17.0,58.0,high
+poi_schools,The Arc Kohler School,1137 Globe Ave,Mountainside,17.0,54.0,high
+poi_bike_shops,Cranford Bike Shop,109 N Union Ave,Cranford,17.0,28.0,high
 poi_food,Casa Di Pietro,24 N 20th St,Kenilworth,17.0,55.0,high
+poi_food,Splash Of Thai,321 South Ave W,Westfield,17.0,81.0,high
+poi_food,Bfelm Inc,35 Elm St,Westfield,17.0,17.0,high
+poi_food,Chipotle Mexican Grill,1101 Morris Ave,Union,17.0,122.0,high
 poi_food,Suspenders Restaurant & Pub,1131 Magie Ave,Union,17.0,19.0,high
-poi_worship,First Baptist Church of Cranford,100 High St,Cranford,16.0,47.0,high
-poi_food,Il Forno Pizza,349 Chestnut St,Union,16.0,27.0,high
-poi_worship,St Mark's AME Church,34 High St,Cranford,16.0,26.0,high
-poi_worship,St Demetrios Greek Orthodox Church,721 Rahway Ave,Union,16.0,38.0,high
-poi_food,Greco Roma Pizza & Grill,615 Boulevard,Kenilworth,16.0,25.0,high
-poi_food,George's Union Subs,641 Chestnut St,Union,16.0,19.0,high
-poi_food,Brooklyn Pizza,2 South Ave W,Cranford,16.0,25.0,high
-poi_food,"Fjag, Llc",719 Mountain Ave,Springfield,16.0,24.0,high
-poi_food,Emily's Portuguese Bakery,962 Stuyvesant Ave,Union,16.0,55.0,high
-poi_worship,Townley Presbyterian Church,829 Salem Rd,Union,16.0,76.0,high
-poi_food,Tomato Garden Chinese Restaurant,239 Morris Ave,Springfield,16.0,33.0,high
-poi_food,Wingstop,10 E Westfield Ave,Roselle Park,16.0,13.0,high
+poi_food,Tarantella's Ristorante,1199 Raritan Rd,Clark,17.0,49.0,high
+poi_food,Taco Bell,160 South Avenue,Garwood,17.0,35.0,high
+poi_food,Dazzling Group Llc,321 South Ave W,Westfield,17.0,81.0,high
+poi_worship,Temple Beth Ahm Yisrael,60 Temple Dr,Springfield,17.0,99.0,high
+poi_food,Hook & Reel Cajun Seafood & Bar,965 Jefferson Ave,Union,17.0,31.0,high
+poi_municipal,Clark Volunteer Fire Department,865 Raritan Rd,Clark,17.0,33.0,high
+poi_food,POKE HOUSE INC,22 EASTMAN St,Cranford,17.0,30.0,high
+poi_food,Pencil Point Kids Entertainment Cafe,973 Stuyvesant Ave,Union,17.0,28.0,high
+poi_food,It's Delicious Ice Cream,152 Central Ave,Clark,17.0,,high
+poi_worship,St. Theresa's Roman Catholic Church,541 Washington Ave,Kenilworth,17.0,51.0,high
+poi_worship,St Paul's Calvary United Church of God,2780 Vauxhall Rd,Union,17.0,29.0,high
+poi_worship,Saint Luke African Methodist Episcopal Zion Church,500 Downer St,Westfield,17.0,22.0,high
+poi_gas,Shell,1568 Stuyvesant Ave,Union,17.0,31.0,high
+poi_food,Folklore Artisanal Taco,101 N Ave W,Cranford,17.0,,high
+poi_schools,St James The Apostle School,41 S Springfield Ave,Springfield,16.0,32.0,high
 poi_bike_shops,Hilltop Bicycles,314 Springfield Ave,Summit,16.0,14.0,high
+poi_food,Lagar Restaurant,1252 Stuyvesant Ave,Union,16.0,35.0,high
+poi_food,Tomato Garden Chinese Restaurant,239 Morris Ave,Springfield,16.0,33.0,high
+poi_worship,Bethel Baptist Church,539 Trinity Pl,Westfield,16.0,25.0,high
+poi_food,Wingstop,10 E Westfield Ave,Roselle Park,16.0,13.0,high
+poi_worship,First Baptist Church of Cranford,100 High St,Cranford,16.0,47.0,high
+poi_worship,First United Methodist Church Westfield,1 E Broad St,Westfield,16.0,47.0,high
+poi_worship,Hallelujah Christian Fellowship,941 Caldwell Ave,Union,16.0,41.0,high
 poi_food,Dunkin',1401 Morris Ave,Union,16.0,35.0,high
+poi_food,Brooklyn Pizza,2 South Ave W,Cranford,16.0,25.0,high
+poi_gas,Exxon,464 South Ave E,Cranford,16.0,60.0,high
+poi_municipal,Cranford Fire Department,7 Springfield Ave,Cranford,16.0,26.0,high
+poi_food,"Fjag, Llc",719 Mountain Ave,Springfield,16.0,24.0,high
+poi_food,Il Forno Pizza,349 Chestnut St,Union,16.0,27.0,high
+poi_worship,Townley Presbyterian Church,829 Salem Rd,Union,16.0,76.0,high
+poi_worship,St Demetrios Greek Orthodox Church,721 Rahway Ave,Union,16.0,38.0,high
+poi_food,Ocean Prime Tavern,2 S Ave W,Cranford,16.0,,high
+poi_food,George's Union Subs,641 Chestnut St,Union,16.0,19.0,high
+poi_food,Greco Roma Pizza & Grill,615 Boulevard,Kenilworth,16.0,25.0,high
+poi_food,Pizza House,123 N Union Ave,Cranford,16.0,108.0,high
+poi_food,Quick Stop Deli & Grill,1723 Stuyvesant Ave.,Union,16.0,25.0,high
+poi_worship,St Mark's AME Church,34 High St,Cranford,16.0,26.0,high
+poi_gas,Shell,2437 Morris Avenue,Union,16.0,41.0,high
+poi_food,Solar Do Minho,147 W Westfield Ave,Roselle Park,16.0,46.0,high
+poi_food,Emily's Portuguese Bakery,962 Stuyvesant Ave,Union,16.0,55.0,high
+poi_food,Rudy's Italian Restaurant,300 South Ave,Garwood,16.0,102.0,high
+poi_food,BBQ Patio's,1899 Morris Ave,Union,16.0,20.0,high
+poi_food,Backyard Grill,500 Boulevard,Kenilworth,16.0,28.0,high
 poi_food,Royal Wok,709 Mountain Ave,Springfield,16.0,22.0,high
 poi_food,Rinaldi's Italian Bistro,24 N 20th St,Kenilworth,16.0,55.0,high
-poi_worship,Bethel Baptist Church,539 Trinity Pl,Westfield,16.0,25.0,high
-poi_food,Lagar Restaurant,1252 Stuyvesant Ave,Union,16.0,35.0,high
-poi_food,Backyard Grill,500 Boulevard,Kenilworth,16.0,28.0,high
-poi_food,BBQ Patio's,1899 Morris Ave,Union,16.0,20.0,high
-poi_food,Quick Stop Deli & Grill,1723 Stuyvesant Ave.,Union,16.0,25.0,high
-poi_food,Rudy's Italian Restaurant,300 South Ave,Garwood,16.0,102.0,high
-poi_food,Pizza House,123 N Union Ave,Cranford,16.0,108.0,high
-poi_food,Ocean Prime Tavern,2 S Ave W,Cranford,16.0,,high
-poi_worship,First United Methodist Church Westfield,1 E Broad St,Westfield,16.0,47.0,high
-poi_gas,Shell,2437 Morris Avenue,Union,16.0,41.0,high
-poi_schools,St James The Apostle School,41 S Springfield Ave,Springfield,16.0,32.0,high
-poi_food,Solar Do Minho,147 W Westfield Ave,Roselle Park,16.0,46.0,high
-poi_worship,Hallelujah Christian Fellowship,941 Caldwell Ave,Union,16.0,41.0,high
-poi_worship,Echo Lake Ecclesia,600 Springfield Ave,Springfield,15.0,1554.0,high
-poi_food,Sinai Bakery Restaurant,115 Westfield Ave W Ste #,Roselle Park,15.0,35.0,high
-poi_worship,Cranford Alliance Church,7 Cherry St,Cranford,15.0,35.0,high
-poi_food,Subway,2933 Vauxhall Rd #B15,Union,15.0,82.0,high
-poi_food,Ester's Treats,408 Centennial Ave,Cranford,15.0,13.0,high
-poi_food,Gocaj Brothers Inc,515 Centennial Ave,Cranford,15.0,15.0,high
-poi_worship,Antioch Baptist Church,640 S Springfield Ave,Springfield,15.0,52.0,high
-poi_worship,Shalom Church of Christ,2019 Balmoral Ave,Union,15.0,89.0,high
-poi_food,Blimpie,"1178 Morris Avenue, Convenience Corner",Union,15.0,53.0,high
-poi_food,Du International Llc,102 E Broad St,Westfield,15.0,17.0,high
-poi_food,Chestnut Deli,631 Chestnut St,Union,15.0,32.0,high
-poi_food,Dunkin',534 Boulevard,Kenilworth,15.0,31.0,high
-poi_food,Gennaro's Pizzeria,1100 South Ave W,Westfield,15.0,48.0,high
-poi_food,3d2a Llc,108 Chestnut St Unit 3,Roselle,15.0,53.0,high
-poi_food,Rita's Italian Ice,1353 Stuyvesant Ave.,Union,15.0,24.0,high
-poi_food,Nolas Osteria and Pizza,304 North Ave,Garwood,15.0,32.0,high
-poi_food,Agave Mx,117 N Union Ave,Cranford,15.0,39.0,high
-poi_municipal,Roselle Fire Department,725 Chestnut St,Roselle,15.0,65.0,high
-poi_schools,Hillside Avenue School,125 Hillside Ave,Cranford,15.0,233.0,high
-poi_food,XL Lounge 411,2100 Morris Ave,Union,15.0,23.0,high
-poi_food,1085 Central Avenue Restaurant Corp,1085 Central Ave,Clark,15.0,,high
-poi_food,Kyoto Sushi II,347 Chestnut St,Union,15.0,20.0,high
 poi_worship,Faith Baptist Church,611 Raritan Rd,Cranford,15.0,,high
-poi_worship,Maranatha Church,950 Raritan Rd,Cranford,15.0,,high
+poi_schools,Hillside Avenue School,125 Hillside Ave,Cranford,15.0,233.0,high
+poi_food,Ester's Treats,408 Centennial Ave,Cranford,15.0,13.0,high
+poi_food,Rita's Italian Ice,1353 Stuyvesant Ave.,Union,15.0,24.0,high
+poi_food,Chestnut Deli,631 Chestnut St,Union,15.0,32.0,high
 poi_food,Bento Express,41 North Ave E,Cranford,15.0,60.0,high
 poi_food,Mcp Rest Corp.,1085 Central Ave,Clark,15.0,,high
+poi_food,Nolas Osteria and Pizza,304 North Ave,Garwood,15.0,32.0,high
+poi_municipal,Roselle Fire Department,725 Chestnut St,Roselle,15.0,65.0,high
+poi_food,XL Lounge 411,2100 Morris Ave,Union,15.0,23.0,high
+poi_food,Blimpie,"1178 Morris Avenue, Convenience Corner",Union,15.0,53.0,high
+poi_worship,Antioch Baptist Church,640 S Springfield Ave,Springfield,15.0,52.0,high
 poi_food,Luchita's Bakery,2717 Morris Ave,Union,15.0,27.0,high
-poi_food,Thai Society,321 South Ave W,Westfield,14.0,81.0,high
-poi_worship,Grace Orthodox Presbyterian Church,1100 Boulevard,Westfield,14.0,,high
-poi_food,Mr. Wraps,12 N Union Ave,Cranford,14.0,43.0,high
-poi_food,Panera Bread,143 E Broad St,Westfield,14.0,33.0,high
-poi_gas,Shell,1208 Central Avenue,Clark,14.0,,high
+poi_food,Kyoto Sushi II,347 Chestnut St,Union,15.0,20.0,high
+poi_food,Subway,2933 Vauxhall Rd #B15,Union,15.0,82.0,high
+poi_worship,Echo Lake Ecclesia,600 Springfield Ave,Springfield,15.0,1554.0,high
+poi_worship,Cranford Alliance Church,7 Cherry St,Cranford,15.0,35.0,high
+poi_food,Dunkin',534 Boulevard,Kenilworth,15.0,31.0,high
+poi_food,Agave Mx,117 N Union Ave,Cranford,15.0,39.0,high
+poi_food,1085 Central Avenue Restaurant Corp,1085 Central Ave,Clark,15.0,,high
+poi_worship,Maranatha Church,950 Raritan Rd,Cranford,15.0,,high
+poi_food,Sinai Bakery Restaurant,115 Westfield Ave W Ste #,Roselle Park,15.0,35.0,high
+poi_worship,Shalom Church of Christ,2019 Balmoral Ave,Union,15.0,89.0,high
+poi_food,Gocaj Brothers Inc,515 Centennial Ave,Cranford,15.0,15.0,high
+poi_food,Gennaro's Pizzeria,1100 South Ave W,Westfield,15.0,48.0,high
+poi_food,Du International Llc,102 E Broad St,Westfield,15.0,17.0,high
+poi_food,3d2a Llc,108 Chestnut St Unit 3,Roselle,15.0,53.0,high
 poi_pools,Maplewood Community Pool,187 Boyden Ave,Maplewood,14.0,342.0,high
-poi_food,The Blend,400 Swenson Dr,Kenilworth,14.0,32.0,high
+poi_schools,Kawameeh Middle School,490 David Terrace,Union,14.0,106.0,high
+poi_food,Mr. Wraps,12 N Union Ave,Cranford,14.0,43.0,high
+poi_food,Isola Italian Trattoria,35 Elm St,Westfield,14.0,17.0,high
+poi_gas,Shell,1208 Central Avenue,Clark,14.0,,high
+poi_food,La Griglia,740 Boulevard,Kenilworth,14.0,30.0,high
+poi_food,Poke 80s Llc,132 E Broad St,Westfield,14.0,32.0,high
+poi_food,Playa Bowls,102 N Union Ave,Cranford,14.0,14.0,high
+poi_food,Panera Bread,143 E Broad St,Westfield,14.0,33.0,high
+poi_food,Halal Boyz Union,2583 Morris Ave,Union,14.0,35.0,high
 poi_food,The Red Cadillac,2258 Morris Ave,Union,14.0,32.0,high
 poi_food,Sweet n Fancy Emporium,1 South Avenue East,Cranford,14.0,61.0,high
-poi_food,Playa Bowls,102 N Union Ave,Cranford,14.0,14.0,high
-poi_worship,Church of St. Anne Religious Education,325 2nd Ave,Garwood,14.0,35.0,high
-poi_food,Isola Italian Trattoria,35 Elm St,Westfield,14.0,17.0,high
+poi_food,The Blend,400 Swenson Dr,Kenilworth,14.0,32.0,high
+poi_food,Thai Society,321 South Ave W,Westfield,14.0,81.0,high
+poi_worship,Grace Orthodox Presbyterian Church,1100 Boulevard,Westfield,14.0,,high
 poi_food,Bella Palermo Pastry Shop,541 Boulevard,Kenilworth,14.0,24.0,high
-poi_food,La Griglia,740 Boulevard,Kenilworth,14.0,30.0,high
-poi_food,Halal Boyz Union,2583 Morris Ave,Union,14.0,35.0,high
-poi_food,Buddha Fish,35 Elm St,Westfield,14.0,17.0,high
-poi_food,Poke 80s Llc,132 E Broad St,Westfield,14.0,32.0,high
+poi_worship,Church of St. Anne Religious Education,325 2nd Ave,Garwood,14.0,35.0,high
 poi_schools,Franklin Elementary School,700 Prospect St,Westfield,14.0,57.0,high
-poi_schools,Kawameeh Middle School,490 David Terrace,Union,14.0,106.0,high
-poi_food,Wendy's,59 Central Ave,Clark,13.0,,high
-poi_food,Saffron Kebab & Pizza,349 Chestnut St,Union,13.0,27.0,high
-poi_food,TD Pizza,222 Mountain Ave,Springfield,13.0,10.0,high
-poi_food,Mario's Famous Pizza,126 Locust St,Roselle,13.0,77.0,high
-poi_worship,NJ GreekFest,250 Gallows Hill Rd,Westfield,13.0,58.0,high
-poi_food,Santiago’s Bakery Roselle,126 Locust St,Roselle,13.0,77.0,high
-poi_food,Dom And Nik Llc Dba,28 Eastman St,Cranford,13.0,25.0,high
+poi_food,Buddha Fish,35 Elm St,Westfield,14.0,17.0,high
 poi_food,Tonbo Mexican Grill,700 Boulevard,Kenilworth,13.0,53.0,high
-poi_food,Carvel,1561 Morris Ave,Union,13.0,29.0,high
-poi_worship,Roselle Haitian COG,1100 Frank St,Roselle,13.0,25.0,high
-poi_food,Mark Twain Diner & Restaurant,1601 Morris Ave,Union,13.0,57.0,high
-poi_food,Odonovans Pub Inc,112 South Ave E,Cranford,13.0,49.0,high
-poi_food,Old City Cafe & Grill,20 N Union Ave,Cranford,13.0,70.0,high
-poi_municipal,Union Fire Department,1 Bond Dr,Union,13.0,70.0,high
-poi_worship,Kingdom Hall of Jehovah's Witnesses,201 11th Ave,Roselle,13.0,22.0,high
-poi_food,Mochimoly,131 E Broad St,Westfield,13.0,25.0,high
-poi_food,Opa Grill,550 Boulevard,Kenilworth,13.0,42.0,high
-poi_food,Al's Prime Meat & Deli,345 North Ave,Garwood,13.0,39.0,high
-poi_worship,Living stone bible Church,420 Chestnut St,Union,13.0,15.0,high
-poi_worship,Haitian Church - Hope International Ministries,301 Chestnut St,Roselle Park,13.0,43.0,high
-poi_worship,Community United Methodist Church,301 Chestnut St,Roselle Park,13.0,43.0,high
 poi_food,McDonald's,216 North Ave,Garwood,13.0,61.0,high
-poi_worship,Greater Mt Zion Holy Church,43 Johnson Ave,Cranford,12.0,48.0,high
-poi_worship,First Baptist Church of Union,525 Thoreau Ter,Union,12.0,26.0,high
-poi_food,St Nicolas Deli Grocery Store,215 Chestnut St,Roselle,12.0,41.0,high
-poi_food,Sashey's Kitchen,1400 Burnet Ave,Union,12.0,22.0,high
-poi_gas,Double D Service Company,2674 Morris Ave,Union,12.0,34.0,high
-poi_bike_shops,The Urban Cyclery Shop,1945 Springfield Ave,Maplewood,12.0,49.0,high
-poi_named,Town Hardware,26 Westfield Ave,Clark,12.0,46.0,high
-poi_food,La Bendita,114-116 Quimby St,Westfield,12.0,50.0,high
-poi_food,Ambeli Greek Taverna,39 Elm St,Westfield,12.0,13.0,high
-poi_worship,Comunidad Cristiana NJ,829 Salem Rd,Union,12.0,76.0,high
-poi_food,Roselle Fried Chicken,215 Chestnut St,Roselle,12.0,41.0,high
-poi_food,Prestige Bagel & Deli,1200 Stuyvesant Ave.,Union,12.0,36.0,high
-poi_worship,Jesus Christ Baptist Church,1127 Rivington St,Roselle,12.0,110.0,high
-poi_food,Mike's Place,330 Monroe Ave,Kenilworth,12.0,15.0,high
-poi_food,Mojave Grille,35 Elm St,Westfield,12.0,17.0,high
-poi_municipal,Winfield Police Department,12 Gulfstream Ave,Winfield,12.0,51.0,high
-poi_food,Lalloronanj,105 Linden Rd,Roselle,12.0,26.0,high
-poi_food,Kosher Bagels Supreme,252 Mountain Ave,Springfield,12.0,40.0,high
-poi_food,Lucky's Lunchbox,252 Monroe Ave,Kenilworth,12.0,30.0,high
-poi_food,Breakin' Bread Bakery,1300 Burnet Ave,Union,12.0,23.0,high
-poi_food,Brummer's Chocolates,125 E Broad St,Westfield,12.0,24.0,high
-poi_food,Bovella's Pastry Shoppe,101 E Broad St,Westfield,12.0,27.0,high
-poi_food,Hersheys Jmr Corporation,221 South Ave W,Westfield,12.0,11.0,high
-poi_worship,Roselle United Methodist Church,214 Sheridan Ave,Roselle,12.0,,high
-poi_food,Cold Stone Creamery,"1101 Morris Ave, Ste E",Union,12.0,122.0,high
+poi_food,Mark Twain Diner & Restaurant,1601 Morris Ave,Union,13.0,57.0,high
+poi_food,Mario's Famous Pizza,126 Locust St,Roselle,13.0,77.0,high
+poi_food,Mochimoly,131 E Broad St,Westfield,13.0,25.0,high
+poi_food,Wendy's,59 Central Ave,Clark,13.0,,high
+poi_food,Al's Prime Meat & Deli,345 North Ave,Garwood,13.0,39.0,high
+poi_food,Santiago’s Bakery Roselle,126 Locust St,Roselle,13.0,77.0,high
+poi_worship,Roselle Haitian COG,1100 Frank St,Roselle,13.0,25.0,high
+poi_worship,Kingdom Hall of Jehovah's Witnesses,201 11th Ave,Roselle,13.0,22.0,high
+poi_worship,NJ GreekFest,250 Gallows Hill Rd,Westfield,13.0,58.0,high
+poi_food,Saffron Kebab & Pizza,349 Chestnut St,Union,13.0,27.0,high
+poi_worship,Living stone bible Church,420 Chestnut St,Union,13.0,15.0,high
+poi_municipal,Union Fire Department,1 Bond Dr,Union,13.0,70.0,high
+poi_worship,Community United Methodist Church,301 Chestnut St,Roselle Park,13.0,43.0,high
+poi_food,Carvel,1561 Morris Ave,Union,13.0,29.0,high
+poi_food,Dom And Nik Llc Dba,28 Eastman St,Cranford,13.0,25.0,high
+poi_food,TD Pizza,222 Mountain Ave,Springfield,13.0,10.0,high
+poi_food,Odonovans Pub Inc,112 South Ave E,Cranford,13.0,49.0,high
+poi_food,Opa Grill,550 Boulevard,Kenilworth,13.0,42.0,high
+poi_food,Old City Cafe & Grill,20 N Union Ave,Cranford,13.0,70.0,high
+poi_worship,Haitian Church - Hope International Ministries,301 Chestnut St,Roselle Park,13.0,43.0,high
 poi_worship,Victory Baptist Church,816 Valley St,Union,12.0,16.0,high
+poi_worship,Roselle United Methodist Church,214 Sheridan Ave,Roselle,12.0,,high
+poi_food,Bovella's Pastry Shoppe,101 E Broad St,Westfield,12.0,27.0,high
+poi_worship,First Baptist Church of Union,525 Thoreau Ter,Union,12.0,26.0,high
+poi_worship,Greater Mt Zion Holy Church,43 Johnson Ave,Cranford,12.0,48.0,high
+poi_food,Mojave Grille,35 Elm St,Westfield,12.0,17.0,high
+poi_food,Mike's Place,330 Monroe Ave,Kenilworth,12.0,15.0,high
+poi_named,Town Hardware,26 Westfield Ave,Clark,12.0,46.0,high
+poi_food,Hersheys Jmr Corporation,221 South Ave W,Westfield,12.0,11.0,high
+poi_food,Roselle Fried Chicken,215 Chestnut St,Roselle,12.0,41.0,high
+poi_worship,Jesus Christ Baptist Church,1127 Rivington St,Roselle,12.0,110.0,high
+poi_food,Prestige Bagel & Deli,1200 Stuyvesant Ave.,Union,12.0,36.0,high
+poi_food,Sashey's Kitchen,1400 Burnet Ave,Union,12.0,22.0,high
+poi_food,Cold Stone Creamery,"1101 Morris Ave, Ste E",Union,12.0,122.0,high
 poi_food,Dunkin',705 Boulevard,Kenilworth,12.0,35.0,high
 poi_food,Churrasko Portuguese Barbecue,349 Chestnut St,Union,12.0,27.0,high
 poi_food,Dunkin',320 Chestnut St,Union,12.0,198.0,high
-poi_food,Cozy Corner Deli and Caterers,558 Rahway Ave,Union,12.0,23.0,high
-poi_schools,Christopher Academy Montessori,510 Hillcrest Ave,Westfield,12.0,27.0,high
+poi_food,Ambeli Greek Taverna,39 Elm St,Westfield,12.0,13.0,high
 poi_food,Cool Runnings Cuisine,2170 Springfield Ave,Union,12.0,18.0,high
-poi_gas,Sunoco,413 E Westfield Ave,Roselle Park,11.0,25.0,high
-poi_gas,BP,5 Meisel Ave,Springfield,11.0,32.0,high
-poi_food,Cioffi's of Springfield,762 Mountain Ave,Springfield,11.0,22.0,high
-poi_food,Vicki's Diner,110 E Broad St,Westfield,11.0,17.0,high
-poi_food,Cioffi's Ristorante Italiano & Pizzeria,929 Stuyvesant Ave,Union,11.0,105.0,high
-poi_worship,Glad Tidings Pentecostal,311 Oregon St #15,Union,11.0,77.0,high
-poi_food,Dollar General,6 South Ave E,Cranford,11.0,44.0,high
-poi_worship,Emmanuel Christian Center,311 E 1st Ave,Roselle,11.0,35.0,high
-poi_food,Casa di Pizza,50 Elm St,Westfield,11.0,28.0,high
-poi_food,Casa Manila,1921 Morris Ave,Union,11.0,20.0,high
-poi_municipal,Township of Union Fire Station #3,1221 Morris Ave,Union,11.0,27.0,high
-poi_food,Five Guys,21 East Broad Street,Westfield,11.0,48.0,high
-poi_food,El Lechon De Negron,1331 Magie Ave,Union,11.0,64.0,high
-poi_food,E&e Enterprises Llc,1449 Raritan Rd,Clark,11.0,21.0,high
-poi_food,Picante The Taste Of Mexico,263 Morris Ave,Springfield,11.0,7.0,high
-poi_municipal,Municipal Building,1976 Morris Ave,Union,11.0,,high
-poi_municipal,Kenilworth Public Library,548 Boulevard,Kenilworth,11.0,33.0,high
-poi_municipal,Kenilworth Municipal Building,567 Boulevard,Kenilworth,11.0,35.0,high
-poi_food,Rice Bowl,83 Westfield Ave,Clark,11.0,14.0,high
-poi_food,Rita's Italian Ice,107 Quimby St,Westfield,11.0,36.0,high
-poi_worship,Congregation Beis Hillel,961 Magie Ave,Union,11.0,19.0,high
-poi_gas,Fuel 4 Gas and Diesel,1384 Morris Ave,Union,11.0,24.0,high
-poi_food,100 Steps Kitchen + Raw Bar,215 Centennial Ave,Cranford,11.0,52.0,high
-poi_food,The Vine & Oak Tavern,100 South Avenue East,Cranford,11.0,21.0,high
-poi_food,Westfield Diner,309 N Ave E,Westfield,11.0,,high
-poi_schools,St Michael's School,1212 Kelly St,Union,11.0,72.0,high
-poi_food,Manny's Diner,1030 Raritan Rd,Clark,11.0,,high
-poi_food,Baskin-Robbins,633 Morris Tpke,Springfield,11.0,126.0,high
-poi_worship,Holy Trinity Greek Orthodox Church,250 Gallows Hill Rd,Westfield,11.0,58.0,high
-poi_food,Magic Fountain Union Creamery Homemade Ice Cream,1081 Stuyvesant Ave.,Union,11.0,99.0,high
-poi_food,Isabella's,39 Elm St,Westfield,11.0,13.0,high
-poi_food,Mateo's Bakery & Restaurant,17 N Ave E,Cranford,11.0,,high
-poi_food,McDonald's,251 E Saint Georges Ave,Roselle,11.0,61.0,high
-poi_food,Jersey Mike's Subs,144 E Broad St,Westfield,11.0,28.0,high
-poi_food,Momotaro Japanese Cuisine,1425 Raritan Rd,Clark,11.0,37.0,high
-poi_food,Orgreen Poke,132 E Broad St,Westfield,11.0,32.0,high
-poi_food,Phoenix Chinese Restaurant,1206 Raritan Rd,Cranford,11.0,35.0,high
-poi_food,Papa Johns,870 Boulevard,Kenilworth,11.0,73.0,high
-poi_food,H&S Soul Food,1700 Stuyvesant Ave.,Union,11.0,19.0,high
-poi_food,Blimpie,243 Morris Ave,Springfield,11.0,22.0,high
-poi_food,Caetanos Cucina,330 Monroe Ave,Kenilworth,11.0,15.0,high
-poi_food,Planet Chicken Garwood,336 North Ave,Garwood,11.0,18.0,high
+poi_food,Kosher Bagels Supreme,252 Mountain Ave,Springfield,12.0,40.0,high
+poi_food,Lucky's Lunchbox,252 Monroe Ave,Kenilworth,12.0,30.0,high
+poi_gas,Double D Service Company,2674 Morris Ave,Union,12.0,34.0,high
+poi_food,Lalloronanj,105 Linden Rd,Roselle,12.0,26.0,high
+poi_municipal,Winfield Police Department,12 Gulfstream Ave,Winfield,12.0,51.0,high
+poi_food,La Bendita,114-116 Quimby St,Westfield,12.0,50.0,high
+poi_worship,Comunidad Cristiana NJ,829 Salem Rd,Union,12.0,76.0,high
+poi_food,Cozy Corner Deli and Caterers,558 Rahway Ave,Union,12.0,23.0,high
+poi_food,Brummer's Chocolates,125 E Broad St,Westfield,12.0,24.0,high
+poi_food,Breakin' Bread Bakery,1300 Burnet Ave,Union,12.0,23.0,high
+poi_food,St Nicolas Deli Grocery Store,215 Chestnut St,Roselle,12.0,41.0,high
+poi_schools,Christopher Academy Montessori,510 Hillcrest Ave,Westfield,12.0,27.0,high
+poi_bike_shops,The Urban Cyclery Shop,1945 Springfield Ave,Maplewood,12.0,49.0,high
 poi_schools,Wilson Elementary School,301 Linden Ave,Westfield,11.0,85.0,high
-poi_food,Ye Olde Rathskeller,523 Centennial Ave,Cranford,11.0,23.0,high
+poi_food,Westfield Diner,309 N Ave E,Westfield,11.0,,high
+poi_food,McDonald's,251 E Saint Georges Ave,Roselle,11.0,61.0,high
+poi_food,Mateo's Bakery & Restaurant,17 N Ave E,Cranford,11.0,,high
+poi_municipal,Township of Union Fire Station #3,1221 Morris Ave,Union,11.0,27.0,high
+poi_food,Momotaro Japanese Cuisine,1425 Raritan Rd,Clark,11.0,37.0,high
+poi_food,Dollar General,6 South Ave E,Cranford,11.0,44.0,high
+poi_food,Vicki's Diner,110 E Broad St,Westfield,11.0,17.0,high
+poi_food,Magic Fountain Union Creamery Homemade Ice Cream,1081 Stuyvesant Ave.,Union,11.0,99.0,high
+poi_food,Manny's Diner,1030 Raritan Rd,Clark,11.0,,high
+poi_municipal,Municipal Building,1976 Morris Ave,Union,11.0,,high
+poi_food,100 Steps Kitchen + Raw Bar,215 Centennial Ave,Cranford,11.0,52.0,high
+poi_food,Amg Kontos Inc,943 Magie Ave,Union,11.0,17.0,high
+poi_food,H&S Soul Food,1700 Stuyvesant Ave.,Union,11.0,19.0,high
+poi_worship,Holy Trinity Greek Orthodox Church,250 Gallows Hill Rd,Westfield,11.0,58.0,high
+poi_gas,Fuel 4 Gas and Diesel,1384 Morris Ave,Union,11.0,24.0,high
+poi_food,Five Guys,21 East Broad Street,Westfield,11.0,48.0,high
+poi_food,Cioffi's Ristorante Italiano & Pizzeria,929 Stuyvesant Ave,Union,11.0,105.0,high
+poi_food,Cioffi's of Springfield,762 Mountain Ave,Springfield,11.0,22.0,high
+poi_food,E&e Enterprises Llc,1449 Raritan Rd,Clark,11.0,21.0,high
+poi_worship,Liberty Church,953 W Chestnut St,Union,11.0,28.0,high
+poi_gas,Sunoco,413 E Westfield Ave,Roselle Park,11.0,25.0,high
+poi_food,Casa di Pizza,50 Elm St,Westfield,11.0,28.0,high
+poi_worship,Congregation Beis Hillel,961 Magie Ave,Union,11.0,19.0,high
+poi_food,Casa Manila,1921 Morris Ave,Union,11.0,20.0,high
+poi_food,Asia Garden,480 Chestnut St,Union,11.0,20.0,high
+poi_food,Baskin-Robbins,633 Morris Tpke,Springfield,11.0,126.0,high
+poi_food,Planet Chicken Garwood,336 North Ave,Garwood,11.0,18.0,high
+poi_food,Rita's Italian Ice,107 Quimby St,Westfield,11.0,36.0,high
+poi_food,The Pizza Bar,1300 Raritan Rd,Clark,11.0,,high
+poi_worship,Glad Tidings Pentecostal,311 Oregon St #15,Union,11.0,77.0,high
+poi_schools,St Michael's School,1212 Kelly St,Union,11.0,72.0,high
 poi_schools,Frank K. Hehnly Elementary School,590 Raritan Rd,Clark,11.0,142.0,high
 poi_food,Szechuan Village,244 Mountain Ave,Springfield,11.0,11.0,high
-poi_food,Amg Kontos Inc,943 Magie Ave,Union,11.0,17.0,high
 poi_food,Three Guys From Italy,19 N 20th St,Kenilworth,11.0,41.0,high
-poi_worship,Liberty Church,953 W Chestnut St,Union,11.0,28.0,high
-poi_food,Asia Garden,480 Chestnut St,Union,11.0,20.0,high
-poi_food,The Pizza Bar,1300 Raritan Rd,Clark,11.0,,high
-poi_food,Garwood Pizza Co.,304 North Ave,Garwood,10.0,32.0,high
-poi_food,Palmenrs Restaurant,438 North Ave,Garwood,10.0,49.0,high
+poi_worship,Emmanuel Christian Center,311 E 1st Ave,Roselle,11.0,35.0,high
+poi_food,Picante The Taste Of Mexico,263 Morris Ave,Springfield,11.0,7.0,high
+poi_gas,BP,5 Meisel Ave,Springfield,11.0,32.0,high
+poi_food,Blimpie,243 Morris Ave,Springfield,11.0,22.0,high
+poi_food,Caetanos Cucina,330 Monroe Ave,Kenilworth,11.0,15.0,high
+poi_food,The Vine & Oak Tavern,100 South Avenue East,Cranford,11.0,21.0,high
+poi_food,Jersey Mike's Subs,144 E Broad St,Westfield,11.0,28.0,high
+poi_food,Papa Johns,870 Boulevard,Kenilworth,11.0,73.0,high
+poi_food,Phoenix Chinese Restaurant,1206 Raritan Rd,Cranford,11.0,35.0,high
+poi_food,Orgreen Poke,132 E Broad St,Westfield,11.0,32.0,high
+poi_food,Isabella's,39 Elm St,Westfield,11.0,13.0,high
+poi_food,Rice Bowl,83 Westfield Ave,Clark,11.0,14.0,high
+poi_municipal,Kenilworth Public Library,548 Boulevard,Kenilworth,11.0,33.0,high
+poi_municipal,Kenilworth Municipal Building,567 Boulevard,Kenilworth,11.0,35.0,high
+poi_food,El Lechon De Negron,1331 Magie Ave,Union,11.0,64.0,high
+poi_food,Ye Olde Rathskeller,523 Centennial Ave,Cranford,11.0,23.0,high
 poi_food,Merchants Of Venice,33 Westfield Ave,Clark,10.0,16.0,high
-poi_food,Picante The Taste of Mexico,232 Mountain Ave,Springfield,10.0,31.0,high
-poi_food,Glendale Pizzeria,1367 Stuyvesant Ave,Union,10.0,13.0,high
-poi_food,Oh' Brian's on the Green,1300 Raritan Rd,Clark,10.0,,high
-poi_food,Hinari Sushi,275 Morris Ave,Springfield,10.0,15.0,high
-poi_food,Bareburger,126 Central Ave,Westfield,10.0,97.0,high
-poi_food,Ani Ramen House,109 Walnut Ave,Cranford,10.0,47.0,high
-poi_gas,Delta Gas,1401 Raritan Rd,Clark,10.0,19.0,high
-poi_food,Super Stuffed Burgers,529 S Springfield Ave,Springfield,10.0,8.0,high
 poi_bike_shops,Bob's Bicycle Service,4 Mark Rd Ste f,Kenilworth,10.0,34.0,high
-poi_schools,Franklin Elementary School,1550 Lindy Terrace,Union,10.0,31.0,high
-poi_food,The Baked Bear,18 Elm St,Westfield,10.0,28.0,high
-poi_food,Tierra Del Sol Mexican Restaurant,242 Morris Ave,Springfield,10.0,14.0,high
+poi_food,Bareburger,126 Central Ave,Westfield,10.0,97.0,high
 poi_food,Bagel Supreme | Cranford,669 Raritan Rd,Cranford,10.0,36.0,high
-poi_worship,Kenilworth Gospel Chapel,557 Newark Ave,Kenilworth,10.0,32.0,high
-poi_schools,McKinley Elementary School,500 1st St,Westfield,10.0,37.0,high
-poi_schools,Robert Gordon Elementary School,59 W Grant Ave,Roselle Park,10.0,143.0,high
-poi_worship,Masjid Ibn Taymiyah,635 E St Georges Ave,Roselle,10.0,15.0,high
-poi_worship,Living Word Church,2208 Stanley Terrace,Union,10.0,10.0,high
-poi_worship,Kingdom Hall of Jehovah's Witnesses,591 S Springfield Ave,Springfield,10.0,22.0,high
-poi_worship,I Am Temple,904 Schaffernoth Pl,Springfield,10.0,148.0,high
-poi_food,Churches Kitchen,2117 Springfield Ave,Union,10.0,8.0,high
-poi_food,Soul Food Factory,1967 Morris Ave,Union,10.0,17.0,high
-poi_food,Viva Z Club,95 Victory Rd,Springfield,10.0,75.0,high
-poi_dairy_queen,Dairy Queen,337 North Ave E,Cranford,10.0,53.0,high
-poi_food,Stephanie's BBQ II,101 E Westfield Ave,Roselle Park,10.0,20.0,high
-poi_municipal,Roselle Park Veterans Memorial Library,404 Chestnut St,Roselle Park,10.0,45.0,high
-poi_worship,Union Chapel Church,1424 Gustav Ave,Union,10.0,26.0,high
-poi_worship,Colonia Chapel,830 Lake Ave,Clark,10.0,43.0,high
-poi_food,Dunkin',1451 Stuyvesant Ave.,Union,10.0,22.0,high
-poi_food,Frenchy's Bar and Grill,545 Westfield Ave W,Roselle Park,10.0,23.0,high
-poi_food,Dunkin',633 Morris Tpke,Springfield,10.0,126.0,high
 poi_food,Chicken & Pizza Villa,550 North Ave #B,Union,10.0,223.0,high
-poi_food,Chrone's Pizza,906 Mountain Ave,Mountainside,10.0,22.0,high
-poi_food,El Gordo,2179 Morris Ave,Union,10.0,19.0,high
+poi_worship,Colonia Chapel,830 Lake Ave,Clark,10.0,43.0,high
+poi_gas,Delta Gas,1401 Raritan Rd,Clark,10.0,19.0,high
+poi_worship,Living Word Church,2208 Stanley Terrace,Union,10.0,10.0,high
+poi_food,Garwood Pizza Co.,304 North Ave,Garwood,10.0,32.0,high
 poi_food,El Popocatepetl,201 Sheridan Ave,Roselle,10.0,,high
-poi_food,Proud Papa's Pizzeria,470 Chestnut St,Union,10.0,15.0,high
+poi_worship,I Am Temple,904 Schaffernoth Pl,Springfield,10.0,148.0,high
+poi_food,Glendale Pizzeria,1367 Stuyvesant Ave,Union,10.0,13.0,high
+poi_food,Frenchy's Bar and Grill,545 Westfield Ave W,Roselle Park,10.0,23.0,high
+poi_worship,Kenilworth Gospel Chapel,557 Newark Ave,Kenilworth,10.0,32.0,high
+poi_food,El Gordo,2179 Morris Ave,Union,10.0,19.0,high
+poi_food,Soul Food Factory,1967 Morris Ave,Union,10.0,17.0,high
+poi_worship,Kingdom Hall of Jehovah's Witnesses,591 S Springfield Ave,Springfield,10.0,22.0,high
+poi_worship,Masjid Ibn Taymiyah,635 E St Georges Ave,Roselle,10.0,15.0,high
+poi_food,Chrone's Pizza,906 Mountain Ave,Mountainside,10.0,22.0,high
+poi_food,Churches Kitchen,2117 Springfield Ave,Union,10.0,8.0,high
 poi_gas,Springfield Citgo,128 Hillside Ave,Springfield,10.0,30.0,high
-poi_food,Porto Falafel,2933 Vauxhall Rd,Union,9.0,82.0,high
+poi_municipal,Roselle Park Veterans Memorial Library,404 Chestnut St,Roselle Park,10.0,45.0,high
+poi_food,Dunkin',1451 Stuyvesant Ave.,Union,10.0,22.0,high
+poi_food,Hinari Sushi,275 Morris Ave,Springfield,10.0,15.0,high
+poi_dairy_queen,Dairy Queen,337 North Ave E,Cranford,10.0,53.0,high
+poi_food,Proud Papa's Pizzeria,470 Chestnut St,Union,10.0,15.0,high
+poi_food,Picante The Taste of Mexico,232 Mountain Ave,Springfield,10.0,31.0,high
+poi_food,Dunkin',633 Morris Tpke,Springfield,10.0,126.0,high
+poi_food,Oh' Brian's on the Green,1300 Raritan Rd,Clark,10.0,,high
+poi_food,Palmenrs Restaurant,438 North Ave,Garwood,10.0,49.0,high
+poi_worship,Union Chapel Church,1424 Gustav Ave,Union,10.0,26.0,high
+poi_food,Tierra Del Sol Mexican Restaurant,242 Morris Ave,Springfield,10.0,14.0,high
+poi_food,Ani Ramen House,109 Walnut Ave,Cranford,10.0,47.0,high
+poi_schools,McKinley Elementary School,500 1st St,Westfield,10.0,37.0,high
+poi_food,Stephanie's BBQ II,101 E Westfield Ave,Roselle Park,10.0,20.0,high
+poi_food,The Baked Bear,18 Elm St,Westfield,10.0,28.0,high
+poi_schools,Robert Gordon Elementary School,59 W Grant Ave,Roselle Park,10.0,143.0,high
+poi_food,Super Stuffed Burgers,529 S Springfield Ave,Springfield,10.0,8.0,high
+poi_food,Viva Z Club,95 Victory Rd,Springfield,10.0,75.0,high
+poi_schools,Franklin Elementary School,1550 Lindy Terrace,Union,10.0,31.0,high
+poi_food,Wasai Bistro,232 Centennial Ave,Cranford,9.0,81.0,high
+poi_schools,Escola Portuguesa de Union,1212 Kelly St,Union,9.0,72.0,high
+poi_food,Style Sushi,402 Chestnut St,Union,9.0,16.0,high
+poi_food,Sweet Basil NJ,1189 Raritan Rd,Clark,9.0,13.0,high
+poi_schools,Sherman Elementary School,375 E Grant Ave,Roselle Park,9.0,45.0,high
+poi_schools,Tamaques Elementary School,641 Willow Grove Rd,Westfield,9.0,94.0,high
+poi_worship,Congregation Israel,339 Mountain Ave,Springfield,9.0,39.0,high
+poi_food,Sub Where Else,17 N 20th St,Kenilworth,9.0,36.0,high
+poi_food,Rustic Mill Diner,109 North Ave W,Cranford,9.0,68.0,high
+poi_shopping,Garwood Mall,300 South Ave,Garwood,9.0,102.0,high
+poi_food,Bhagvanti Enterprises Llc,18 Elm St,Westfield,9.0,28.0,high
+poi_bike_shops,Hilltop NJ Bicycles,30 Eastman St,Cranford,9.0,25.0,high
+poi_bike_shops,Victory Bike Board & Ski,2559 Morris Ave,Union,9.0,46.0,high
+poi_food,Cafe Paris,106 Walnut Ave,Cranford,9.0,12.0,high
+poi_food,Burnet BBQ II,1275 Stuyvesant Ave.,Union,9.0,12.0,high
+poi_food,The Chocolate Bar,112 Quimby St,Westfield,9.0,71.0,high
+poi_worship,Church of God Ministry of Prayer and of the Word,2104 Stanley Ter,Union,9.0,15.0,high
+poi_food,"Millburn Learning Center, Inc.-sba Small 7a Term",2933 Vauxhall Rd,Union,9.0,82.0,high
+poi_food,Da Benito,200 Walton Ave,Union,9.0,103.0,high
+poi_food,McDonald's,108 Central Ave,Clark,9.0,,high
+poi_food,"Toms Pizza Pasta & Subs And More, Springfeld Nj 07081-- Since 1990 Free Delivery",250 Mountain Ave,Springfield,9.0,31.0,high
+poi_food,Mama Sher's Caribbean Cuisine,1406 Stuyvesant Ave,Union,9.0,37.0,high
+poi_municipal,Roselle Park Fire Department - Lorraine Hose Co. #1,105 Sherman Ave,Roselle Park,9.0,22.0,high
+poi_food,Michigan Deli,219 Market St,Kenilworth,9.0,58.0,high
 poi_food,Ramen House,41 North Ave E,Cranford,9.0,60.0,high
+poi_pools,Orange Avenue Pool,1025 Orange Ave,Cranford,9.0,207.0,high
+poi_food,Pompeii Pizzeria,72 Westfield Ave,Clark,9.0,27.0,high
+poi_food,Porto Falafel,2933 Vauxhall Rd,Union,9.0,82.0,high
+poi_food,SAVOR Snack Shop,18 N Union Ave,Cranford,9.0,74.0,high
+poi_food,Publick House,899 Mountain Ave,Mountainside,9.0,20.0,high
+poi_food,Pizza Hut,1434 Stuyvesant Ave.,Union,9.0,13.0,high
+poi_food,Hop Hing,667 Raritan Rd,Cranford,9.0,14.0,high
+poi_food,Kings Bowl Cafe,331 W Broad St,Westfield,9.0,12.0,high
 poi_food,Alfonso's Pastry Shoppe,200 South Ave E Ste 103,Cranford,9.0,31.0,high
 poi_food,Aloha Krab Cajun Seafood and Bar,1350 Galloping Hill Rd Ste 10,Union,9.0,81.0,high
-poi_food,Publick House,899 Mountain Ave,Mountainside,9.0,20.0,high
 poi_food,Friendly's,1463 Raritan Rd,Clark,9.0,37.0,high
-poi_food,Garden City Restaurant,985 Stuyvesant Ave Ste B,Union,9.0,23.0,high
-poi_food,SAVOR Snack Shop,18 N Union Ave,Cranford,9.0,74.0,high
-poi_municipal,Roselle Park Fire Department - Lorraine Hose Co. #1,105 Sherman Ave,Roselle Park,9.0,22.0,high
-poi_pools,Orange Avenue Pool,1025 Orange Ave,Cranford,9.0,207.0,high
-poi_worship,Church of God Ministry of Prayer and of the Word,2104 Stanley Ter,Union,9.0,15.0,high
-poi_municipal,Clark Public Library,303 Westfield Ave,Clark,9.0,37.0,high
-poi_food,Cioffi's Restaurant-Bar-Pizzeria,470 Chestnut St,Union,9.0,15.0,high
-poi_food,Sid Properties Llc,109 North Ave W,Cranford,9.0,68.0,high
-poi_food,Da Benito,200 Walton Ave,Union,9.0,103.0,high
-poi_schools,Escola Portuguesa de Union,1212 Kelly St,Union,9.0,72.0,high
-poi_bike_shops,Hilltop NJ Bicycles,30 Eastman St,Cranford,9.0,25.0,high
-poi_shopping,Garwood Mall,300 South Ave,Garwood,9.0,102.0,high
-poi_schools,Tamaques Elementary School,641 Willow Grove Rd,Westfield,9.0,94.0,high
-poi_food,Sub Where Else,17 N 20th St,Kenilworth,9.0,36.0,high
-poi_food,The Chocolate Bar,112 Quimby St,Westfield,9.0,71.0,high
-poi_food,Sweet Basil NJ,1189 Raritan Rd,Clark,9.0,13.0,high
-poi_food,Style Sushi,402 Chestnut St,Union,9.0,16.0,high
-poi_food,Mama Sher's Caribbean Cuisine,1406 Stuyvesant Ave,Union,9.0,37.0,high
-poi_food,"Millburn Learning Center, Inc.-sba Small 7a Term",2933 Vauxhall Rd,Union,9.0,82.0,high
-poi_schools,Sherman Elementary School,375 E Grant Ave,Roselle Park,9.0,45.0,high
-poi_bike_shops,Victory Bike Board & Ski,2559 Morris Ave,Union,9.0,46.0,high
-poi_food,"Toms Pizza Pasta & Subs And More, Springfeld Nj 07081-- Since 1990 Free Delivery",250 Mountain Ave,Springfield,9.0,31.0,high
-poi_food,Soup Man,300 South Ave,Garwood,9.0,102.0,high
-poi_food,Wasai Bistro,232 Centennial Ave,Cranford,9.0,81.0,high
-poi_food,Sofia's Fine Italian Cuisine,272 Morris Ave,Springfield,9.0,17.0,high
 poi_worship,Union County Baptist Church,4 Valley Rd,Clark,9.0,44.0,high
-poi_food,Rustic Mill Diner,109 North Ave W,Cranford,9.0,68.0,high
-poi_worship,Congregation Israel,339 Mountain Ave,Springfield,9.0,39.0,high
-poi_food,Kings Bowl Cafe,331 W Broad St,Westfield,9.0,12.0,high
+poi_municipal,Clark Public Library,303 Westfield Ave,Clark,9.0,37.0,high
+poi_food,Garden City Restaurant,985 Stuyvesant Ave Ste B,Union,9.0,23.0,high
 poi_food,Ninja Sushi,33 Westfield Ave,Clark,9.0,16.0,high
-poi_food,Michigan Deli,219 Market St,Kenilworth,9.0,58.0,high
-poi_food,McDonald's,108 Central Ave,Clark,9.0,,high
-poi_food,Kosher Tokyo Hibachi,238 Morris Ave,Springfield,9.0,18.0,high
-poi_food,Hop Hing,667 Raritan Rd,Cranford,9.0,14.0,high
-poi_food,Bhagvanti Enterprises Llc,18 Elm St,Westfield,9.0,28.0,high
-poi_food,Cafe Paris,106 Walnut Ave,Cranford,9.0,12.0,high
-poi_food,"Montes Enterprises, Inc",2258 Morris Ave,Union,9.0,32.0,high
 poi_food,Nostimo,24 N 20th St,Kenilworth,9.0,55.0,high
-poi_food,Pompeii Pizzeria,72 Westfield Ave,Clark,9.0,27.0,high
-poi_food,Burnet BBQ II,1275 Stuyvesant Ave.,Union,9.0,12.0,high
-poi_food,Pizza Hut,1434 Stuyvesant Ave.,Union,9.0,13.0,high
+poi_food,"Montes Enterprises, Inc",2258 Morris Ave,Union,9.0,32.0,high
+poi_food,Kosher Tokyo Hibachi,238 Morris Ave,Springfield,9.0,18.0,high
 poi_food,Sapore Di Italia,101 N Union Ave,Cranford,9.0,19.0,high
-poi_food,Clark White Diamond,1207 Raritan Rd,Clark,8.0,59.0,high
+poi_food,Sid Properties Llc,109 North Ave W,Cranford,9.0,68.0,high
+poi_food,Sofia's Fine Italian Cuisine,272 Morris Ave,Springfield,9.0,17.0,high
+poi_food,Soup Man,300 South Ave,Garwood,9.0,102.0,high
+poi_food,Cioffi's Restaurant-Bar-Pizzeria,470 Chestnut St,Union,9.0,15.0,high
 poi_food,Tony's Pizza Delight,1331 Magie Ave,Union,8.0,64.0,high
-poi_food,Union Fried Chicken & Grill,2573 Morris Ave,Union,8.0,17.0,high
-poi_worship,Victory Cathedral,301 Tucker Ave,Union,8.0,45.0,high
-poi_worship,United Hope Seventh-day Adventist Church,2223 Hobart St,Union,8.0,39.0,high
-poi_food,Chilean Bakery,222 E Lincoln Ave,Roselle Park,8.0,56.0,high
-poi_pools,Gran Centurions Swim Club,440 Madison Hill Rd,Clark,8.0,209.0,high
-poi_schools,Arthur L. Johnson High School,365 Westfield Ave,Clark,8.0,156.0,high
-poi_food,Cheessteaks,700 Boulevard,Kenilworth,8.0,53.0,high
-poi_food,Victoria's Cake,409 Westfield Ave,Westfield,8.0,30.0,high
-poi_worship,Ministerios Bethania,441 E 1st Ave,Roselle,8.0,487.0,high
-poi_food,Tinga E Tikka,110 Central Ave,Westfield,8.0,16.0,high
-poi_food,The Kenilworth Diner Restaurant,614 Boulevard,Kenilworth,8.0,58.0,high
-poi_worship,Kingdom Hall of Jehovah's Witnesses,77 Chestnut St,Cranford,8.0,73.0,high
-poi_worship,International House of Prayer Eastern Gate,950 Raritan Rd,Cranford,8.0,,high
-poi_food,Los Primos Mexican Restaurant,115 E 2nd Ave,Roselle,8.0,27.0,high
-poi_food,La Llorona Street Mexican Kitchen & Tequila Lounge,105 Linden Rd,Roselle,8.0,26.0,high
-poi_food,Natc Donuts,777 Walnut Ave  Ste 5,Cranford,8.0,43.0,high
-poi_food,Nova’s Coffee Shop & Restaurant,1265 Stuyvesant Ave,Union,8.0,14.0,high
-poi_worship,Second Baptist Church,200 Locust St,Roselle,8.0,30.0,high
-poi_food,Pizza Stop,290 S Michigan Ave,Kenilworth,8.0,14.0,high
-poi_food,Huck Finn Diner,2431 Morris Ave,Union,8.0,51.0,high
-poi_food,Gopal And Prince Llc,163 E Broad St,Westfield,8.0,19.0,high
-poi_food,Main Moon Chinese Restaurant,1129 Raritan Rd,Clark,8.0,29.0,high
-poi_food,Delicious Pierogi Inc,1693 Stuyvesant Ave,Union,8.0,28.0,high
 poi_food,Di Farina Pizzeria,107 E Broad St,Westfield,8.0,18.0,high
-poi_worship,Viridian Construction Management,374 Market St,Kenilworth,8.0,51.0,high
+poi_food,Chilean Bakery,222 E Lincoln Ave,Roselle Park,8.0,56.0,high
 poi_food,Cha Cha Cha Cuban Cafe,292 S Michigan Ave,Kenilworth,8.0,19.0,high
-poi_food,Garlic Rose Bistro,28 N Ave W,Cranford,8.0,,high
-poi_food,Garden Restaurant,943 Magie Ave,Union,8.0,17.0,high
-poi_food,FroYo,270 North Ave E,Westfield,8.0,34.0,high
-poi_food,Hyatt Hills Pub Llc,1300 Raritan Rd,Clark,8.0,,high
-poi_food,Mr. Sub,641 Chestnut St,Union,8.0,19.0,high
-poi_food,Joe's Rotisseria,547 Westfield Ave W,Roselle Park,8.0,44.0,high
+poi_food,Delicious Pierogi Inc,1693 Stuyvesant Ave,Union,8.0,28.0,high
+poi_worship,Kingdom Hall of Jehovah's Witnesses,77 Chestnut St,Cranford,8.0,73.0,high
+poi_worship,Ministerios Bethania,441 E 1st Ave,Roselle,8.0,487.0,high
+poi_schools,Arthur L. Johnson High School,365 Westfield Ave,Clark,8.0,156.0,high
+poi_food,Main Moon Chinese Restaurant,1129 Raritan Rd,Clark,8.0,29.0,high
+poi_food,Union Fried Chicken & Grill,2573 Morris Ave,Union,8.0,17.0,high
+poi_food,Tinga E Tikka,110 Central Ave,Westfield,8.0,16.0,high
+poi_food,Victoria's Cake,409 Westfield Ave,Westfield,8.0,30.0,high
 poi_food,Mountainside Deli,895 Mountain Ave,Mountainside,8.0,12.0,high
-poi_shopping,Union Center,1081 Stuyvesant Ave,Union,7.0,99.0,high
-poi_food,Ayala Coffee: Specialty Coffee & Cafe,946 Stuyvesant Ave. Unit 2,Union,7.0,38.0,high
-poi_food,Ava's Kitchen & Bar,1 N 21st St,Kenilworth,7.0,31.0,high
-poi_food,Lexi's Kitchen,401 W Broad St,Westfield,7.0,18.0,high
-poi_food,"Kenilworth Pizza, Llc",1 N 21st St,Kenilworth,7.0,31.0,high
-poi_shopping,Millburn Mall,2933 Vauxhall Rd,Union,7.0,82.0,high
+poi_food,Nova’s Coffee Shop & Restaurant,1265 Stuyvesant Ave,Union,8.0,14.0,high
+poi_pools,Gran Centurions Swim Club,440 Madison Hill Rd,Clark,8.0,209.0,high
+poi_food,Cheessteaks,700 Boulevard,Kenilworth,8.0,53.0,high
+poi_food,Garden Restaurant,943 Magie Ave,Union,8.0,17.0,high
+poi_food,Garlic Rose Bistro,28 N Ave W,Cranford,8.0,,high
+poi_food,Gopal And Prince Llc,163 E Broad St,Westfield,8.0,19.0,high
+poi_food,Pizza Stop,290 S Michigan Ave,Kenilworth,8.0,14.0,high
+poi_worship,United Hope Seventh-day Adventist Church,2223 Hobart St,Union,8.0,39.0,high
+poi_worship,Victory Cathedral,301 Tucker Ave,Union,8.0,45.0,high
+poi_food,Natc Donuts,777 Walnut Ave  Ste 5,Cranford,8.0,43.0,high
+poi_worship,Second Baptist Church,200 Locust St,Roselle,8.0,30.0,high
+poi_food,Hyatt Hills Pub Llc,1300 Raritan Rd,Clark,8.0,,high
+poi_food,Huck Finn Diner,2431 Morris Ave,Union,8.0,51.0,high
+poi_food,Joe's Rotisseria,547 Westfield Ave W,Roselle Park,8.0,44.0,high
+poi_worship,Viridian Construction Management,374 Market St,Kenilworth,8.0,51.0,high
+poi_food,Los Primos Mexican Restaurant,115 E 2nd Ave,Roselle,8.0,27.0,high
+poi_food,FroYo,270 North Ave E,Westfield,8.0,34.0,high
+poi_worship,International House of Prayer Eastern Gate,950 Raritan Rd,Cranford,8.0,,high
+poi_food,The Kenilworth Diner Restaurant,614 Boulevard,Kenilworth,8.0,58.0,high
+poi_food,La Llorona Street Mexican Kitchen & Tequila Lounge,105 Linden Rd,Roselle,8.0,26.0,high
+poi_food,Mr. Sub,641 Chestnut St,Union,8.0,19.0,high
+poi_gas,Exxon,226 Westfield Ave,Clark,8.0,48.0,high
+poi_food,Clark White Diamond,1207 Raritan Rd,Clark,8.0,59.0,high
 poi_food,Tablespoon Café,21 N Union Ave,Cranford,7.0,51.0,high
-poi_food,Angelina Foods Corp,2580 Springfield Ave,Union,7.0,19.0,high
-poi_food,Bagel Supreme,35 Westfield Ave,Clark,7.0,16.0,high
-poi_food,Feastbot,24 Brant Ave,Clark,7.0,16.0,high
-poi_food,Dunkin',196 Westfield Ave,Clark,7.0,22.0,high
-poi_food,Dunkin',47 W. Westfield Ave,Roselle Park,7.0,37.0,high
-poi_food,Rocky's Restaurant,361 E Westfield Ave,Roselle Park,7.0,16.0,high
-poi_worship,Casa Agape NJ,225 E 1st Ave,Roselle,7.0,68.0,high
-poi_food,Rush Bowls,27 E Broad St,Westfield,7.0,68.0,high
-poi_worship,First Baptist Church,170 Elm St,Westfield,7.0,31.0,high
-poi_gas,BP,475 North Ave E,Roselle Park,7.0,34.0,high
+poi_local,Wawa,500 North Ave E,Roselle Park,7.0,31.0,high
 poi_food,Starbucks,1085 Central Ave,Clark,7.0,,high
-poi_food,Enchante Llc,50 Elm St,Westfield,7.0,28.0,high
-poi_food,Dunkin',333 North Ave E,Cranford,7.0,36.0,high
-poi_food,Et Al Trattiroria,2933 Vauxhall Rd,Union,7.0,82.0,high
-poi_food,Hong Kong Gardens,1100 South Ave W,Westfield,7.0,48.0,high
-poi_food,Bohemian Raspberry,219 South Ave E,Westfield,7.0,56.0,high
-poi_food,Burger King,118 Central Ave,Clark,7.0,,high
-poi_food,NY Korean BBQ,256 E Broad St,Westfield,7.0,21.0,high
+poi_worship,First Baptist Church,170 Elm St,Westfield,7.0,31.0,high
+poi_worship,Casa Agape NJ,225 E 1st Ave,Roselle,7.0,68.0,high
+poi_food,Ayala Coffee: Specialty Coffee & Cafe,946 Stuyvesant Ave. Unit 2,Union,7.0,38.0,high
+poi_food,Dunkin',47 W. Westfield Ave,Roselle Park,7.0,37.0,high
+poi_gas,BP,475 North Ave E,Roselle Park,7.0,34.0,high
 poi_food,Oasis Restaurant,21 N Union Ave,Cranford,7.0,51.0,high
-poi_food,I Love Bagels,700 Boulevard,Kenilworth,7.0,53.0,high
-poi_food,Mama Luciano's,349 Chestnut St,Union,7.0,27.0,high
-poi_food,Bagels 4 U & Deli 2,259 Morris Ave,Springfield,7.0,19.0,high
-poi_food,Pat's Corner Cafe & Deli,242 Boulevard,Kenilworth,7.0,30.0,high
 poi_food,Mama's Southern Style BBQ,2083 Springfield Ave,Union,7.0,11.0,high
 poi_food,Manny's Texas Wieners,2580 Springfield Ave,Union,7.0,19.0,high
-poi_food,Vinny's Pizza & Pasta,28 Eastman St,Cranford,6.0,25.0,high
-poi_food,Rhs Hospitality I Llc,1252 Stuyvesant Ave,Union,6.0,35.0,high
-poi_food,Don Chicken Cranford,12 N Union Ave,Cranford,6.0,43.0,high
-poi_food,Shiro Restaurant Llc,1425 Raritan Rd,Clark,6.0,37.0,high
-poi_food,Ciro 56 Inc,899 Mountain Ave,Mountainside,6.0,20.0,high
-poi_food,Cozy Corner Cuban Cafe,101 Center St,Garwood,6.0,9.0,high
-poi_food,Starbucks,345 N Ave E,Cranford,6.0,,high
-poi_food,Carmen's Italian Bakery,609 Chestnut St,Union,6.0,13.0,high
-poi_food,Triestina Restaurant,515 Centennial Ave,Cranford,6.0,15.0,high
-poi_food,Vintage Italian Restaurant,9 Westfield Ave W,Roselle Park,6.0,12.0,high
-poi_gas,BP,1545 Morris Ave,Union,6.0,22.0,high
-poi_gas,CLARK TIGER MART,226 WESTFIELD AVENUE,Clark,6.0,48.0,high
-poi_food,Prr Hospitality Group Llc,230 South Ave E,Cranford,6.0,96.0,high
-poi_food,Invisible Fence,300 North Ave,Garwood,6.0,18.0,high
-poi_food,Luria Foods Inc,558 Rahway Ave,Union,6.0,23.0,high
-poi_food,I & J Digital Inc,140 Bryant Ave,Cranford,6.0,61.0,high
-poi_food,Naples Pizza,115 E 2nd Ave,Roselle,6.0,27.0,high
-poi_food,Golden House,209 E Westfield Ave,Roselle Park,6.0,10.0,high
-poi_food,Hunan Wok,43 N Ave E,Cranford,6.0,,high
-poi_food,Mr. Sub of Union,406 Chestnut St,Union,6.0,16.0,high
-poi_food,Mighty Quinn’s,1105 Morris Ave,Union,6.0,333.0,high
-poi_municipal,Westfield Memorial Library,550 E Broad St,Westfield,6.0,59.0,high
-poi_food,Bella Napoli,24 N 20th St,Kenilworth,6.0,55.0,high
-poi_gas,Cranford Citgo,120 North Ave W,Cranford,6.0,145.0,high
-poi_gas,Delta Gas,1761 Edward Ter,Union,6.0,22.0,high
+poi_food,Mama Luciano's,349 Chestnut St,Union,7.0,27.0,high
+poi_food,Rush Bowls,27 E Broad St,Westfield,7.0,68.0,high
+poi_food,Pat's Corner Cafe & Deli,242 Boulevard,Kenilworth,7.0,30.0,high
+poi_food,Hong Kong Gardens,1100 South Ave W,Westfield,7.0,48.0,high
+poi_shopping,Union Center,1081 Stuyvesant Ave,Union,7.0,99.0,high
+poi_shopping,Millburn Mall,2933 Vauxhall Rd,Union,7.0,82.0,high
+poi_food,Bohemian Raspberry,219 South Ave E,Westfield,7.0,56.0,high
+poi_food,Burger King,118 Central Ave,Clark,7.0,,high
+poi_food,Rocky's Restaurant,361 E Westfield Ave,Roselle Park,7.0,16.0,high
+poi_food,Angelina Foods Corp,2580 Springfield Ave,Union,7.0,19.0,high
+poi_food,I Love Bagels,700 Boulevard,Kenilworth,7.0,53.0,high
+poi_food,Lexi's Kitchen,401 W Broad St,Westfield,7.0,18.0,high
+poi_food,Et Al Trattiroria,2933 Vauxhall Rd,Union,7.0,82.0,high
+poi_food,Dunkin',196 Westfield Ave,Clark,7.0,22.0,high
+poi_food,Enchante Llc,50 Elm St,Westfield,7.0,28.0,high
+poi_food,Dunkin',333 North Ave E,Cranford,7.0,36.0,high
+poi_food,"Kenilworth Pizza, Llc",1 N 21st St,Kenilworth,7.0,31.0,high
+poi_food,Bagels 4 U & Deli 2,259 Morris Ave,Springfield,7.0,19.0,high
+poi_food,Bagel Supreme,35 Westfield Ave,Clark,7.0,16.0,high
+poi_food,Ava's Kitchen & Bar,1 N 21st St,Kenilworth,7.0,31.0,high
+poi_food,Feastbot,24 Brant Ave,Clark,7.0,16.0,high
+poi_food,NY Korean BBQ,256 E Broad St,Westfield,7.0,21.0,high
 poi_worship,Aenon Baptist Church,1500 Brown Ave,Union,6.0,36.0,high
-poi_gas,Exxon,162 Central Ave,Clark,6.0,,high
+poi_food,Vintage Italian Restaurant,9 Westfield Ave W,Roselle Park,6.0,12.0,high
+poi_food,Starbucks,345 N Ave E,Cranford,6.0,,high
+poi_food,Rhs Hospitality I Llc,1252 Stuyvesant Ave,Union,6.0,35.0,high
 poi_food,hummus republic,102 E Broad St,Westfield,6.0,17.0,high
+poi_food,Invisible Fence,300 North Ave,Garwood,6.0,18.0,high
+poi_food,Prr Hospitality Group Llc,230 South Ave E,Cranford,6.0,96.0,high
+poi_gas,Cranford Citgo,120 North Ave W,Cranford,6.0,145.0,high
+poi_gas,BP,1545 Morris Ave,Union,6.0,22.0,high
+poi_food,Hunan Wok,43 N Ave E,Cranford,6.0,,high
+poi_food,I & J Digital Inc,140 Bryant Ave,Cranford,6.0,61.0,high
+poi_food,Golden House,209 E Westfield Ave,Roselle Park,6.0,10.0,high
+poi_food,Luria Foods Inc,558 Rahway Ave,Union,6.0,23.0,high
+poi_food,Mr. Sub of Union,406 Chestnut St,Union,6.0,16.0,high
+poi_food,Naples Pizza,115 E 2nd Ave,Roselle,6.0,27.0,high
+poi_food,Ciro 56 Inc,899 Mountain Ave,Mountainside,6.0,20.0,high
+poi_food,Shiro Restaurant Llc,1425 Raritan Rd,Clark,6.0,37.0,high
+poi_gas,Delta Gas,1761 Edward Ter,Union,6.0,22.0,high
+poi_gas,Exxon,162 Central Ave,Clark,6.0,,high
+poi_municipal,Westfield Memorial Library,550 E Broad St,Westfield,6.0,59.0,high
+poi_food,Cozy Corner Cuban Cafe,101 Center St,Garwood,6.0,9.0,high
+poi_food,Bella Napoli,24 N 20th St,Kenilworth,6.0,55.0,high
+poi_food,Carmen's Italian Bakery,609 Chestnut St,Union,6.0,13.0,high
+poi_food,Don Chicken Cranford,12 N Union Ave,Cranford,6.0,43.0,high
+poi_food,Mighty Quinn’s,1105 Morris Ave,Union,6.0,333.0,high
+poi_food,Vinny's Pizza & Pasta,28 Eastman St,Cranford,6.0,25.0,high
+poi_food,Triestina Restaurant,515 Centennial Ave,Cranford,6.0,15.0,high
+poi_food,Broadway Chicken - Westfield,109 E Broad St,Westfield,5.0,31.0,high
+poi_food,Marino's,34 North Ave E,Cranford,5.0,28.0,high
+poi_gas,Delta Gas,981 Magie Ave,Union,5.0,24.0,high
+poi_food,Northside Kitchen Tex Mex,760 Prospect St,Westfield,5.0,36.0,high
+poi_food,Miyako Japanese Restaurant,155 South Ave,Garwood,5.0,39.0,high
+poi_gas,Delta,1404 Stuyvesant Ave,Union,5.0,29.0,high
 poi_schools,Crossroads School,45 Cardinal Dr,Westfield,5.0,42.0,high
 poi_schools,Hillcrest South Academy,1571 Lamberts Mill Rd,Westfield,5.0,117.0,high
+poi_schools,Connecticut Farms Elementary School,875 Stuyvesant Ave.,Union,5.0,40.0,high
+poi_worship,Crossroads Christian Fellowship,2815 Morris Ave,Union,5.0,82.0,high
+poi_worship,Great Shepherd Church,37 Church Mall,Springfield,5.0,108.0,high
 poi_food,Thai Mama,110 N Ave W,Cranford,5.0,,high
-poi_gas,Delta,1404 Stuyvesant Ave,Union,5.0,29.0,high
-poi_gas,Delta Gas,981 Magie Ave,Union,5.0,24.0,high
-poi_food,Miyako Japanese Restaurant,155 South Ave,Garwood,5.0,39.0,high
 poi_food,Bellisima Pizza,547 W Westfield Ave,Roselle Park,5.0,44.0,high
 poi_worship,Our Father's House,69 Myrtle St,Cranford,5.0,16.0,high
-poi_food,Marino's,34 North Ave E,Cranford,5.0,28.0,high
-poi_food,Comamos Pues Ii,405 Westfield Ave W,Roselle Park,5.0,34.0,high
-poi_food,Fresca Pizza and Deli,405 W Westfield Ave,Roselle Park,5.0,34.0,high
-poi_worship,Great Shepherd Church,37 Church Mall,Springfield,5.0,108.0,high
-poi_worship,Crossroads Christian Fellowship,2815 Morris Ave,Union,5.0,82.0,high
-poi_food,Dragon Garden,2933 Vauxhall Rd,Union,5.0,82.0,high
-poi_food,House 157 Restaurant,157 E Westfield Ave,Roselle Park,5.0,18.0,high
-poi_food,Hunan Spring,288 Morris Ave,Springfield,5.0,17.0,high
-poi_food,Dunkin',1982 Morris Ave,Union,5.0,17.0,high
-poi_food,141 South,1871 Vauxhall Rd,Union,5.0,17.0,high
-poi_food,Abuja International Restaurant,1784 Burnet Ave,Union,5.0,18.0,high
-poi_food,Dunkin',2639 Morris Ave,Union,5.0,46.0,high
-poi_food,Broadway Chicken - Westfield,109 E Broad St,Westfield,5.0,31.0,high
-poi_worship,Remnant Rising,69 Myrtle St,Cranford,5.0,16.0,high
-poi_food,Reggio's Pizzeria,1571 Morris Ave,Union,5.0,11.0,high
-poi_food,Fashionseating.com — Restaurant Furniture,939 Lehigh Ave,Union,5.0,67.0,high
-poi_food,Northside Kitchen Tex Mex,760 Prospect St,Westfield,5.0,36.0,high
-poi_food,Padonno's Pizzeria,517 Chestnut St,Union,5.0,19.0,high
-poi_schools,Connecticut Farms Elementary School,875 Stuyvesant Ave.,Union,5.0,40.0,high
-poi_food,Sakura Union Teriyaki Sushi,1030 Stuyvesant Ave,Union,5.0,36.0,high
-poi_gas,Shell,1170 Raritan Rd,Cranford,5.0,,high
-poi_pools,Mountainside Community Pool,1005 Mountain Ave,Mountainside,5.0,274.0,high
-poi_food,Dunkin',1230 Raritan Rd,Cranford,5.0,,high
 poi_food,Salento House Coffee Shop,111 E Westfield Ave,Roselle Park,5.0,30.0,high
+poi_food,Sakura Union Teriyaki Sushi,1030 Stuyvesant Ave,Union,5.0,36.0,high
+poi_food,Dunkin',1982 Morris Ave,Union,5.0,17.0,high
+poi_food,Dunkin',1230 Raritan Rd,Cranford,5.0,,high
+poi_food,Dunkin',2639 Morris Ave,Union,5.0,46.0,high
+poi_food,Abuja International Restaurant,1784 Burnet Ave,Union,5.0,18.0,high
+poi_food,141 South,1871 Vauxhall Rd,Union,5.0,17.0,high
+poi_food,Fashionseating.com — Restaurant Furniture,939 Lehigh Ave,Union,5.0,67.0,high
+poi_gas,Shell,1170 Raritan Rd,Cranford,5.0,,high
+poi_food,Fresca Pizza and Deli,405 W Westfield Ave,Roselle Park,5.0,34.0,high
+poi_food,Reggio's Pizzeria,1571 Morris Ave,Union,5.0,11.0,high
+poi_pools,Mountainside Community Pool,1005 Mountain Ave,Mountainside,5.0,274.0,high
+poi_food,Hunan Spring,288 Morris Ave,Springfield,5.0,17.0,high
+poi_food,House 157 Restaurant,157 E Westfield Ave,Roselle Park,5.0,18.0,high
+poi_food,Padonno's Pizzeria,517 Chestnut St,Union,5.0,19.0,high
+poi_local,Yale Terrace Brewery,26 Eastman St,Cranford,5.0,26.0,high
+poi_food,Dragon Garden,2933 Vauxhall Rd,Union,5.0,82.0,high
+poi_food,Comamos Pues Ii,405 Westfield Ave W,Roselle Park,5.0,34.0,high
+poi_worship,Remnant Rising,69 Myrtle St,Cranford,5.0,16.0,high
 poi_food,Cranford Restaurants Llc,3 South Ave W,Cranford,5.0,21.0,high
-poi_food,787 Coffee,218 E Broad St,Westfield,4.0,14.0,high
-poi_food,Just Plain Dave's,237 Westfield Ave,Clark,4.0,15.0,high
 poi_food,Jungle Juice,34 North Ave W,Cranford,4.0,51.0,high
+poi_worship,HolyGhost Christian Center Church,1323 Burnet Ave,Union,4.0,72.0,high
+poi_food,Garden Buffet,1181 Morris Ave,Union,4.0,50.0,high
+poi_food,Heavenly Subs,1650 Stuyvesant Ave,Union,4.0,21.0,high
+poi_food,Moroccan Kebab Llc,21 N Union Ave,Cranford,4.0,51.0,high
 poi_food,Ny Pizzeria & Grill,1700 Stuyvesant Ave,Union,4.0,19.0,high
 poi_food,Nunzio's Grill,2071 Springfield Ave,Union,4.0,15.0,high
-poi_food,East Wok,216 Centennial Ave,Cranford,4.0,52.0,high
-poi_worship,St. Helen's Roman Catholic Church,1600 Rahway Ave,Westfield,4.0,232.0,high
-poi_food,Heavenly Subs,1650 Stuyvesant Ave,Union,4.0,21.0,high
-poi_schools,Harding School,426 Boulevard,Kenilworth,4.0,71.0,high
 poi_food,Mikbor Llc,232 Centennial Ave,Cranford,4.0,81.0,high
-poi_food,Amuse,39 Elm St,Westfield,4.0,13.0,high
-poi_dairy_queen,Dairy Queen,1123 Stuyvesant Ave,Irvington,4.0,44.0,high
-poi_food,Arashi Sushi Inc.,101 North Ave W,Cranford,4.0,22.0,high
 poi_bike_shops,Maplewood Bike Shed,1673 Springfield Ave,Maplewood,4.0,12.0,high
-poi_worship,Menlo Park Funding,132 Westfield Ave,Clark,4.0,13.0,high
 poi_food,Antojitos Mexicanos,130 Chestnut St,Roselle,4.0,77.0,high
-poi_food,"Baxley Xii, Inc",108 Central Ave,Clark,4.0,,high
-poi_food,Su Mesa,547 Boulevard Ste C,Kenilworth,4.0,20.0,high
-poi_worship,HolyGhost Christian Center Church,1323 Burnet Ave,Union,4.0,72.0,high
-poi_gas,Exxon,2201 Springfield Ave,Union,4.0,28.0,high
-poi_food,Moroccan Kebab Llc,21 N Union Ave,Cranford,4.0,51.0,high
+poi_dairy_queen,Dairy Queen,1123 Stuyvesant Ave,Irvington,4.0,44.0,high
+poi_worship,St. Helen's Roman Catholic Church,1600 Rahway Ave,Westfield,4.0,232.0,high
 poi_worship,Word of Life International Church of God,1713 Stuyvesant Ave. Unit B,Union,4.0,13.0,high
-poi_food,District Taco,1189 Raritan Rd,Clark,4.0,13.0,high
-poi_worship,Faith United Church of Christ,1340 Burnet Ave,Union,4.0,26.0,high
-poi_food,Garden Buffet,1181 Morris Ave,Union,4.0,50.0,high
-poi_food,Chipotle Mexican Grill,697 Morris Tpke Ste 2,Springfield,4.0,94.0,high
-poi_food,Souvlaqueria,2701 Morris Ave,Union,4.0,32.0,high
+poi_gas,Exxon,2201 Springfield Ave,Union,4.0,28.0,high
+poi_food,Just Plain Dave's,237 Westfield Ave,Clark,4.0,15.0,high
 poi_food,Wee Bee Jerkin,2170 Springfield Ave,Union,4.0,18.0,high
-poi_food,Sub Stop Delicatessen,913 N Wood Ave,Roselle,3.0,15.0,high
-poi_gas,Delta,707 Chestnut St,Union,3.0,33.0,high
-poi_food,Tavola,93 Center St,Garwood,3.0,23.0,high
-poi_gas,Express Fuel,23 South Ave W,Cranford,3.0,25.0,high
-poi_food,Woulibam Restaurant,524 E 2nd Ave,Roselle,3.0,31.0,high
-poi_food,Union Hot Bagels,1565 Morris Ave,Union,3.0,17.0,high
-poi_food,Ferraro's,14 Elm St,Westfield,3.0,11.0,high
-poi_food,Cranford Station House,7 N Ave E,Cranford,3.0,,high
-poi_food,Uncle's Kitchen,2626 Morris Ave,Union,3.0,17.0,high
-poi_food,Cluck-U Chicken,700 Boulevard,Kenilworth,3.0,53.0,high
-poi_pools,Oakcrest Community Pool,970 Inman Ave,Edison,3.0,324.0,high
-poi_gas,Citgo Petroleum / Jasbir Corp,104 Westfield Ave,Clark,3.0,30.0,high
-poi_food,Domino's,1903 Morris Ave.,Union,3.0,10.0,high
-poi_food,Alonso's Cafe,348 North Ave,Garwood,3.0,28.0,high
-poi_food,Fettle + Fare,401 W Broad St,Westfield,3.0,18.0,high
-poi_food,Freddy's #1,400 Amsterdam Ave,Roselle,3.0,16.0,high
-poi_food,Romola's Seafood & Grille,2 South Ave W,Cranford,3.0,31.0,high
-poi_municipal,Union Public Library,1980 Morris Ave,Union,3.0,93.0,high
-poi_food,"Garwood One, Inc",216 North Ave,Garwood,3.0,61.0,high
-poi_food,Tiffany Garden Rest Ii Inc,1637 Vauxhall Rd,Union,3.0,90.0,high
-poi_worship,Battle Hill Community Moravian Church,777 Liberty Ave,Union,3.0,35.0,high
-poi_food,Angelo's Steak House,104 N 10th St,Kenilworth,3.0,20.0,high
-poi_food,Amici's Italian Restaurant & Pizzeria,2036 Morris Ave,Union,3.0,8.0,high
-poi_food,Aromas de mi tierra,2626 Morris Ave,Union,3.0,17.0,high
-poi_food,Asian Taste,33 Westfield Ave,Clark,3.0,16.0,high
-poi_food,Mateo Pizza Grill,550 North Ave,Union,3.0,223.0,high
-poi_food,fresh&co,21 E Broad St,Westfield,3.0,48.0,high
-poi_worship,Love of Jesus Deliverance New Hope,1034 Salem Rd,Union,3.0,16.0,high
-poi_food,Midland Deli Inc,1774 Burnet Ave,Union,3.0,34.0,high
+poi_schools,Harding School,426 Boulevard,Kenilworth,4.0,71.0,high
+poi_food,"Baxley Xii, Inc",108 Central Ave,Clark,4.0,,high
+poi_worship,Faith United Church of Christ,1340 Burnet Ave,Union,4.0,26.0,high
+poi_food,Arashi Sushi Inc.,101 North Ave W,Cranford,4.0,22.0,high
+poi_food,Souvlaqueria,2701 Morris Ave,Union,4.0,32.0,high
+poi_food,Su Mesa,547 Boulevard Ste C,Kenilworth,4.0,20.0,high
+poi_food,Chipotle Mexican Grill,697 Morris Tpke Ste 2,Springfield,4.0,94.0,high
+poi_food,East Wok,216 Centennial Ave,Cranford,4.0,52.0,high
+poi_food,787 Coffee,218 E Broad St,Westfield,4.0,14.0,high
+poi_food,Amuse,39 Elm St,Westfield,4.0,13.0,high
+poi_worship,Menlo Park Funding,132 Westfield Ave,Clark,4.0,13.0,high
+poi_food,District Taco,1189 Raritan Rd,Clark,4.0,13.0,high
 poi_food,Xocolatz,235 Elmer St,Westfield,3.0,79.0,high
+poi_food,Woulibam Restaurant,524 E 2nd Ave,Roselle,3.0,31.0,high
+poi_food,Asian Taste,33 Westfield Ave,Clark,3.0,16.0,high
 poi_food,White Rose System,201 E 1st Ave,Roselle,3.0,28.0,high
-poi_food,Panda House 1 Chinese Kitchen Inc,1774 Burnet Ave,Union,3.0,34.0,high
+poi_food,Domino's,1903 Morris Ave.,Union,3.0,10.0,high
+poi_food,Cluck-U Chicken,700 Boulevard,Kenilworth,3.0,53.0,high
+poi_food,Aromas de mi tierra,2626 Morris Ave,Union,3.0,17.0,high
+poi_food,Sub Stop Delicatessen,913 N Wood Ave,Roselle,3.0,15.0,high
+poi_gas,Citgo Petroleum / Jasbir Corp,104 Westfield Ave,Clark,3.0,30.0,high
+poi_municipal,Union Public Library,1980 Morris Ave,Union,3.0,93.0,high
+poi_food,Midland Deli Inc,1774 Burnet Ave,Union,3.0,34.0,high
+poi_food,Cranford Station House,7 N Ave E,Cranford,3.0,,high
+poi_worship,Love of Jesus Deliverance New Hope,1034 Salem Rd,Union,3.0,16.0,high
+poi_food,Tavola,93 Center St,Garwood,3.0,23.0,high
+poi_food,"Garwood One, Inc",216 North Ave,Garwood,3.0,61.0,high
 poi_food,Halo Roasters,228 Mountain Ave,Springfield,3.0,20.0,high
-poi_food,Jersey Joe's Barbecue & Grill,438 North Ave,Garwood,3.0,49.0,high
-poi_food,Lina's Bakery,521 W Westfield Ave,Roselle Park,3.0,58.0,high
-poi_food,Viktoria Seiz Café,407 S Ave W,Westfield,3.0,,high
-poi_food,Hayaku,41 North Ave E,Cranford,3.0,60.0,high
-poi_food,Jess Bakeshop,18 North Ave,Garwood,3.0,25.0,high
-poi_food,PEACE OF CAKES,222 E Lincoln Ave,Roselle Park,3.0,56.0,high
-poi_food,Jd's Caterers Llc,415 Westfield Ave,Westfield,3.0,38.0,high
+poi_food,Amici's Italian Restaurant & Pizzeria,2036 Morris Ave,Union,3.0,8.0,high
+poi_food,Alonso's Cafe,348 North Ave,Garwood,3.0,28.0,high
 poi_food,1950 Originals,13 Elm St,Westfield,3.0,16.0,high
-poi_food,Sabor de mi Tierra,1988 Morris Ave,Union,2.0,27.0,high
-poi_food,SOFT N’ YUMMY,226 Centennial Ave,Cranford,2.0,70.0,high
-poi_food,Urban Burger,13 Eastman St,Cranford,2.0,51.0,high
-poi_dairy_queen,Dairy Queen (Treat),446 N Wood Ave,Linden,2.0,32.0,high
-poi_bike_shops,Jersey E Bikes,1207 Pennsylvania Ave,Linden,2.0,43.0,high
+poi_pools,Oakcrest Community Pool,970 Inman Ave,Edison,3.0,324.0,high
+poi_food,Ferraro's,14 Elm St,Westfield,3.0,11.0,high
+poi_food,Freddy's #1,400 Amsterdam Ave,Roselle,3.0,16.0,high
+poi_food,Fettle + Fare,401 W Broad St,Westfield,3.0,18.0,high
+poi_food,Jd's Caterers Llc,415 Westfield Ave,Westfield,3.0,38.0,high
+poi_food,Jess Bakeshop,18 North Ave,Garwood,3.0,25.0,high
+poi_food,Romola's Seafood & Grille,2 South Ave W,Cranford,3.0,31.0,high
+poi_gas,Express Fuel,23 South Ave W,Cranford,3.0,25.0,high
+poi_food,Hayaku,41 North Ave E,Cranford,3.0,60.0,high
+poi_food,Jersey Joe's Barbecue & Grill,438 North Ave,Garwood,3.0,49.0,high
+poi_food,Panda House 1 Chinese Kitchen Inc,1774 Burnet Ave,Union,3.0,34.0,high
+poi_food,Lina's Bakery,521 W Westfield Ave,Roselle Park,3.0,58.0,high
+poi_food,fresh&co,21 E Broad St,Westfield,3.0,48.0,high
+poi_worship,Battle Hill Community Moravian Church,777 Liberty Ave,Union,3.0,35.0,high
+poi_food,Union Hot Bagels,1565 Morris Ave,Union,3.0,17.0,high
+poi_food,Uncle's Kitchen,2626 Morris Ave,Union,3.0,17.0,high
+poi_food,Viktoria Seiz Café,407 S Ave W,Westfield,3.0,,high
+poi_food,Mateo Pizza Grill,550 North Ave,Union,3.0,223.0,high
+poi_food,Tiffany Garden Rest Ii Inc,1637 Vauxhall Rd,Union,3.0,90.0,high
+poi_food,Angelo's Steak House,104 N 10th St,Kenilworth,3.0,20.0,high
+poi_gas,Delta,707 Chestnut St,Union,3.0,33.0,high
+poi_food,PEACE OF CAKES,222 E Lincoln Ave,Roselle Park,3.0,56.0,high
+poi_schools,Brookside Place School,700 Brookside Pl,Cranford,2.0,241.0,high
 poi_food,Yasuo Ramen&Sushi,402 chestnut St,Union,2.0,16.0,high
+poi_food,Chapala Mexican Cuisine,1637 Vauxhall Rd,Union,2.0,90.0,high
+poi_food,Bar Americana,24 North Ave E,Cranford,2.0,34.0,high
 poi_schools,Livingston Elementary School,960 Midland Blvd,Union,2.0,180.0,high
+poi_dairy_queen,Dairy Queen (Treat),446 N Wood Ave,Linden,2.0,32.0,high
+poi_gas,LUKOIL,2200 Springfield Ave,Union,2.0,72.0,high
+poi_food,Sabor de mi Tierra,1988 Morris Ave,Union,2.0,27.0,high
+poi_worship,Immanuel Fellowship Church,1264 Victor Ave,Union,2.0,50.0,high
+poi_food,SOFT N’ YUMMY,226 Centennial Ave,Cranford,2.0,70.0,high
+poi_food,Hunan Wok Iii,25 E Broad St,Westfield,2.0,58.0,high
+poi_food,Pardon My Cheesesteak,252 North Ave,Garwood,2.0,80.0,high
+poi_food,Pizzeria Bel Giardino,103 Miln St,Cranford,2.0,26.0,high
+poi_food,Urban Burger,13 Eastman St,Cranford,2.0,51.0,high
+poi_food,Mama's Pizzeria & Restaurant,347 South Ave,Garwood,2.0,89.0,high
+poi_bike_shops,Jersey E Bikes,1207 Pennsylvania Ave,Linden,2.0,43.0,high
+poi_food,Norco Incorporated-sba Small 7a Term,237 South Ave,Garwood,2.0,40.0,high
+poi_food,MrBeast Burger,252 North Ave,Garwood,2.0,80.0,high
+poi_food,Ono Bowls,107 Quimby St,Westfield,2.0,36.0,high
+poi_worship,Temple Sha'arey Shalom,78 S Springfield Ave,Springfield,2.0,26.0,high
+poi_food,La Campagnola Fine Italian Restaurant,520 S 31st St,Kenilworth,2.0,27.0,high
+poi_food,Cga Pizza Corp,1367 Stuyvesant Ave,Union,2.0,13.0,high
+poi_food,Bagel Spot Of Union Llc,2720 Morris Ave,Union,2.0,14.0,high
+poi_gas,Gulf Station,619 Boulevard,Kenilworth,2.0,48.0,high
 poi_food,Avenue East,16 N Union Ave,Cranford,2.0,57.0,high
 poi_worship,Orchard park church,1264 Victor Ave,Union,2.0,50.0,high
-poi_food,Mama's Pizzeria & Restaurant,347 South Ave,Garwood,2.0,89.0,high
-poi_food,Chapala Mexican Cuisine,1637 Vauxhall Rd,Union,2.0,90.0,high
-poi_schools,Brookside Place School,700 Brookside Pl,Cranford,2.0,241.0,high
-poi_food,Cga Pizza Corp,1367 Stuyvesant Ave,Union,2.0,13.0,high
-poi_worship,Temple Sha'arey Shalom,78 S Springfield Ave,Springfield,2.0,26.0,high
-poi_food,Pizzeria Bel Giardino,103 Miln St,Cranford,2.0,26.0,high
-poi_food,A & G Luncheonette,211 Chestnut St,Roselle,2.0,26.0,high
-poi_gas,Gulf Station,619 Boulevard,Kenilworth,2.0,48.0,high
-poi_worship,Immanuel Fellowship Church,1264 Victor Ave,Union,2.0,50.0,high
-poi_food,Bagel Spot Of Union Llc,2720 Morris Ave,Union,2.0,14.0,high
-poi_food,Bar Americana,24 North Ave E,Cranford,2.0,34.0,high
-poi_food,Pardon My Cheesesteak,252 North Ave,Garwood,2.0,80.0,high
-poi_food,Norco Incorporated-sba Small 7a Term,237 South Ave,Garwood,2.0,40.0,high
-poi_food,Ono Bowls,107 Quimby St,Westfield,2.0,36.0,high
-poi_food,MrBeast Burger,252 North Ave,Garwood,2.0,80.0,high
-poi_food,La Campagnola Fine Italian Restaurant,520 S 31st St,Kenilworth,2.0,27.0,high
-poi_gas,LUKOIL,2200 Springfield Ave,Union,2.0,72.0,high
-poi_food,Hunan Wok Iii,25 E Broad St,Westfield,2.0,58.0,high
 poi_food,Cold Stone Creamery,"163 E Broad St,",Westfield,2.0,19.0,high
-poi_food,Wonder Westfield,210 South Ave West,Westfield,1.0,93.0,high
-poi_bike_shops,Andy's Cycle Center Llc,22 W Saint Georges Ave,Linden,1.0,49.0,high
-poi_schools,St. Joseph The Carpenter School,140 E 3rd Ave,Roselle,1.0,67.0,high
-poi_schools,Cornerstone Day School,12 Commerce Dr,Cranford,1.0,58.0,high
-poi_food,Bake Zone,897 Mountain Ave,Mountainside,1.0,17.0,high
-poi_food,Mikros Brothers & Associates Inc,2431 Morris Ave,Union,1.0,51.0,high
-poi_food,Westfield Creamery Llc,258 E Broad St,Westfield,1.0,17.0,high
-poi_food,Marie Therese Llc,106 Walnut Ave,Cranford,1.0,12.0,high
-poi_gas,Sunoco,958 S Springfield Ave,Springfield,1.0,56.0,high
+poi_food,A & G Luncheonette,211 Chestnut St,Roselle,2.0,26.0,high
+poi_gas,Sunoco Gas Station,809 Central Ave,Westfield,1.0,48.0,high
+poi_food,Morracan Kebab and Falafel,242 Morris Ave,Springfield,1.0,14.0,high
 poi_food,Chutzpah Kitchen,138 E Broad St,Westfield,1.0,21.0,high
-poi_food,Makley's Home Bakery,376 Miller St,Union,1.0,84.0,high
-poi_food,Maya Thai Eatery,235 Elmer St,Westfield,1.0,79.0,high
+poi_food,Sidney Glassel Cpa,202 North Ave E,Cranford,1.0,22.0,high
+poi_food,Love At First Sight 3D 4D Elective Ultrasound Studio Nj,1460 Morris Ave,Union,1.0,38.0,high
+poi_food,Loaded Burgers-N-BBQ,101 Center St,Garwood,1.0,9.0,high
 poi_pools,Clark Community Pool,201 Oak Ridge Rd,Clark,1.0,174.0,high
+poi_food,Maize Westfield,301 N Ave W,Westfield,1.0,,high
+poi_food,Maya Thai Eatery,235 Elmer St,Westfield,1.0,79.0,high
+poi_gas,Valero,105 Chestnut St,Roselle,1.0,18.0,high
+poi_food,Makley's Home Bakery,376 Miller St,Union,1.0,84.0,high
+poi_schools,St. Joseph The Carpenter School,140 E 3rd Ave,Roselle,1.0,67.0,high
+poi_food,Calabria Pizzeria,208 Centennial Ave,Cranford,1.0,37.0,high
+poi_food,Valentino's,201 E Westfield Ave,Roselle Park,1.0,19.0,high
+poi_bike_shops,Andy's Cycle Center Llc,22 W Saint Georges Ave,Linden,1.0,49.0,high
+poi_food,Burger King,568 Westfield Ave W,Roselle Park,1.0,31.0,high
+poi_food,Canastas Bakery,213 Chestnut St,Roselle,1.0,22.0,high
+poi_food,Lizzard Inc,1131 Magie Ave,Union,1.0,19.0,high
+poi_food,Mikros Brothers & Associates Inc,2431 Morris Ave,Union,1.0,51.0,high
+poi_municipal,Roselle Park Police Department,110 E Westfield Ave,Roselle Park,1.0,48.0,high
+poi_schools,The Jardine Academy,75 Rod Smith Pl,Cranford,1.0,72.0,high
+poi_food,Tropical Juice Bar,1432 Morris Ave,Union,1.0,27.0,high
+poi_food,Marie Therese Llc,106 Walnut Ave,Cranford,1.0,12.0,high
+poi_food,P & J Jacobs Inc,56 North Ave E,Cranford,1.0,11.0,high
+poi_food,Roselle Park Deli And Grill Llc,314 W Webster Ave,Roselle Park,1.0,10.0,high
+poi_food,Pinkie's Cupcake Cafe,504 Washington Ave,Kenilworth,1.0,22.0,high
+poi_food,Wonder Westfield,210 South Ave West,Westfield,1.0,93.0,high
+poi_food,Westfield Creamery Llc,258 E Broad St,Westfield,1.0,17.0,high
+poi_food,Cozy Cafe & Grill,117 N Union Ave,Cranford,1.0,39.0,high
+poi_food,Double Dragon Restaurant,1853 Morris Ave,Union,1.0,25.0,high
+poi_gas,Sunoco,958 S Springfield Ave,Springfield,1.0,56.0,low
+poi_food,Fusion D'Lite,348 North Ave,Garwood,1.0,28.0,high
+poi_gas,Madison Hill Gulf Station,801 Raritan Rd,Clark,1.0,79.0,high
+poi_food,Get Stuffed Too,558 Rahway Ave,Union,1.0,23.0,high
 poi_food,Jersey Strips Chicken and Pizza,558 Rahway Ave,Union,1.0,23.0,high
 poi_food,Iorio Deli And Coffee Stop,301 W Clay Ave,Roselle Park,1.0,20.0,high
-poi_food,Loaded Burgers-N-BBQ,101 Center St,Garwood,1.0,9.0,high
-poi_food,Love At First Sight 3D 4D Elective Ultrasound Studio Nj,1460 Morris Ave,Union,1.0,38.0,high
-poi_food,Maize Westfield,301 N Ave W,Westfield,1.0,,high
-poi_food,Lizzard Inc,1131 Magie Ave,Union,1.0,19.0,high
-poi_food,Morracan Kebab and Falafel,242 Morris Ave,Springfield,1.0,14.0,high
-poi_food,Get Stuffed Too,558 Rahway Ave,Union,1.0,23.0,high
-poi_food,P & J Jacobs Inc,56 North Ave E,Cranford,1.0,11.0,high
-poi_food,Pretzel Snack Shop,558 Rahway Ave,Union,1.0,23.0,high
-poi_food,Burger King,568 Westfield Ave W,Roselle Park,1.0,31.0,high
-poi_gas,Valero,105 Chestnut St,Roselle,1.0,18.0,high
-poi_food,Cozy Cafe & Grill,117 N Union Ave,Cranford,1.0,39.0,high
-poi_food,Calabria Pizzeria,208 Centennial Ave,Cranford,1.0,37.0,high
-poi_food,Canastas Bakery,213 Chestnut St,Roselle,1.0,22.0,high
-poi_food,PopUp Bagels,220 South Ave W,Westfield,1.0,60.0,high
-poi_food,Pinkie's Cupcake Cafe,504 Washington Ave,Kenilworth,1.0,22.0,high
-poi_gas,Madison Hill Gulf Station,801 Raritan Rd,Clark,1.0,79.0,high
-poi_food,Ciara’s Cup O’ Cakes,24 Eastman St,Cranford,1.0,28.0,high
 poi_food,Homecookin' Southern Kitchen,125 E 2nd Ave,Roselle,1.0,45.0,high
-poi_municipal,Roselle Park Police Department,110 E Westfield Ave,Roselle Park,1.0,48.0,high
-poi_food,Fusion D'Lite,348 North Ave,Garwood,1.0,28.0,high
+poi_food,PopUp Bagels,220 South Ave W,Westfield,1.0,60.0,high
+poi_food,Pretzel Snack Shop,558 Rahway Ave,Union,1.0,23.0,high
 poi_food,Rock 'n' Joe Union,900 Green Ln,Union,1.0,4560.0,high
-poi_food,Double Dragon Restaurant,1853 Morris Ave,Union,1.0,25.0,high
-poi_food,Domino's Pizza,101 N Ave W,Cranford,1.0,,high
-poi_food,Roselle Park Deli And Grill Llc,314 W Webster Ave,Roselle Park,1.0,10.0,high
-poi_worship,Evangelical Baptist Church,1391 Liberty Ave,Union,1.0,26.0,high
 poi_food,Spirits Cafe Inc,523 Centennial Ave,Cranford,1.0,23.0,high
-poi_food,Tropical Juice Bar,1432 Morris Ave,Union,1.0,27.0,high
 poi_food,Spice Bazaar - Modern Indian Dining,39 Elm St,Westfield,1.0,13.0,high
-poi_food,Sidney Glassel Cpa,202 North Ave E,Cranford,1.0,22.0,high
-poi_food,Valentino's,201 E Westfield Ave,Roselle Park,1.0,19.0,high
+poi_schools,Cornerstone Day School,12 Commerce Dr,Cranford,1.0,58.0,high
+poi_food,Ciara’s Cup O’ Cakes,24 Eastman St,Cranford,1.0,28.0,high
+poi_food,Bake Zone,897 Mountain Ave,Mountainside,1.0,17.0,high
+poi_worship,Evangelical Baptist Church,1391 Liberty Ave,Union,1.0,26.0,high
 poi_food,Cjmk Inc,740 Boulevard,Kenilworth,1.0,30.0,high
+poi_food,Domino's Pizza,101 N Ave W,Cranford,1.0,,high
 poi_food,Clark Bar B Que,1419 Raritan Rd,Clark,1.0,17.0,high
 poi_food,The Inghilleri Group Inc,2333 Morris Ave Ste C1,Union,0.0,27.0,high
-poi_worship,Immanuel Church of New Jersey,1100 Boulevard,Westfield,0.0,,high
-poi_worship,RCCG Dominion Seat of Favor,2515 Vauxhall Rd,Union,0.0,26.0,high
 poi_food,Nola’s Osteria and Pizza,607 South Ave,Garwood,0.0,18.0,high
-poi_food,Glow Burger,558 Rahway Ave,Union,0.0,23.0,high
 poi_food,Agios Nektarios Restaurants Inc,7 North Ave E,Cranford,0.0,29.0,high
-poi_food,Chat & Griddle,242 Boulevard,Kenilworth,0.0,30.0,high
-poi_food,Coa Foods Inc,1463 Raritan Rd,Clark,0.0,37.0,high
 poi_gas,Us Gas,221 Salem Rd,Union,0.0,19.0,high
+poi_worship,Immanuel Church of New Jersey,1100 Boulevard,Westfield,0.0,,high
+poi_food,Glow Burger,558 Rahway Ave,Union,0.0,23.0,high
+poi_worship,RCCG Dominion Seat of Favor,2515 Vauxhall Rd,Union,0.0,26.0,high
+poi_food,Coa Foods Inc,1463 Raritan Rd,Clark,0.0,37.0,high
+poi_food,Chat & Griddle,242 Boulevard,Kenilworth,0.0,30.0,high
 poi_schools,Abraham Clark High School,122 E 6th Ave,Roselle,,65.0,medium
 poi_schools,Clark High School,,Clark,,,medium
 poi_schools,Holy Trinity High School,,Westfield,,,medium
@@ -838,7 +849,6 @@ poi_worship,New Jerusalem Ministries,"Sally Beauty Supply, 561 US Highway 1",Cra
 poi_worship,Roselle Foursquare Church,303 Chestnut St,Roselle,,53.0,medium
 poi_worship,Saint Agnes Church,342 Madison Hill Rd,Clark,,100.0,medium
 poi_worship,St Joseph's R C Church,157 E 4th Ave,Roselle,,89.0,medium
-poi_worship,St. Michael's Parish Center,Miln St,Cranford,,,medium
 poi_worship,UECF Church,130 Ferris Pl,Westfield,,70.0,medium
 poi_worship,Union Community Church,3 Bond Dr,Union,,59.0,medium
 poi_worship,CCC Family Worship Center,60 North Jefferson Road,Clark,,25584.0,low
@@ -871,6 +881,7 @@ poi_worship,St. John the Apostle Roman Catholic Church,1805 Penbrook Terrace,Cla
 poi_worship,The Presbyterian Church,140 Mountain Ave,Westfield,,116.0,high
 poi_worship,Union Baptist Church,350 Sheridan Ave,Kenilworth,,34.0,high
 poi_worship,Parish Community of St Helen,,Westfield,,,medium
+poi_worship,St Michael's Church,,Cranford,,,medium
 poi_worship,Menorah Chapels At Millburn,2950 Vauxhall Road,Union,,,medium
 poi_worship,Springfield Presbyterian,210 Morris Avenue,Springfield,,,medium
 poi_worship,Greek Orthodox Metropolis of New Jersey,,Westfield,,,medium
@@ -893,32 +904,33 @@ poi_municipal,Nancy Thompson Library,,Union,,,medium
 poi_municipal,Kean Police,,Union,,,medium
 poi_municipal,Union Public Library,,Union,,,medium
 poi_municipal,Vauxhall Branch Library of the Union Public Library,,Union,,,medium
+poi_municipal,Cranford Community Center,220 Walnut Ave,Cranford,,117.0,medium
 poi_pools,Highland Swim Club,Martine Ave,Scotch Plains,,,medium
 poi_pools,Rahway Pool,"Pool, 3 Parkway Dr",Rahway,,,medium
 poi_pools,Walter E. Ulrich Memorial Pool,3 Parkway Dr,Rahway,,787.0,low
 poi_pools,Manor Park Pool,,Westfield,,,medium
 poi_gas,BP,416 South Ave W,Westfield,,33.0,high
+poi_gas,Exxon,1413 Route 22 East,Mountainside,,46.0,high
+poi_gas,LUKOIL,2446 Route 22 W,Union,,143.0,high
+poi_gas,Mobil,431 North Avenue,Garwood,,76.0,high
+poi_gas,Shell,900 Mountain Ave,Mountainside,,40.0,high
+poi_gas,Shell,1300 Galloping Hill Rd,Kenilworth,,,high
+poi_gas,Sunoco,Garden State Pkwy N MP 142.2,Union,,,high
+poi_gas,Sunoco,2350 US-22,Union,,155.0,high
 poi_gas,BP,1121 Us Highway 22,Mountainside,,23.0,high
 poi_gas,BP,2352 Morris Ave,Union,,17.0,high
 poi_gas,Delta,801 South Ave W #9,Westfield,,44.0,high
 poi_gas,Delta Gas,699-719 Liberty Ave,Union,,32.0,high
 poi_gas,Delta Gas Station,345 S Michigan Ave,Kenilworth,,24.0,high
 poi_gas,Exxon,501 St Georges Avenue,Roselle,,32.0,high
-poi_gas,Exxon,1413 Route 22 East,Mountainside,,46.0,high
 poi_gas,GasRama,569 Morris Ave,Springfield,,10.0,high
-poi_gas,LUKOIL,2446 Route 22 W,Union,,143.0,high
 poi_gas,Locust Exxon,200 W 1st Ave,Roselle,,34.0,high
-poi_gas,Mobil,431 North Avenue,Garwood,,76.0,high
 poi_gas,Mobil,2570 Rt 22e,Union,,34.0,high
 poi_gas,Roselle Gulf,602 E 1st Ave,Roselle,,22.0,high
-poi_gas,Shell,900 Mountain Ave,Mountainside,,40.0,high
 poi_gas,Shell,245 Mountain Ave,Springfield,,43.0,high
-poi_gas,Shell,1300 Galloping Hill Rd,Kenilworth,,,high
-poi_gas,Sunoco,Garden State Pkwy N MP 142.2,Union,,,high
 poi_gas,Sunoco,2425 Vauxhall Rd,Union,,22.0,high
-poi_gas,Sunoco,2350 US-22,Union,,155.0,high
 poi_gas,BP,E St Georges Ave 1842,Roselle,,,medium
-poi_gas,BP,2410 Us Highway 22 W,Union,,88.0,medium
+poi_gas,BP,2410 Us Highway 22 W,Union,,88.0,low
 poi_gas,Delta,351 Magie Avenue,Union,,,medium
 poi_gas,Exxon,1601 Route 22 West,Union,,59.0,medium
 poi_gas,Exxon,2573 US Highway 22 W,Union,,59.0,medium
@@ -1278,5 +1290,6 @@ poi_bike_shops,Jay's Cycle Center,227 N Ave E,Westfield,,,high
 poi_bike_shops,Pro Tour Cycle Shop,492 Boulevard,Kenilworth,,27.0,high
 poi_bike_shops,Trek Bicycle Summit,348 Springfield Ave,Summit,,7.0,high
 poi_dairy_queen,Dairy Queen,182 Westfield Ave,Clark,,31.0,high
+poi_local,Cranford Conservation Center,210 Birchwood Ave,Cranford,,,medium
 poi_named,Son Rise,615 W Westfield Ave,Roselle Park,,61.0,medium
 poi_named,Card$mart,170 Westfield Ave,Clark,,28.0,medium

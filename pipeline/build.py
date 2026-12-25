@@ -43,7 +43,9 @@ def build(**opts) -> dict:
     layers["ss4a_corridors"], corridor_issues = bike.ss4a(state_roads, state_date, towns)
     issues += [{"check": "county corridors", **i} for i in corridor_issues]
     layers["survey_routes"] = bike.mark_focus_corridors(layers["survey_routes"], layers["ss4a_corridors"])
-    layers["cyclist_fatalities"], fatal_list, fatal_issues = bike.fatalities(**opts)
+    layers["cyclist_fatalities"], fatal_list, fatal_issues = bike.fatalities(
+        roads, towns, state_roads, **opts
+    )
     issues += [{"check": "cyclist deaths", **i} for i in fatal_issues]
     layers["road_condition"] = bike.road_condition()
 

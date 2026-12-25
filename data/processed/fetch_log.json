@@ -21,6 +21,72 @@
   "status": "ok",
   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress"
  },
+ "census_geocoder/children's_specialized_hospital": {
+  "status": "ok",
+  "source": "census_geocoder",
+  "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress",
+  "query": "150 New Providence Rd, Mountainside, NJ 07092",
+  "license": "Public domain",
+  "retrieved_at": "2026-12-25T06:13:39Z",
+  "file": "20261225T061339Z.json",
+  "bytes": 677,
+  "sha256": "53d285c6bdbe614a9c5b8b25d17c16b16614afd4b2bc47945f81cf8eccd85828"
+ },
+ "census_geocoder/clark_commons": {
+  "status": "ok",
+  "source": "census_geocoder",
+  "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress",
+  "query": "1255 Raritan Rd, Clark, NJ 07066",
+  "license": "Public domain",
+  "retrieved_at": "2026-12-25T06:13:39Z",
+  "file": "20261225T061339Z.json",
+  "bytes": 640,
+  "sha256": "10f60e866e2884a6a4943055092f2f463077636576d46843b1b2712433b7cf3e"
+ },
+ "census_geocoder/cranford_community_center": {
+  "status": "ok",
+  "source": "census_geocoder",
+  "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress",
+  "query": "220 Walnut Ave, Cranford, NJ 07016",
+  "license": "Public domain",
+  "retrieved_at": "2026-12-25T06:14:05Z",
+  "file": "20261225T061405Z.json",
+  "bytes": 644,
+  "sha256": "cd7eb7695aa2c371ebe92bbf87439b5accb6657271587a7fbae720d7682031fd"
+ },
+ "census_geocoder/cranford_conservation_center": {
+  "status": "ok",
+  "source": "census_geocoder",
+  "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress",
+  "query": "210 Birchwood Ave, Cranford, NJ 07016",
+  "license": "Public domain",
+  "retrieved_at": "2026-12-25T06:13:41Z",
+  "file": "20261225T061341Z.json",
+  "bytes": 247,
+  "sha256": "13a4f2fc7116e649de4aa666d5c5ee886b870591e1e89ef8c1e0ce76bab9014c"
+ },
+ "census_geocoder/cranford_post_office": {
+  "status": "ok",
+  "source": "census_geocoder",
+  "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress",
+  "query": "3 Miln St, Cranford, NJ 07016",
+  "license": "Public domain",
+  "retrieved_at": "2026-12-25T06:17:21Z",
+  "file": "20261225T061721Z.json",
+  "bytes": 628,
+  "sha256": "3f6f910326e189cd5a5ab79814a6dfbc2ee506370fb6a635875b495117300417"
+ },
+ "census_geocoder/shoprite_of_garwood": {
+  "status": "ok",
+  "source": "census_geocoder",
+  "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress",
+  "query": "563 North Ave, Garwood, NJ 07027",
+  "license": "Public domain",
+  "retrieved_at": "2026-12-25T06:13:40Z",
+  "file": "20261225T061340Z.json",
+  "bytes": 638,
+  "sha256": "ff05e5f6df3aafdecfd7d8658b2d36ad7599118f656b26504f16f278e8cc7096"
+ },
  "census_geocoder/son_rise": {
   "bytes": 670,
   "file": "20261225T040531Z.json",
@@ -32,6 +98,17 @@
   "status": "ok",
   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress"
  },
+ "census_geocoder/the_jardine_academy": {
+  "status": "ok",
+  "source": "census_geocoder",
+  "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress",
+  "query": "75 Rod Smith Pl, Cranford, NJ 07016",
+  "license": "Public domain",
+  "retrieved_at": "2026-12-25T06:13:22Z",
+  "file": "20261225T061322Z.json",
+  "bytes": 645,
+  "sha256": "772a9e4921a563403725f25b3670a95a18cd4ae87efeeef64923aa1d943a1357"
+ },
  "census_geocoder/town_hardware": {
   "bytes": 639,
   "file": "20261225T040532Z.json",
@@ -42,6 +119,39 @@
   "source": "census_geocoder",
   "status": "ok",
   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress"
+ },
+ "census_geocoder/union_college": {
+  "status": "ok",
+  "source": "census_geocoder",
+  "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress",
+  "query": "1033 Springfield Ave, Cranford, NJ 07016",
+  "license": "Public domain",
+  "retrieved_at": "2026-12-25T06:13:21Z",
+  "file": "20261225T061321Z.json",
+  "bytes": 663,
+  "sha256": "d8e2835bc6d36d54c36d3b960a3c3d6d44d90f2b623f965119ca265ace28ed34"
+ },
+ "census_geocoder/wawa": {
+  "status": "ok",
+  "source": "census_geocoder",
+  "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress",
+  "query": "500 North Ave E, Cranford, NJ 07016",
+  "license": "Public domain",
+  "retrieved_at": "2026-12-25T06:13:40Z",
+  "file": "20261225T061340Z.json",
+  "bytes": 646,
+  "sha256": "26aa85844f615916e26f0e95306ebd7fb9127bb55030e729ccdcd60c0ffce1e4"
+ },
+ "census_geocoder/yale_terrace_brewery": {
+  "status": "ok",
+  "source": "census_geocoder",
+  "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress",
+  "query": "26 Eastman St, Cranford, NJ 07016",
+  "license": "Public domain",
+  "retrieved_at": "2026-12-25T06:13:41Z",
+  "file": "20261225T061341Z.json",
+  "bytes": 637,
+  "sha256": "d924671b4d2308d395d3cc8813ce3434d745545af45cfe7164ae9e32c021e57d"
  },
  "fars/2015": {
   "bytes": 29908134,
@@ -218,6 +328,138 @@
   "source": "njdot_roads",
   "status": "ok",
   "url": "https://services.arcgis.com/HggmsDF7UJsNN1FK/ArcGIS/rest/services/NJDOT_Roadway_Network/FeatureServer/0"
+ },
+ "njsp_crashes/2015": {
+  "status": "ok",
+  "source": "njsp_crashes",
+  "url": "https://www.nj.gov/njsp/info/fatalacc/FAUQStats2015.xml",
+  "query": "2015 list",
+  "license": "Public record of the State of New Jersey, preliminary",
+  "retrieved_at": "2026-12-25T06:13:21Z",
+  "file": "20261225T061321Z.xml",
+  "bytes": 251073,
+  "sha256": "5d9e3220ebdde99b97d513dc523fc63c0c4e628fea9fc687b1d9af2858d8ac95"
+ },
+ "njsp_crashes/2016": {
+  "status": "ok",
+  "source": "njsp_crashes",
+  "url": "https://www.nj.gov/njsp/info/fatalacc/FAUQStats2016.xml",
+  "query": "2016 list",
+  "license": "Public record of the State of New Jersey, preliminary",
+  "retrieved_at": "2026-12-25T06:13:21Z",
+  "file": "20261225T061321Z.xml",
+  "bytes": 273464,
+  "sha256": "b96bda5ed0bd928e9f07a8ebfbde78440b160fe9fb0ef97619ea5947870ba336"
+ },
+ "njsp_crashes/2017": {
+  "status": "ok",
+  "source": "njsp_crashes",
+  "url": "https://www.nj.gov/njsp/info/fatalacc/FAUQStats2017.xml",
+  "query": "2017 list",
+  "license": "Public record of the State of New Jersey, preliminary",
+  "retrieved_at": "2026-12-25T06:13:22Z",
+  "file": "20261225T061322Z.xml",
+  "bytes": 283341,
+  "sha256": "b3b44e29bcdbc99a3ddb51b33c5f678301de41805d36316cf1488afbf677bbab"
+ },
+ "njsp_crashes/2018": {
+  "status": "ok",
+  "source": "njsp_crashes",
+  "url": "https://www.nj.gov/njsp/info/fatalacc/FAUQStats2018.xml",
+  "query": "2018 list",
+  "license": "Public record of the State of New Jersey, preliminary",
+  "retrieved_at": "2026-12-25T06:13:22Z",
+  "file": "20261225T061322Z.xml",
+  "bytes": 251789,
+  "sha256": "1338f59fbd4c82d0505c21ba982dabd68df867426542d27bfbabfe541420fb93"
+ },
+ "njsp_crashes/2019": {
+  "status": "ok",
+  "source": "njsp_crashes",
+  "url": "https://www.nj.gov/njsp/info/fatalacc/FAUQStats2019.xml",
+  "query": "2019 list",
+  "license": "Public record of the State of New Jersey, preliminary",
+  "retrieved_at": "2026-12-25T06:13:22Z",
+  "file": "20261225T061322Z.xml",
+  "bytes": 192001,
+  "sha256": "fd73026994310f9a2d142c4bfac741f056c080a28a5f9d6790070e84c364e6f9"
+ },
+ "njsp_crashes/2020": {
+  "status": "ok",
+  "source": "njsp_crashes",
+  "url": "https://www.nj.gov/njsp/info/fatalacc/FAUQStats2020.xml",
+  "query": "2020 list",
+  "license": "Public record of the State of New Jersey, preliminary",
+  "retrieved_at": "2026-12-25T06:13:23Z",
+  "file": "20261225T061323Z.xml",
+  "bytes": 167062,
+  "sha256": "72aa7c4a0697f9587dc6f90c0c6b2927ebbd9249ca3cf7aae02e2ac7515040ce"
+ },
+ "njsp_crashes/2021": {
+  "status": "ok",
+  "source": "njsp_crashes",
+  "url": "https://www.nj.gov/njsp/info/fatalacc/FAUQStats2021.xml",
+  "query": "2021 list",
+  "license": "Public record of the State of New Jersey, preliminary",
+  "retrieved_at": "2026-12-25T06:13:23Z",
+  "file": "20261225T061323Z.xml",
+  "bytes": 318988,
+  "sha256": "6a258abf47bbcf084c9fd1dc6ab98da492eeeb72bfd2acc8da947d25b3607a12"
+ },
+ "njsp_crashes/2022": {
+  "status": "ok",
+  "source": "njsp_crashes",
+  "url": "https://www.nj.gov/njsp/info/fatalacc/FAUQStats2022.xml",
+  "query": "2022 list",
+  "license": "Public record of the State of New Jersey, preliminary",
+  "retrieved_at": "2026-12-25T06:13:24Z",
+  "file": "20261225T061324Z.xml",
+  "bytes": 310276,
+  "sha256": "b3c97d0360c1a3e40899b191c1970048d77fd99116c7d38c978c7785ec19d1b9"
+ },
+ "njsp_crashes/2023": {
+  "status": "ok",
+  "source": "njsp_crashes",
+  "url": "https://www.nj.gov/njsp/info/fatalacc/FAUQStats2023.xml",
+  "query": "2023 list",
+  "license": "Public record of the State of New Jersey, preliminary",
+  "retrieved_at": "2026-12-25T06:13:25Z",
+  "file": "20261225T061325Z.xml",
+  "bytes": 275692,
+  "sha256": "fba71c380598aa5bcf35e81139646b16f3cb79419d90affdae7246179775a154"
+ },
+ "njsp_crashes/2024": {
+  "status": "ok",
+  "source": "njsp_crashes",
+  "url": "https://www.nj.gov/njsp/info/fatalacc/FAUQStats2024.xml",
+  "query": "2024 list",
+  "license": "Public record of the State of New Jersey, preliminary",
+  "retrieved_at": "2026-12-25T06:13:25Z",
+  "file": "20261225T061325Z.xml",
+  "bytes": 310305,
+  "sha256": "6a07d6b8fc9fccf1ac415220ae1ab8ccc346a29a23771d72d3f5a57634149b96"
+ },
+ "njsp_crashes/2025": {
+  "status": "ok",
+  "source": "njsp_crashes",
+  "url": "https://www.nj.gov/njsp/info/fatalacc/FAUQStats2025.xml",
+  "query": "2025 list",
+  "license": "Public record of the State of New Jersey, preliminary",
+  "retrieved_at": "2026-12-25T06:13:25Z",
+  "file": "20261225T061325Z.xml",
+  "bytes": 262669,
+  "sha256": "a12b7b4f99748b2bff014b5bf8251d2715118930a793740a859e500841d1c7ce"
+ },
+ "njsp_crashes/2026": {
+  "status": "ok",
+  "source": "njsp_crashes",
+  "url": "https://www.nj.gov/njsp/info/fatalacc/FAUQStats2026.xml",
+  "query": "2026 list",
+  "license": "Public record of the State of New Jersey, preliminary",
+  "retrieved_at": "2026-12-25T06:13:26Z",
+  "file": "20261225T061326Z.xml",
+  "bytes": 230397,
+  "sha256": "13735915bb9f1dace7a3284d8e89fcc2bae1c8b9f5b0573d5b2cdf9eb39e0e5d"
  },
  "overpass/amenities": {
   "bytes": 595879,
