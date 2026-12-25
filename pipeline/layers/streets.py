@@ -119,7 +119,7 @@ def segments(**opts):
 
 
 def streets(
-    seg: gpd.GeoDataFrame, got, town_layer: gpd.GeoDataFrame, tiger_names: set[str] | None
+    seg: gpd.GeoDataFrame, got, town_layer: gpd.GeoDataFrame, tiger: tuple[set, set] | None
 ) -> gpd.GeoDataFrame:
     """Every public street, merged to one feature per name, town, class and route."""
     road = seg[
@@ -140,13 +140,15 @@ def streets(
         shapely.line_merge(g) if g.geom_type == "MultiLineString" else g for g in merged.geometry
     ]
     merged["core"] = merged["town"].isin(AREA["core_towns"])
-    if tiger_names is not None:
-        merged["confidence"] = [
-            "high" if n and normalise(n) in tiger_names else "medium" for n in merged["name"]
+    if tiger is not None:
+        names, towns = tiger
+        merged["in_tiger"] = [
+            None if not n or t not in towns else normalise(n) in names
+            for n, t in zip(merged["name"], merged["town"], strict=True)
         ]
+        merged["confidence"] = ["high" if found else "medium" for found in merged["in_tiger"]]
         merged["notes"] = [
-            None if not n or normalise(n) in tiger_names else "Name not found in Census TIGER roads"
-            for n in merged["name"]
+            "Name not found in Census TIGER roads" if found is False else None for found in merged["in_tiger"]
         ]
     return stamp(
         merged,
@@ -157,12 +159,15 @@ def streets(
     )
 
 
-def tiger_road_names(**opts) -> set[str] | None:
+def tiger_road_names(**opts) -> tuple[set[str], set[str]] | None:
+    """Street names in Census TIGER, and the towns they cover: the roads file is for one county only."""
     try:
         roads = remote.tiger_frame(remote.tiger("roads", **opts))
+        towns = remote.tiger_frame(remote.tiger("cousub", **opts))
     except SourceUnavailable:
         return None
-    return {normalise(n) for n in roads["FULLNAME"].dropna()}
+    in_county = set(towns.loc[towns["COUNTYFP"] == remote.UNION_COUNTY, "NAME"])
+    return {normalise(n) for n in roads["FULLNAME"].dropna()}, in_county
 
 
 def parks(**opts) -> gpd.GeoDataFrame:

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-25T04:33:06Z",
+ "built_at": "2026-12-25T04:50:54Z",
  "bounds": [
   -74.385,
   40.6,
@@ -53,8 +53,8 @@
    "source_url": "s3://overturemaps-us-west-2/release/2026-12-16.0/theme=transportation/type=segment",
    "retrieved_at": "2026-12-25T02:08:48Z",
    "confidence": {
-    "high": 4303,
-    "medium": 595
+    "high": 4063,
+    "medium": 835
    }
   },
   {
@@ -99,7 +99,8 @@
    "source_url": "https://www.openstreetmap.org/way/1098651458",
    "retrieved_at": "2026-12-25T04:16:16Z",
    "confidence": {
-    "medium": 70,
+    "medium": 69,
+    "high": 1,
     "low": 1
    }
   },
@@ -171,7 +172,8 @@
    "source_url": "https://ucnj.org/safe-streets/wp-content/uploads/sites/49/2026/05/UC-SS4A_Appendix-H_Cost-Summary.pdf",
    "retrieved_at": "2026-12-25T04:03:26Z",
    "confidence": {
-    "high": 17
+    "high": 15,
+    "medium": 2
    }
   },
   {
@@ -185,7 +187,7 @@
    "source_url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2018/National/FARS2018NationalCSV.zip",
    "retrieved_at": "2026-12-25T04:03:37Z",
    "confidence": {
-    "medium": 3
+    "high": 3
    }
   },
   {
@@ -203,10 +205,10 @@
    "sources": [
     "NJ Transit bus GTFS"
    ],
-   "source_url": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-new-jersey-new-jersey-transit-nj-transit-gtfs-508.zip?alt=media",
-   "retrieved_at": "2026-12-25T04:32:43Z",
+   "source_url": "https://www.njtransit.com/bus_data.zip",
+   "retrieved_at": "2026-12-25T04:43:34Z",
    "confidence": {
-    "medium": 15
+    "high": 15
    }
   },
   {
@@ -217,8 +219,8 @@
    "sources": [
     "NJ Transit rail GTFS"
    ],
-   "source_url": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-new-jersey-new-jersey-transit-nj-transit-gtfs-509.zip?alt=media",
-   "retrieved_at": "2026-12-25T04:32:44Z",
+   "source_url": "https://www.njtransit.com/rail_data.zip",
+   "retrieved_at": "2026-12-25T04:43:35Z",
    "confidence": {
     "high": 9
    }

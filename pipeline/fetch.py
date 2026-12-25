@@ -22,6 +22,16 @@ def jobs() -> list[tuple[str, object]]:
             partial(remote.arcgis, "njdot_roads", "roadway", sources["njdot_roads"]["url"]),
         ),
         (
+            "njdot_crashes/cyclist_deaths",
+            partial(
+                remote.arcgis,
+                "njdot_crashes",
+                "cyclist_deaths",
+                sources["njdot_crashes"]["url"],
+                remote.NJDOT_CYCLIST_DEATHS,
+            ),
+        ),
+        (
             "njdep_openspace/openspace",
             partial(remote.arcgis, "njdep_openspace", "openspace", sources["njdep_openspace"]["url"]),
         ),

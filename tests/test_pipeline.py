@@ -127,3 +127,23 @@ def test_data_export_carries_provenance(tmp_path, monkeypatch):
         assert features and wanted <= set(features[0]["properties"])
     assert {"lon", "lat"} <= set(pd.read_csv(tmp_path / "layers" / "poi_schools.csv").columns)
     assert (tmp_path / "cranford-bike-map-data.zip").exists()
+
+
+def test_township_map_is_used_once_exported(tmp_path):
+    from pipeline.layers.bike import township_map
+
+    spec = {
+        "file": "map.geojson",
+        "exported_on": "2027-01-02",
+        "source": "Township",
+        "source_url": "https://x",
+    }
+    assert township_map(spec, tmp_path).empty
+    line = gpd.GeoDataFrame(
+        {"title": ["River loop"]}, geometry=[shapely.LineString([(-74.3, 40.65), (-74.31, 40.66)])]
+    )
+    line.set_crs("EPSG:4326").to_file(tmp_path / "map.geojson")
+    got = township_map(spec, tmp_path)
+    assert list(got["name"]) == ["River loop"] and got["retrieved_at"].iloc[0] == "2027-01-02"
+    with pytest.raises(ValueError, match="exported_on"):
+        township_map({**spec, "exported_on": ""}, tmp_path)

@@ -70,6 +70,13 @@ fars:
   license_url: https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars
   attribution: NHTSA FARS
   decision: replace
+njdot_crashes:
+  title: NJDOT pedestrian and bicycle crash records, 2017 to 2024
+  url: https://services.arcgis.com/HggmsDF7UJsNN1FK/ArcGIS/rest/services/PedestrianCrashData2017to2024/FeatureServer/0
+  license: NJDOT public GIS data
+  license_url: https://www.nj.gov/transportation/refdata/gis/data.shtm
+  attribution: New Jersey Department of Transportation
+  decision: add
 njgis_basemap:
   title: NJ Office of GIS basemaps (Light Gray, Color, 2020 aerial)
   url: https://maps.nj.gov/arcgis/rest/services/Basemap

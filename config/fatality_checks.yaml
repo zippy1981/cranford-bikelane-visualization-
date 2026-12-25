@@ -1,13 +1,4 @@
-# A second, independent source for each cyclist death FARS lists. A crash is drawn only when it appears here.
-# Matched on date, town and road. Never add a name, and never link a page whose address contains one.
-# `read: false` means the match comes from a search result summary and nobody has opened the article yet, which
-# holds the point at medium confidence. Open the link, check it, then set `read: true`.
-2018-340302:  # Kenilworth
-  url: https://www.nj.com/union/2018/06/bicyclist_struck_and_killed_by_tractor-trailer.html
-  read: false
-2018-340412:  # Maplewood
-  url: https://www.nj.com/essex/2018/07/bicyclist_dead_after_being_hit_by_car.html
-  read: false
-2023-340490:  # Union, e-bike
-  url: https://www.nj.com/union/2023/09/man-riding-e-bike-killed-in-crash-on-i-78-cops-say.html
-  read: false
+# Cyclist deaths come from FARS and are drawn only when a second source has them. NJDOT's crash records are checked
+# automatically. For a FARS case they miss, someone can read another source and add it here as `case id: source`.
+# The case ids are in data/processed/checks/cyclist_deaths.csv. Never add a name, or a link to a page that gives one.
+confirmed: {}

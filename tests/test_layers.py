@@ -75,10 +75,8 @@ def test_fatalities_never_name_anyone_and_need_a_second_source():
     assert set(layer["name"]) <= {"Cyclist killed"}
     if len(layer):
         assert (layer["second_source"].fillna("") != "").all()
-        # An article nobody has opened yet cannot make a point high confidence.
-        checks = load("fatality_checks")
-        for r in layer.itertuples():
-            assert r.confidence == ("high" if checks[r.case_id]["read"] else "medium")
+        # News pages give names, so none are linked.
+        assert not layer["second_source"].str.contains("http").any()
 
 
 def test_county_corridors_match_their_mileposts():
@@ -108,3 +106,4 @@ def test_road_owners_and_focus_corridors():
 def test_warinanco_park_is_listed_as_an_existing_facility():
     existing = read("bike_facilities").set_index("name")
     assert existing.loc["Warinanco Park roadway", "confidence"] == "low"
+    assert existing.loc["Roselle Park Bike Path", "confidence"] == "high"

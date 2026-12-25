@@ -10,7 +10,7 @@ from pipeline.layers import bike, places, streets, transit
 from pipeline.provenance import LAYER_INFO, empty, to_geojson, write
 
 EMPTY_REASONS = {
-    "cyclist_fatalities": "No point is shown until a second source confirms it (config/fatality_checks.yaml).",
+    "cyclist_fatalities": "No death is shown until a second source confirms it.",
     "road_condition": "No public pavement data found for the east end of Bloomingdale Ave. Placeholder.",
 }
 
@@ -43,7 +43,8 @@ def build(**opts) -> dict:
     layers["ss4a_corridors"], corridor_issues = bike.ss4a(state_roads, state_date, towns)
     issues += [{"check": "county corridors", **i} for i in corridor_issues]
     layers["survey_routes"] = bike.mark_focus_corridors(layers["survey_routes"], layers["ss4a_corridors"])
-    layers["cyclist_fatalities"], fatal_list = bike.fatalities(**opts)
+    layers["cyclist_fatalities"], fatal_list, fatal_issues = bike.fatalities(**opts)
+    issues += [{"check": "cyclist deaths", **i} for i in fatal_issues]
     layers["road_condition"] = bike.road_condition()
 
     layers["bus_routes"] = transit.bus_routes(towns, roads, **opts)
@@ -60,7 +61,7 @@ def build(**opts) -> dict:
         {
             "parks_vs_njdep": park_check,
             "towns_vs_tiger": town_check,
-            "fatalities_to_verify": fatal_list,
+            "cyclist_deaths": fatal_list,
             "osm_only_places": osm_only,
         },
     )

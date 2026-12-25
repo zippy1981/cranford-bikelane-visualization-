@@ -83,9 +83,15 @@ def overpass_frame(got: Cached) -> gpd.GeoDataFrame:
     return gpd.GeoDataFrame(rows, geometry=geoms, crs=CRS)
 
 
+UNION_COUNTY = "039"
+
+
 def tiger(kind: str, **opts) -> Cached:
     year = AREA["tiger_year"]
-    file = {"roads": f"ROADS/tl_{year}_34039_roads.zip", "cousub": f"COUSUB/tl_{year}_34_cousub.zip"}[kind]
+    file = {
+        "roads": f"ROADS/tl_{year}_34{UNION_COUNTY}_roads.zip",
+        "cousub": f"COUSUB/tl_{year}_34_cousub.zip",
+    }[kind]
     url = f"https://www2.census.gov/geo/tiger/TIGER{year}/{file}"
     return cached("tiger", kind, "zip", url, f"TIGER/Line {year}", lambda: http_get(url), **opts)
 
@@ -140,6 +146,9 @@ def census_batch_points(got: Cached) -> dict[str, shapely.Point]:
 def document(source: str, name: str, url: str, **opts) -> Cached:
     """A plan or map document we quote from, kept with its checksum so a changed edition is noticed."""
     return cached(source, name, "pdf", url, "document", lambda: http_get(url), **opts)
+
+
+NJDOT_CYCLIST_DEATHS = "Severity='Fatality' AND Crash_Type='Pedalcyclist'"
 
 
 def arcgis(source: str, name: str, layer_url: str, where: str = "1=1", **opts) -> Cached:

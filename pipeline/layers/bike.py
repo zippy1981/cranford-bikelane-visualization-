@@ -6,10 +6,9 @@ import geopandas as gpd
 import pandas as pd
 import shapely
 import shapely.ops
-import yaml
 
 from pipeline.cache import SourceUnavailable
-from pipeline.config import AREA, BOUNDS, CONFIG, CRS, HOME, METRIC, SURVEY_PUBLIC, load
+from pipeline.config import AREA, BOUNDS, CRS, HOME, METRIC, ROOT, SURVEY_PUBLIC, load
 from pipeline.provenance import clip, empty, stamp
 from pipeline.sources import overture, remote
 
@@ -171,6 +170,8 @@ def facilities(seg, got, streets, town_layer, **opts) -> gpd.GeoDataFrame:
     paths["source_url"] = [overture.osm_url(o) for o in paths["osm"]]
     paths["name"] = paths["name"].fillna("Bike path")
     paths["notes"] = ""
+    for way, known in load("proposals")["known_paths"].items():
+        paths.loc[paths["osm"] == way, list(known)] = list(known.values())
     frames = [paths]
 
     for loop in load("proposals")["park_loops"]:
@@ -199,6 +200,7 @@ def facilities(seg, got, streets, town_layer, **opts) -> gpd.GeoDataFrame:
                 crs=CRS,
             )
         )
+    frames.append(township_map(load("proposals")["township_map"]))
     try:
         tagged = remote.overpass("bike", **opts)
     except SourceUnavailable:
@@ -207,6 +209,31 @@ def facilities(seg, got, streets, town_layer, **opts) -> gpd.GeoDataFrame:
         frames.append(on_street_lanes(clip(remote.overpass_frame(tagged)), tagged))
     out = gpd.GeoDataFrame(pd.concat(frames, ignore_index=True), crs=CRS)
     return stamp(out, "bike_facilities", source=OSM, source_url="", retrieved_at=got.retrieved_at)
+
+
+def township_map(spec: dict, root=ROOT) -> gpd.GeoDataFrame:
+    """Lines from Cranford's own bike map, once someone has exported it by hand. Empty until then."""
+    path = root / spec["file"]
+    if not path.exists():
+        return gpd.GeoDataFrame({"name": []}, geometry=[], crs=CRS)
+    if not spec["exported_on"]:
+        raise ValueError(f"{spec['file']} is there, but township_map.exported_on in proposals.yaml is empty")
+    drawn = gpd.read_file(path).to_crs(CRS)
+    lines = clip(drawn[drawn.geom_type.isin(["LineString", "MultiLineString"])])
+    names = lines[next((c for c in ("name", "title", "label") if c in lines), "geometry")]
+    return gpd.GeoDataFrame(
+        {
+            "name": [n if isinstance(n, str) and n.strip() else "Cranford bike route" for n in names],
+            "kind": "Township bike map",
+            "source": spec["source"],
+            "source_url": spec["source_url"],
+            "retrieved_at": str(spec["exported_on"]),
+            "confidence": "medium",
+            "notes": "Drawn on the township's map; exported by hand",
+        },
+        geometry=list(lines.geometry),
+        crs=CRS,
+    )
 
 
 LANE_WORDS = {
@@ -429,8 +456,9 @@ def ss4a(
             continue  # off this map
         crossed = borders.distance(line) < 40  # some corridors run along a town border
         listed = [t for t in c["towns"] if t in borders.index]
-        # Town areas stop at the map edge, so a corridor that runs past it cannot be checked.
-        off = [t for t in listed if not crossed[t]] if frame.contains(line) else []
+        # Town areas stop at the map edge, so a corridor that runs past it cannot be fully checked.
+        whole = frame.contains(line)
+        off = [t for t in listed if not crossed[t]] if whole else []
         if off:
             issues.append(
                 {
@@ -448,8 +476,9 @@ def ss4a(
                 "cost_estimate": c["cost"],
                 "towns": ", ".join(c["towns"]),
                 "geometry": line,
-                "confidence": "medium" if off else "high",
-                "notes": "Limits are the mileposts in Appendix H, measured along NJDOT's route line. "
+                "confidence": "high" if whole and not off else "medium",
+                "notes": ("" if whole else "Runs past the edge of this map. ")
+                + "Limits are the mileposts in Appendix H, measured along NJDOT's route line. "
                 "Cost is the county's planning-level estimate in 2025 dollars.",
             }
         )
@@ -489,8 +518,11 @@ def between_mileposts(route: gpd.GeoDataFrame, start: float, end: float):
     return shapely.line_merge(shapely.union_all(pieces)) if pieces else None
 
 
-def fatalities(**opts) -> tuple[gpd.GeoDataFrame, pd.DataFrame]:
-    """FARS cyclist deaths. A point is shown only once config/fatality_checks.yaml names a second source."""
+CRASH_MATCH_M = 500  # FARS and NJDOT place the same crash up to a few hundred metres apart
+
+
+def fatalities(**opts) -> tuple[gpd.GeoDataFrame, pd.DataFrame, list[dict]]:
+    """FARS cyclist deaths, drawn only when a second source has them: NJDOT's crash data, or a hand-checked report."""
     found = []
     for year in AREA["fars_years"]:
         try:
@@ -501,53 +533,76 @@ def fatalities(**opts) -> tuple[gpd.GeoDataFrame, pd.DataFrame]:
         points["source_url"], points["retrieved_at"] = got.meta["url"], got.retrieved_at
         found.append(points)
     if not found:
-        return empty("cyclist_fatalities"), pd.DataFrame()
+        return empty("cyclist_fatalities"), pd.DataFrame(), []
     crashes = gpd.GeoDataFrame(pd.concat(found, ignore_index=True), crs=CRS)
     crashes["case_id"] = crashes["YEAR"].astype(str) + "-" + crashes["ST_CASE"].astype(str)
-    checks_file = CONFIG / "fatality_checks.yaml"
-    checks = (yaml.safe_load(checks_file.read_text()) or {}) if checks_file.exists() else {}
-    crashes["verified"] = crashes["case_id"].isin(checks)
-    listing = pd.DataFrame(
+    crashes["date"] = [f"{r.YEAR}-{r.MONTH:02d}-{r.DAY:02d}" for r in crashes.itertuples()]
+    crashes["location"] = [
+        " and ".join(str(x).title() for x in (r.TWAY_ID, r.TWAY_ID2) if isinstance(x, str) and x.strip())
+        for r in crashes.itertuples()
+    ]
+    state, by_hand = njdot_cyclist_deaths(**opts), load("fatality_checks")["confirmed"] or {}
+    crashes["second_source"], crashes["notes"], used = "", "", set()
+    for i, point in crashes.geometry.to_crs(METRIC).items():
+        case, year = crashes.loc[i, "case_id"], crashes.loc[i, "YEAR"]
+        near = state[(state["Year"] == year) & (state.distance(point) < CRASH_MATCH_M)]
+        if len(near):
+            gap = round(near.distance(point).min())
+            used |= set(near.index)
+            crashes.loc[i, "second_source"] = "NJDOT crash records"
+            crashes.loc[i, "notes"] = (
+                f"FARS location. NJDOT also records a cyclist killed that year, {gap} m away."
+            )
+        elif case in by_hand:
+            crashes.loc[i, "second_source"] = by_hand[case]
+            crashes.loc[i, "notes"] = "FARS location. Second source checked by hand."
+    keep = ["case_id", "date", "location", "second_source"]
+    listing = pd.DataFrame(crashes[keep]).assign(source="NHTSA FARS")
+    other = state[~state.index.isin(used)].to_crs(CRS)
+    other = pd.DataFrame(
         {
-            "case_id": crashes["case_id"],
-            "date": [f"{r.YEAR}-{r.MONTH:02d}-{r.DAY:02d}" for r in crashes.itertuples()],
-            "location": [
-                " and ".join(
-                    str(x).title() for x in (r.TWAY_ID, r.TWAY_ID2) if isinstance(x, str) and x.strip()
-                )
-                for r in crashes.itertuples()
-            ],
-            "lon": crashes.geometry.x.round(5),
-            "lat": crashes.geometry.y.round(5),
-            "second_source": crashes["verified"],
+            "case_id": "",
+            "date": other["Year"].astype(str),
+            "location": other["Municipali"].str.title() + ", route " + other["Standard_R"].str.strip("0_ "),
+            "second_source": "",
+            "source": "NJDOT crash records",
         }
     )
-    shown = crashes[crashes["verified"]].copy()
+    issues = [
+        {
+            "corridor": r.location,
+            "issue": f"cyclist death in {r.date} only in {r.source}",
+            "detail": "not drawn",
+        }
+        for r in pd.concat([listing[listing["second_source"] == ""], other]).itertuples()
+    ]
+    listing = pd.concat([listing, other], ignore_index=True)
+    shown = crashes[crashes["second_source"] != ""].assign(name="Cyclist killed")
     if shown.empty:
-        return empty("cyclist_fatalities"), listing
-    shown = shown.assign(
-        name="Cyclist killed",
-        date=listing["date"],
-        location=listing["location"],
-        second_source=[checks[c]["url"] for c in shown["case_id"]],
-        confidence=["high" if checks[c]["read"] else "medium" for c in shown["case_id"]],
-        notes=[
-            "FARS location. The news report was read and agrees."
-            if checks[c]["read"]
-            else "FARS location. A news report matches on date, town and road, going by its search summary; "
-            "the article itself still needs to be read."
-            for c in shown["case_id"]
-        ],
-    )
-    keep = ["name", "date", "location", "case_id", "second_source", "source_url", "retrieved_at"]
-    keep += ["confidence", "notes", "geometry"]
-    return stamp(
-        shown[keep],
+        return empty("cyclist_fatalities"), listing, issues
+    layer = stamp(
+        shown[["name", *keep, "notes", "source_url", "retrieved_at", "geometry"]],
         "cyclist_fatalities",
         source="NHTSA FARS",
         source_url="",
         retrieved_at="",
-    ), listing
+        confidence="high",
+    )
+    return layer, listing, issues
+
+
+def njdot_cyclist_deaths(**opts) -> gpd.GeoDataFrame:
+    """Cyclist deaths in NJDOT's crash data: place and year only, nothing about the person."""
+    url, where = load("sources")["njdot_crashes"]["url"], remote.NJDOT_CYCLIST_DEATHS
+    try:
+        got = remote.arcgis("njdot_crashes", "cyclist_deaths", url, where, **opts)
+        deaths = gpd.read_file(got.path)
+    except SourceUnavailable:
+        deaths = gpd.GeoDataFrame()
+    if deaths.empty:
+        columns = ["Year", "Municipali", "Standard_R"]
+        return gpd.GeoDataFrame({c: [] for c in columns}, geometry=[], crs=METRIC)
+    return deaths[["Year", "Municipali", "Standard_R", "geometry"]].to_crs(METRIC)
 
 
 def road_condition(**opts) -> gpd.GeoDataFrame:

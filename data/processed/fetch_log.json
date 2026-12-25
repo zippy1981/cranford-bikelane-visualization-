@@ -154,28 +154,26 @@
   "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2024/National/FARS2024NationalCSV.zip"
  },
  "gtfs_bus/bus": {
-  "status": "substitute",
+  "status": "ok",
   "source": "gtfs_bus",
-  "url": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-new-jersey-new-jersey-transit-nj-transit-gtfs-508.zip?alt=media",
+  "url": "https://www.njtransit.com/bus_data.zip",
   "query": "full static feed",
   "license": "NJ Transit developer terms",
-  "retrieved_at": "2026-12-25T04:32:43Z",
-  "file": "20261225T020909Z.zip",
-  "bytes": 52749673,
-  "sha256": "a4ac1e84a3c6e8587575acac27640988dc34fb7f241c58c6ac0d0db1303735b2",
-  "substitution": "njtransit.com was unreachable; used MobilityData's hosted copy of the feed"
+  "retrieved_at": "2026-12-25T04:43:34Z",
+  "file": "20261225T044334Z.zip",
+  "bytes": 49855968,
+  "sha256": "3e52d8974e4a27cc0b6a9e864b1be2ec610e49ab24b70b781014bc2530ea552e"
  },
  "gtfs_rail/rail": {
-  "status": "substitute",
+  "status": "ok",
   "source": "gtfs_rail",
-  "url": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-new-jersey-new-jersey-transit-nj-transit-gtfs-509.zip?alt=media",
+  "url": "https://www.njtransit.com/rail_data.zip",
   "query": "full static feed",
   "license": "NJ Transit developer terms",
-  "retrieved_at": "2026-12-25T04:32:44Z",
-  "file": "20261225T020910Z.zip",
-  "bytes": 5524371,
-  "sha256": "34ddb9b38a80451026c967ff198fde48910126e117279bac82accae5678d86f1",
-  "substitution": "njtransit.com was unreachable; used MobilityData's hosted copy of the feed"
+  "retrieved_at": "2026-12-25T04:43:35Z",
+  "file": "20261225T044335Z.zip",
+  "bytes": 3241841,
+  "sha256": "3ed51691474674ebcc9f643607cb48ea3e817f777514d7fb3734fe363bf54928"
  },
  "nad/address": {
   "bytes": 12512977,
@@ -198,6 +196,17 @@
   "source": "njdep_openspace",
   "status": "ok",
   "url": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/1"
+ },
+ "njdot_crashes/cyclist_deaths": {
+  "status": "ok",
+  "source": "njdot_crashes",
+  "url": "https://services.arcgis.com/HggmsDF7UJsNN1FK/ArcGIS/rest/services/PedestrianCrashData2017to2024/FeatureServer/0",
+  "query": "Severity='Fatality' AND Crash_Type='Pedalcyclist'; bbox (-74.385, 40.6, -74.215, 40.725)",
+  "license": "NJDOT public GIS data",
+  "retrieved_at": "2026-12-25T04:49:04Z",
+  "file": "20261225T044904Z.geojson",
+  "bytes": 2246,
+  "sha256": "3174e5093e78f3d0042ae2a67ee1e4dc1be33d2dabda1d71f8ce8bc777f5743b"
  },
  "njdot_roads/roadway": {
   "bytes": 7020008,

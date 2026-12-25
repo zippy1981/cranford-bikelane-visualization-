@@ -98,8 +98,7 @@ window.dashExtensions = Object.assign({}, window.dashExtensions, {
       add("Town", p.town);
       add("Date", p.date);
       add("Location", p.location);
-      const second = safeUrl(p.second_source);
-      if (second) rows.push(`<dt>Second source</dt><dd><a href="${second}" target="_blank" rel="noopener">News report</a></dd>`);
+      add("Second source", p.second_source);
       add("Mileposts", p.mileposts);
       add("Towns", p.towns);
       add("County rank", p.rank && `${p.rank} of 20 focus corridors`);

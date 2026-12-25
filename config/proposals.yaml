@@ -45,14 +45,31 @@ wadsworth_path:
 # The brief lists a Second Ave bike lane in Roselle Park, but Roselle Park has no Second Ave in OpenStreetMap or
 # the National Address Database. Second Ave is in Roselle (near Warinanco Park) and in Garwood. Set `town` to the
 # right one, and `confirmed: true`, to draw it. Until then nothing is drawn.
-# Roselle Park does have an unnamed 767 m paved bike path beside the railway, from about Chestnut St to Galloping
-# Hill Rd (OSM way 886560812). It is already on the map as an existing path and may be the one meant.
+# The Roselle Park Bike Path under `known_paths` may be the one meant.
 second_ave_lane:
   name: Second Ave bike lane
   confirmed: false
   town: Roselle
   osm_names: [2nd Avenue, East 2nd Avenue, West 2nd Avenue]
   notes: Location confirmed by the project owner. Where the lane starts and stops is unverified.
+
+# TODO: Cranford's own bike map, https://cranfordnj.org/2002/Cranford-Bike-Ways-Map, is only published on Scribble Maps.
+# Open it there, export GeoJSON (or KML, converted), save it as `file` and fill in `exported_on`. The next build adds
+# its lines to the existing facilities.
+township_map:
+  file: data/manual/cranford_bike_map.geojson
+  exported_on: ''   # YYYY-MM-DD
+  source: Cranford Bike Ways Map, Township of Cranford
+  source_url: https://cranfordnj.org/2002/Cranford-Bike-Ways-Map
+
+# Paths OSM leaves unnamed that a second source describes.
+known_paths:
+  w886560812:
+    name: Roselle Park Bike Path
+    confidence: high
+    notes: >-
+      TrailLink lists the same path: 0.5 miles of asphalt beside the railway, from Chestnut St at East Lincoln Ave to
+      Galloping Hill Rd (https://www.traillink.com/trail/roselle-park-bike-path).
 
 # Listed by the brief as existing places to ride. OpenStreetMap has the road but no bike tags on it.
 park_loops:
