@@ -193,7 +193,8 @@ def facilities(seg, got, streets, town_layer, **opts) -> gpd.GeoDataFrame:
 
     spec = load("proposals")["second_ave_lane"]
     row = {"name": f"{spec['name']}, {spec['town']}", "kind": "On-street lane", "notes": spec["notes"]}
-    row |= {"source": f"Project owner; street line from {OSM}", "confidence": "medium"}
+    row |= {"source": f"Project owner; street line from {OSM}"}
+    row |= {"confidence": "medium"} if spec["reviewed"] else {"confidence": "low", "status": "needs review"}
     row |= {"source_url": "https://www.openstreetmap.org/copyright", "geometry": second_ave(spec, streets)}
     frames.append(gpd.GeoDataFrame([row], crs=CRS))
     frames.append(township_map(load("proposals")["township_map"]))

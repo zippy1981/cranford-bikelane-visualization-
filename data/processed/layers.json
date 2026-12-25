@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-25T06:00:44Z",
+ "built_at": "2026-12-25T06:03:40Z",
  "bounds": [
   -74.385,
   40.6,
@@ -100,9 +100,9 @@
    "source_url": "https://www.openstreetmap.org/way/1098651458",
    "retrieved_at": "2026-12-25T04:16:16Z",
    "confidence": {
-    "medium": 70,
-    "high": 1,
-    "low": 1
+    "medium": 69,
+    "low": 2,
+    "high": 1
    }
   },
   {

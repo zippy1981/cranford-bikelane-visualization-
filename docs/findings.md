@@ -25,6 +25,7 @@
 - **The bollards on the Wadsworth Terrace path.** The brief does not say which entrance has the sign, so both ends are
   marked. OSM maps no bollard within 400 m.
 - **Warinanco Park loop.** See above.
+- **The 2nd Ave bike lane in Roselle.** The project owner still has to review it.
 - **27 places** whose address the Census geocoder puts more than 150 m away: 22 for food, three churches, Walter E.
   Ulrich Memorial Pool and Kennedy Plaza. They are drawn, and the popup says the position needs checking.
 
@@ -33,4 +34,5 @@
 - The files listed in `inputs/README.md`. The survey tests and the comparison with the old map run once they are there.
 - An export of the Cranford Bike Ways Map.
 - Trail alignments from Union County Connects or the county.
+- A review of the 2nd Ave bike lane. Set `reviewed: true` under `second_ave_lane` in `config/proposals.yaml` when done.
 - Which entrance needs bollards, and where the Broadway extension should end.

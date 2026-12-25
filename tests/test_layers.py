@@ -118,3 +118,6 @@ def test_second_ave_lane_runs_from_locust_to_almost_warinanco():
     park = parks[parks["name"] == "Warinanco Park"].union_all()
     assert ends[0].distance(locust) < 10 and 50 < ends[1].distance(park) < 250
     assert 1900 < lane.length < 2100
+    if not load("proposals")["second_ave_lane"]["reviewed"]:
+        row = layer.loc["2nd Ave bike lane, Roselle"]
+        assert (row["confidence"], row["status"]) == ("low", "needs review")

@@ -42,8 +42,11 @@ wadsworth_path:
 
 # The project owner gave the location: from 2nd and Locust, east to almost Warinanco Park. That is in Roselle, where East
 # 2nd Ave ends about 150 m before the park. The lane is cut from the mapped street between those two points.
+# TODO: the project owner still has to review this lane. Set `reviewed: true` afterwards; until then the map says
+# "needs review" and holds it at low confidence.
 second_ave_lane:
   name: 2nd Ave bike lane
+  reviewed: false
   town: Roselle
   osm_names: [East 2nd Avenue, West 2nd Avenue]
   from_street: Locust Street
