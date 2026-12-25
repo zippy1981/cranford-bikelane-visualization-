@@ -13,6 +13,9 @@
   low confidence.
 - The Staten Island (SIRT) line is unnamed in OSM. It was matched by alignment, and one piece is tagged as former B&O,
   the parent railroad.
+- Roselle may already be working on the SIRT line. A TAPinto report, seen only as a search summary, says the borough got a
+  $1.25 million state grant in 2024 for a bikeway there, and that the council later voted down the design contract. The
+  map does not repeat this. Ask the borough.
 - FARS and NJDOT disagree on a death on Route 22 in Mountainside in 2023. NJDOT records a cyclist. FARS records someone on
   a personal conveyance, such as a scooter. It is not drawn.
 

@@ -27,11 +27,9 @@ rail_trails:
     osm_ways: [w95296076, w414886991, w414886992, w414837150, w95776541, w414862512]
     notes: >-
       Approximate. The OSM ways are unnamed; they were matched to the SIRT corridor by alignment from Cranford
-      Junction toward Linden, and one is tagged as former B&O, the SIRT's parent railroad. Roselle Borough received a
-      $1.25 million state grant in 2024 to turn its part into a bikeway, with first work planned between Chestnut St
-      and St. George Ave. The council later voted down the design contract. Replace with official geometry when
-      available.
-    source_ref: https://www.tapinto.net/towns/roselle/articles/roselle-council-approves-uez-application-co-op-purchasing-of-police-vehicle-with-cranford
+      Junction toward Linden, and one is tagged as former B&O, the SIRT's parent railroad.
+      Replace with official geometry when available.
+    source_ref: https://unioncountyconnects.org/
     continues: toward Linden and Staten Island
 
 wadsworth_path:
