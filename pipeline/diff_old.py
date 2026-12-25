@@ -1,0 +1,124 @@
+"""Compare the old hand-built map (inputs/) with the new layers: what moved, appeared or vanished."""
+
+import re
+
+import geopandas as gpd
+import pandas as pd
+
+from pipeline.config import CHECKS, CRS, DOCS, INPUTS, METRIC
+from pipeline.layers.places import similar
+from pipeline.layers.streets import normalise
+from pipeline.provenance import LAYER_INFO, read
+
+OLD_MAP = INPUTS / "cranford_bike_map_data.geojson"
+OLD_POIS = INPUTS / "cranford_pois.csv"
+OLD_ROUTES = INPUTS / "cranford_routes.csv"
+OLD_PARKS = INPUTS / "cranford_parks.csv"
+MOVED_M = 50
+NAME_FIELDS = ["name", "title", "label", "road", "route", "Name"]
+# Old crash records may carry a person's name. It is never written to any output.
+PERSON = re.compile(r"fatal|crash|killed|victim|memorial|ghost.?bike", re.I)
+KIND_FIELDS = ["layer", "category", "type", "kind", "class"]
+
+
+def _first(row, fields) -> str:
+    return next((str(row[f]) for f in fields if f in row and pd.notna(row[f]) and str(row[f]).strip()), "")
+
+
+def load_old() -> gpd.GeoDataFrame | None:
+    frames = []
+    if OLD_MAP.exists():
+        frames.append(gpd.read_file(OLD_MAP).to_crs(CRS))
+    if OLD_POIS.exists():
+        table = pd.read_csv(OLD_POIS)
+        cols = {c.lower(): c for c in table.columns}
+        lat = next((cols[c] for c in ("lat", "latitude", "y") if c in cols), None)
+        lon = next((cols[c] for c in ("lon", "lng", "long", "longitude", "x") if c in cols), None)
+        if lat and lon:
+            frames.append(
+                gpd.GeoDataFrame(table, geometry=gpd.points_from_xy(table[lon], table[lat]), crs=CRS)
+            )
+    # These two tables are compared by name; the shapes are in the GeoJSON.
+    for file, kind in ((OLD_ROUTES, "route"), (OLD_PARKS, "park")):
+        if file.exists():
+            table = pd.read_csv(file)
+            frames.append(gpd.GeoDataFrame(table.assign(kind=kind), geometry=[None] * len(table), crs=CRS))
+    if not frames:
+        return None
+    old = gpd.GeoDataFrame(pd.concat(frames, ignore_index=True), crs=CRS)
+    old["old_name"] = [_first(r, NAME_FIELDS) for _, r in old.iterrows()]
+    old["old_kind"] = [_first(r, KIND_FIELDS) for _, r in old.iterrows()]
+    person = [
+        bool(PERSON.search(" ".join(map(str, r.values)))) for _, r in old.drop(columns="geometry").iterrows()
+    ]
+    old.loc[person, ["old_name", "old_kind"]] = ["(crash record, name withheld)", "fatality"]
+    old = old.sort_values("geometry", key=lambda s: s.isna(), kind="stable")
+    return old[old["old_name"] != ""][["old_name", "old_kind", "geometry"]].drop_duplicates("old_name")
+
+
+def compare(old: gpd.GeoDataFrame, new: gpd.GeoDataFrame) -> pd.DataFrame:
+    """One row per old feature: matched, moved or gone, with the distance from the new feature."""
+    old, new = old.to_crs(METRIC), new.to_crs(METRIC).reset_index(drop=True)
+    keys = new["name"].map(normalise)
+    rows = []
+    for o in old.itertuples():
+        hits = new[keys == normalise(o.old_name)]
+        if o.geometry is None:
+            found = (
+                {"result": "matches", "new_layer": hits["layer"].iloc[0]}
+                if len(hits)
+                else {"result": "not in new data"}
+            )
+            rows.append({"old_name": o.old_name, "old_kind": o.old_kind, **found})
+            continue
+        if hits.empty:
+            near = new[new.distance(o.geometry) < 1000]
+            hits = near[[similar(o.old_name, n) >= 90 for n in near["name"]]] if len(near) else near
+        if hits.empty:
+            rows.append({"old_name": o.old_name, "old_kind": o.old_kind, "result": "not in new data"})
+            continue
+        gap = hits.distance(o.geometry.centroid if o.geometry.geom_type == "Point" else o.geometry)
+        best = gap.idxmin()
+        # For lines and areas, how far the old trace strays from the new shape matters more than the closest point.
+        stray = (
+            o.geometry.hausdorff_distance(hits.geometry.union_all())
+            if o.geometry.geom_type != "Point"
+            else gap[best]
+        )
+        rows.append(
+            {
+                "old_name": o.old_name,
+                "old_kind": o.old_kind,
+                "result": "moved" if stray > MOVED_M else "matches",
+                "new_layer": new.loc[best, "layer"],
+                "new_name": new.loc[best, "name"],
+                "distance_m": round(stray),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def run() -> str:
+    old = load_old()
+    if old is None:
+        return "Old map comparison skipped: inputs/cranford_bike_map_data.geojson is not here yet."
+    new = pd.concat([read(n)[["layer", "name", "geometry"]] for n in LAYER_INFO], ignore_index=True)
+    table = compare(old, gpd.GeoDataFrame(new, crs=CRS))
+    table.to_csv(CHECKS / "old_map_diff.csv", index=False)
+    counts = table["result"].value_counts()
+    lines = [
+        "# Old map compared with new data",
+        "",
+        "Generated by `uv run pipeline diff`.",
+        "",
+        *[f"- {k}: {v}" for k, v in counts.items()],
+        "",
+        "| Old feature | Kind | Result | New layer | Distance (m) |",
+        "|---|---|---|---|---|",
+    ]
+    for r in table.sort_values(["result", "old_name"]).fillna("").itertuples():
+        lines.append(
+            f"| {r.old_name} | {r.old_kind} | {r.result} | {getattr(r, 'new_layer', '')} | {getattr(r, 'distance_m', '')} |"
+        )
+    (DOCS / "old_map_diff.md").write_text("\n".join(lines) + "\n")
+    return f"Old map comparison: {dict(counts)}. See docs/old_map_diff.md"

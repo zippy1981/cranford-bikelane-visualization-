@@ -1,0 +1,260 @@
+{
+ "census_geocoder/cardsmart": {
+  "status": "unavailable",
+  "error": "blocked by this machine's network policy",
+  "attempted_at": "2026-12-25T02:09:17Z",
+  "source": "census_geocoder",
+  "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress",
+  "query": "170 Westfield Ave, Clark, NJ 07066"
+ },
+ "census_geocoder/son_rise": {
+  "status": "unavailable",
+  "error": "blocked by this machine's network policy",
+  "attempted_at": "2026-12-25T02:09:17Z",
+  "source": "census_geocoder",
+  "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress",
+  "query": "615 W Westfield Ave, Roselle Park, NJ 07204"
+ },
+ "census_geocoder/town_hardware": {
+  "status": "unavailable",
+  "error": "blocked by this machine's network policy",
+  "attempted_at": "2026-12-25T02:09:17Z",
+  "source": "census_geocoder",
+  "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress",
+  "query": "26 Westfield Ave, Clark, NJ 07066"
+ },
+ "fars/2015": {
+  "status": "unavailable",
+  "error": "offline mode",
+  "attempted_at": "2026-12-25T02:21:25Z",
+  "source": "fars",
+  "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2015/National/FARS2015NationalCSV.zip",
+  "query": "FARS 2015 national CSV"
+ },
+ "fars/2016": {
+  "status": "unavailable",
+  "error": "offline mode",
+  "attempted_at": "2026-12-25T02:21:25Z",
+  "source": "fars",
+  "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2016/National/FARS2016NationalCSV.zip",
+  "query": "FARS 2016 national CSV"
+ },
+ "fars/2017": {
+  "status": "unavailable",
+  "error": "offline mode",
+  "attempted_at": "2026-12-25T02:21:25Z",
+  "source": "fars",
+  "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2017/National/FARS2017NationalCSV.zip",
+  "query": "FARS 2017 national CSV"
+ },
+ "fars/2018": {
+  "status": "unavailable",
+  "error": "offline mode",
+  "attempted_at": "2026-12-25T02:21:25Z",
+  "source": "fars",
+  "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2018/National/FARS2018NationalCSV.zip",
+  "query": "FARS 2018 national CSV"
+ },
+ "fars/2019": {
+  "status": "unavailable",
+  "error": "offline mode",
+  "attempted_at": "2026-12-25T02:21:25Z",
+  "source": "fars",
+  "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2019/National/FARS2019NationalCSV.zip",
+  "query": "FARS 2019 national CSV"
+ },
+ "fars/2020": {
+  "status": "unavailable",
+  "error": "offline mode",
+  "attempted_at": "2026-12-25T02:21:25Z",
+  "source": "fars",
+  "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2020/National/FARS2020NationalCSV.zip",
+  "query": "FARS 2020 national CSV"
+ },
+ "fars/2021": {
+  "status": "unavailable",
+  "error": "offline mode",
+  "attempted_at": "2026-12-25T02:21:25Z",
+  "source": "fars",
+  "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2021/National/FARS2021NationalCSV.zip",
+  "query": "FARS 2021 national CSV"
+ },
+ "fars/2022": {
+  "status": "unavailable",
+  "error": "offline mode",
+  "attempted_at": "2026-12-25T02:21:25Z",
+  "source": "fars",
+  "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2022/National/FARS2022NationalCSV.zip",
+  "query": "FARS 2022 national CSV"
+ },
+ "fars/2023": {
+  "status": "unavailable",
+  "error": "offline mode",
+  "attempted_at": "2026-12-25T02:21:25Z",
+  "source": "fars",
+  "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2023/National/FARS2023NationalCSV.zip",
+  "query": "FARS 2023 national CSV"
+ },
+ "gtfs_bus/bus": {
+  "status": "substitute",
+  "source": "gtfs_bus",
+  "url": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-new-jersey-new-jersey-transit-nj-transit-gtfs-508.zip?alt=media",
+  "query": "full static feed",
+  "license": "NJ Transit developer terms",
+  "retrieved_at": "2026-12-25T02:09:09Z",
+  "file": "20261225T020909Z.zip",
+  "bytes": 52749673,
+  "sha256": "a4ac1e84a3c6e8587575acac27640988dc34fb7f241c58c6ac0d0db1303735b2",
+  "substitution": "njtransit.com was unreachable; used MobilityData's hosted copy of the feed"
+ },
+ "gtfs_rail/rail": {
+  "status": "substitute",
+  "source": "gtfs_rail",
+  "url": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-new-jersey-new-jersey-transit-nj-transit-gtfs-509.zip?alt=media",
+  "query": "full static feed",
+  "license": "NJ Transit developer terms",
+  "retrieved_at": "2026-12-25T02:09:10Z",
+  "file": "20261225T020910Z.zip",
+  "bytes": 5524371,
+  "sha256": "34ddb9b38a80451026c967ff198fde48910126e117279bac82accae5678d86f1",
+  "substitution": "njtransit.com was unreachable; used MobilityData's hosted copy of the feed"
+ },
+ "nad/address": {
+  "status": "ok",
+  "source": "nad",
+  "url": "s3://overturemaps-us-west-2/release/2026-12-16.0/theme=addresses/type=address",
+  "query": "bbox intersects (-74.385, 40.6, -74.215, 40.725)",
+  "license": "Public domain",
+  "retrieved_at": "2026-12-25T02:09:08Z",
+  "file": "20261225T020908Z.parquet",
+  "bytes": 12512977,
+  "sha256": "e2ebfd43407f07013d943c6f4ce5dd3d52b393e5f5dbedd2abab607071071f28"
+ },
+ "njdep_openspace/openspace": {
+  "status": "unavailable",
+  "error": "offline mode",
+  "attempted_at": "2026-12-25T02:21:21Z",
+  "source": "njdep_openspace",
+  "url": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/1",
+  "query": "1=1; bbox (-74.385, 40.6, -74.215, 40.725)"
+ },
+ "njdot_roads/roadway": {
+  "status": "unavailable",
+  "error": "offline mode",
+  "attempted_at": "2026-12-25T02:21:25Z",
+  "source": "njdot_roads",
+  "url": "https://services.arcgis.com/HggmsDF7UJsNN1FK/ArcGIS/rest/services/NJDOT_Roadway_Network/FeatureServer/0",
+  "query": "1=1; bbox (-74.385, 40.6, -74.215, 40.725)"
+ },
+ "overpass/amenities": {
+  "status": "unavailable",
+  "error": "blocked by this machine's network policy",
+  "attempted_at": "2026-12-25T02:09:12Z",
+  "source": "overpass",
+  "url": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:180];( nwr[\"amenity\"~\"^(school|place_of_worship|townhall|fuel|cafe|restaurant|fast_food|library|police|fire_station)$\"](40.6,-74.385,40.725,-74.215); nwr[\"leisure\"=\"swimming_pool\"][\"name\"](40.6,-74.385,40.725,-74.215); nwr[\"leisure\"=\"water_park\"](40.6,-74.385,40.725,-74.215); nwr[\"shop\"~\"^(bicycle|mall)$\"](40.6,-74.385,40.725,-74.215););out tags geom;"
+ },
+ "overpass/barriers": {
+  "status": "unavailable",
+  "error": "blocked by this machine's network policy",
+  "attempted_at": "2026-12-25T02:09:13Z",
+  "source": "overpass",
+  "url": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:180];(node[\"barrier\"~\"bollard|cycle_barrier\"](40.6,-74.385,40.725,-74.215););out tags geom;"
+ },
+ "overpass/bike": {
+  "status": "unavailable",
+  "error": "offline mode",
+  "attempted_at": "2026-12-25T02:21:25Z",
+  "source": "overpass",
+  "url": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:180];( way[\"highway\"=\"cycleway\"](40.6,-74.385,40.725,-74.215); way[\"highway\"][\"cycleway\"](40.6,-74.385,40.725,-74.215); way[\"highway\"][\"cycleway:left\"](40.6,-74.385,40.725,-74.215); way[\"highway\"][\"cycleway:right\"](40.6,-74.385,40.725,-74.215); way[\"highway\"][\"cycleway:both\"](40.6,-74.385,40.725,-74.215); way[\"highway\"~\"path|footway\"][\"bicycle\"=\"designated\"](40.6,-74.385,40.725,-74.215););out tags geom;"
+ },
+ "overpass/rail": {
+  "status": "unavailable",
+  "error": "blocked by this machine's network policy",
+  "attempted_at": "2026-12-25T02:09:11Z",
+  "source": "overpass",
+  "url": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:180];(way[\"railway\"](40.6,-74.385,40.725,-74.215););out tags geom;"
+ },
+ "overpass/surface": {
+  "status": "unavailable",
+  "error": "blocked by this machine's network policy",
+  "attempted_at": "2026-12-25T02:09:12Z",
+  "source": "overpass",
+  "url": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:180];(way[\"highway\"][\"smoothness\"](40.6,-74.385,40.725,-74.215); way[\"highway\"][\"surface:condition\"](40.6,-74.385,40.725,-74.215););out tags geom;"
+ },
+ "overture/division_area": {
+  "status": "ok",
+  "source": "overture",
+  "url": "s3://overturemaps-us-west-2/release/2026-12-16.0/theme=divisions/type=division_area",
+  "query": "bbox intersects (-74.385, 40.6, -74.215, 40.725)",
+  "license": "ODbL 1.0 (transportation, base, divisions, buildings); CDLA Permissive 2.0 and others (places)",
+  "retrieved_at": "2026-12-25T02:09:01Z",
+  "file": "20261225T020901Z.parquet",
+  "bytes": 4342072,
+  "sha256": "7b1dcba92a36d953b4f36bbf4b16bafae1ef834466674abd3bff2831ba01d84d"
+ },
+ "overture/infrastructure": {
+  "status": "ok",
+  "source": "overture",
+  "url": "s3://overturemaps-us-west-2/release/2026-12-16.0/theme=base/type=infrastructure",
+  "query": "bbox intersects (-74.385, 40.6, -74.215, 40.725)",
+  "license": "ODbL 1.0 (transportation, base, divisions, buildings); CDLA Permissive 2.0 and others (places)",
+  "retrieved_at": "2026-12-25T02:08:55Z",
+  "file": "20261225T020855Z.parquet",
+  "bytes": 1261553,
+  "sha256": "c863b8666c460e05a636bc0ca4c2fa07f08d8100e0c5d8bf5a6d0ef326dd5523"
+ },
+ "overture/land_use": {
+  "status": "ok",
+  "source": "overture",
+  "url": "s3://overturemaps-us-west-2/release/2026-12-16.0/theme=base/type=land_use",
+  "query": "bbox intersects (-74.385, 40.6, -74.215, 40.725)",
+  "license": "ODbL 1.0 (transportation, base, divisions, buildings); CDLA Permissive 2.0 and others (places)",
+  "retrieved_at": "2026-12-25T02:08:52Z",
+  "file": "20261225T020852Z.parquet",
+  "bytes": 993766,
+  "sha256": "be620ec422c897c8c4fb538a3eded049777e2d16d4c525750d30a7098b5bb408"
+ },
+ "overture/place": {
+  "status": "ok",
+  "source": "overture",
+  "url": "s3://overturemaps-us-west-2/release/2026-12-16.0/theme=places/type=place",
+  "query": "bbox intersects (-74.385, 40.6, -74.215, 40.725)",
+  "license": "ODbL 1.0 (transportation, base, divisions, buildings); CDLA Permissive 2.0 and others (places)",
+  "retrieved_at": "2026-12-25T02:08:59Z",
+  "file": "20261225T020859Z.parquet",
+  "bytes": 3612550,
+  "sha256": "7711169d20efcf3c054be351b216c27349de05f6b6a69f2e15579af9bf509570"
+ },
+ "overture/segment": {
+  "status": "ok",
+  "source": "overture",
+  "url": "s3://overturemaps-us-west-2/release/2026-12-16.0/theme=transportation/type=segment",
+  "query": "bbox intersects (-74.385, 40.6, -74.215, 40.725)",
+  "license": "ODbL 1.0 (transportation, base, divisions, buildings); CDLA Permissive 2.0 and others (places)",
+  "retrieved_at": "2026-12-25T02:08:48Z",
+  "file": "20261225T020848Z.parquet",
+  "bytes": 7974827,
+  "sha256": "08aaac84f18538b07e6bff7f96e6cbee5795bc4acb5b82223e2e71ea86456fd6"
+ },
+ "tiger/cousub": {
+  "status": "unavailable",
+  "error": "blocked by this machine's network policy",
+  "attempted_at": "2026-12-25T02:09:13Z",
+  "source": "tiger",
+  "url": "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_34_cousub.zip",
+  "query": "TIGER/Line 2025"
+ },
+ "tiger/roads": {
+  "status": "unavailable",
+  "error": "offline mode",
+  "attempted_at": "2026-12-25T02:21:20Z",
+  "source": "tiger",
+  "url": "https://www2.census.gov/geo/tiger/TIGER2025/ROADS/tl_2025_34039_roads.zip",
+  "query": "TIGER/Line 2025"
+ }
+}

@@ -1,0 +1,86 @@
+# Registry of every source. `status` here is the decision; what actually happened on the last run is in
+# data/processed/fetch_log.json and is shown in the app and docs/data_sources.md.
+overture:
+  title: Overture Maps (OpenStreetMap roads, rail, land use and boundaries; multi-source places)
+  url: https://docs.overturemaps.org/
+  license: ODbL 1.0 (transportation, base, divisions, buildings); CDLA Permissive 2.0 and others (places)
+  license_url: https://docs.overturemaps.org/attribution/
+  attribution: © OpenStreetMap contributors, Overture Maps Foundation
+  decision: add
+nad:
+  title: National Address Database, US DOT (via Overture addresses)
+  url: https://www.transportation.gov/gis/national-address-database
+  license: Public domain
+  license_url: https://www.transportation.gov/gis/national-address-database
+  attribution: US DOT National Address Database
+  decision: add
+overpass:
+  title: OpenStreetMap via Overpass API
+  url: https://wiki.openstreetmap.org/wiki/Overpass_API
+  license: ODbL 1.0
+  license_url: https://www.openstreetmap.org/copyright
+  attribution: © OpenStreetMap contributors
+  decision: keep
+tiger:
+  title: Census TIGER/Line
+  url: https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html
+  license: Public domain
+  license_url: https://www.census.gov/data/developers/about/terms-of-service.html
+  attribution: US Census Bureau
+  decision: keep
+census_geocoder:
+  title: Census Geocoder
+  url: https://geocoding.geo.census.gov/geocoder/
+  license: Public domain
+  license_url: https://www.census.gov/data/developers/about/terms-of-service.html
+  attribution: US Census Bureau
+  decision: keep
+gtfs_bus:
+  title: NJ Transit bus GTFS
+  url: https://www.njtransit.com/developer-tools
+  license: NJ Transit developer terms
+  license_url: https://www.njtransit.com/developer-tools
+  attribution: NJ TRANSIT
+  decision: replace
+gtfs_rail:
+  title: NJ Transit rail GTFS
+  url: https://www.njtransit.com/developer-tools
+  license: NJ Transit developer terms
+  license_url: https://www.njtransit.com/developer-tools
+  attribution: NJ TRANSIT
+  decision: replace
+njdot_roads:
+  title: NJDOT Roadway Network (SRI, route subtype, route number)
+  url: https://services.arcgis.com/HggmsDF7UJsNN1FK/ArcGIS/rest/services/NJDOT_Roadway_Network/FeatureServer/0
+  license: NJDOT public GIS data
+  license_url: https://www.nj.gov/transportation/refdata/gis/data.shtm
+  attribution: New Jersey Department of Transportation
+  decision: replace
+njdep_openspace:
+  title: NJDEP State, Local and Nonprofit Open Space
+  url: https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/1
+  license: NJDEP GIS data distribution terms
+  license_url: https://www.nj.gov/dep/gis/digidownload/metadata/html/Land_owner_openspace.html
+  attribution: NJDEP Green Acres Program
+  decision: replace
+fars:
+  title: NHTSA Fatality Analysis Reporting System (FARS)
+  url: https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars
+  license: Public domain
+  license_url: https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars
+  attribution: NHTSA FARS
+  decision: replace
+njgis_basemap:
+  title: NJ Office of GIS basemaps (Light Gray, Color, 2020 aerial)
+  url: https://maps.nj.gov/arcgis/rest/services/Basemap
+  license: NJOGIS public map services
+  license_url: https://www.nj.gov/njgin/edata/maps/
+  attribution: NJ Office of Information Technology, Office of GIS
+  decision: add
+survey:
+  title: Cranford resident bike lane survey (aggregate counts)
+  url: ''
+  license: Raw responses are private; only aggregate counts are published
+  license_url: ''
+  attribution: Cranford bike lane survey, 32 responses
+  decision: keep

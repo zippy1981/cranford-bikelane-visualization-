@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# PRIVACY: this repository is public. The raw survey export holds emails, phone numbers,
+# Strava links and free text, and two respondents are minors. Nothing in inputs/ is ever
+# committed except the README; run scripts/make_public_survey.py to get the safe version.
+inputs/*
+!inputs/README.md
+
+# Raw downloads are large and re-fetchable; each has a checksum in data/processed/fetch_log.json
+data/raw/*
+!data/raw/README.md
+
+# Votes, comments and the secret used to pseudonymise voters
+data/feedback/
+
+# Generated exports (uv run export ...)
+data/exports/

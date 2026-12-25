@@ -1,0 +1,365 @@
+{
+ "built_at": "2026-12-25T02:21:33Z",
+ "bounds": [
+  -74.385,
+  40.6,
+  -74.215,
+  40.725
+ ],
+ "center": [
+  40.649,
+  -74.3
+ ],
+ "layers": [
+  {
+   "id": "parks",
+   "title": "Parks",
+   "group": "base",
+   "features": 167,
+   "sources": [
+    "OpenStreetMap via Overture land use"
+   ],
+   "source_url": "https://www.openstreetmap.org/way/440553862",
+   "retrieved_at": "2026-12-25T02:08:52Z",
+   "confidence": {
+    "medium": 167
+   }
+  },
+  {
+   "id": "towns",
+   "title": "Town borders",
+   "group": "base",
+   "features": 29,
+   "sources": [
+    "OpenStreetMap via Overture divisions"
+   ],
+   "source_url": "https://www.openstreetmap.org/relation/170513",
+   "retrieved_at": "2026-12-25T02:09:01Z",
+   "confidence": {
+    "medium": 29
+   }
+  },
+  {
+   "id": "streets",
+   "title": "Streets",
+   "group": "base",
+   "features": 4898,
+   "sources": [
+    "OpenStreetMap via Overture segments"
+   ],
+   "source_url": "s3://overturemaps-us-west-2/release/2026-12-16.0/theme=transportation/type=segment",
+   "retrieved_at": "2026-12-25T02:08:48Z",
+   "confidence": {
+    "medium": 4898
+   }
+  },
+  {
+   "id": "rail",
+   "title": "Rail lines",
+   "group": "base",
+   "features": 387,
+   "sources": [
+    "OpenStreetMap via Overture segments"
+   ],
+   "source_url": "https://www.openstreetmap.org/way/1109140163",
+   "retrieved_at": "2026-12-25T02:08:48Z",
+   "confidence": {
+    "medium": 252,
+    "high": 135
+   }
+  },
+  {
+   "id": "survey_routes",
+   "title": "Roads requested in the survey",
+   "group": "bike",
+   "features": 11,
+   "sources": [
+    "Resident survey; street line from OpenStreetMap via Overture segments"
+   ],
+   "source_url": "https://www.openstreetmap.org/copyright",
+   "retrieved_at": "2026-12-25T02:08:48Z",
+   "confidence": {
+    "low": 7,
+    "medium": 4
+   }
+  },
+  {
+   "id": "bike_facilities",
+   "title": "Existing bike paths and lanes",
+   "group": "bike",
+   "features": 69,
+   "sources": [
+    "OpenStreetMap via Overture segments"
+   ],
+   "source_url": "https://www.openstreetmap.org/way/1098651458",
+   "retrieved_at": "2026-12-25T02:08:48Z",
+   "confidence": {
+    "medium": 69
+   }
+  },
+  {
+   "id": "walnut_extension",
+   "title": "Proposed Walnut Ave extension",
+   "group": "bike",
+   "features": 1,
+   "sources": [
+    "Project brief; street line from OpenStreetMap via Overture segments"
+   ],
+   "source_url": "https://www.openstreetmap.org/copyright",
+   "retrieved_at": "2026-12-25T02:08:48Z",
+   "confidence": {
+    "low": 1
+   }
+  },
+  {
+   "id": "rail_trails_proposed",
+   "title": "Proposed rail trails (approximate)",
+   "group": "bike",
+   "features": 2,
+   "sources": [
+    "OpenStreetMap via Overture segments (abandoned and disused rail)"
+   ],
+   "source_url": "https://www.openstreetmap.org/copyright",
+   "retrieved_at": "2026-12-25T02:08:48Z",
+   "confidence": {
+    "low": 2
+   }
+  },
+  {
+   "id": "edge_arrows",
+   "title": "Continues past the map edge",
+   "group": "bike",
+   "features": 1,
+   "sources": [
+    "OpenStreetMap via Overture segments (abandoned and disused rail)"
+   ],
+   "source_url": "https://www.openstreetmap.org/copyright",
+   "retrieved_at": "2026-12-25T02:08:48Z",
+   "confidence": {
+    "low": 1
+   }
+  },
+  {
+   "id": "wadsworth_path",
+   "title": "Wadsworth Terrace path and bollards",
+   "group": "bike",
+   "features": 3,
+   "sources": [
+    "OpenStreetMap via Overture segments"
+   ],
+   "source_url": "https://www.openstreetmap.org/way/877357541",
+   "retrieved_at": "2026-12-25T02:08:48Z",
+   "confidence": {
+    "low": 2,
+    "medium": 1
+   }
+  },
+  {
+   "id": "ss4a_corridors",
+   "title": "County Safe Streets corridors",
+   "group": "bike",
+   "features": 4,
+   "sources": [
+    "Union County Safe Streets and Roads for All Action Plan, Appendix H"
+   ],
+   "source_url": "https://ucnj.org/safe-streets/wp-content/uploads/sites/49/2026/05/UC-SS4A_Appendix-H_Cost-Summary.pdf",
+   "retrieved_at": "2026-12-25T02:08:48Z",
+   "confidence": {
+    "medium": 3,
+    "low": 1
+   }
+  },
+  {
+   "id": "cyclist_fatalities",
+   "title": "Cyclist fatalities",
+   "group": "safety",
+   "features": 0,
+   "empty_reason": "No point is shown until a second source confirms it (config/fatality_checks.yaml)."
+  },
+  {
+   "id": "road_condition",
+   "title": "Road surface condition",
+   "group": "safety",
+   "features": 0,
+   "empty_reason": "No public pavement data found for the east end of Bloomingdale Ave. Placeholder."
+  },
+  {
+   "id": "bus_routes",
+   "title": "Bus routes",
+   "group": "transit",
+   "features": 15,
+   "sources": [
+    "NJ Transit bus GTFS"
+   ],
+   "source_url": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-new-jersey-new-jersey-transit-nj-transit-gtfs-508.zip?alt=media",
+   "retrieved_at": "2026-12-25T02:09:09Z",
+   "confidence": {
+    "medium": 15
+   }
+  },
+  {
+   "id": "train_stations",
+   "title": "Train stations",
+   "group": "transit",
+   "features": 9,
+   "sources": [
+    "NJ Transit rail GTFS"
+   ],
+   "source_url": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-new-jersey-new-jersey-transit-nj-transit-gtfs-509.zip?alt=media",
+   "retrieved_at": "2026-12-25T02:09:10Z",
+   "confidence": {
+    "high": 9
+   }
+  },
+  {
+   "id": "poi_schools",
+   "title": "Schools",
+   "group": "places",
+   "features": 74,
+   "sources": [
+    "Overture Maps places"
+   ],
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "retrieved_at": "2026-12-25T02:08:59Z",
+   "confidence": {
+    "high": 53,
+    "medium": 21
+   }
+  },
+  {
+   "id": "poi_worship",
+   "title": "Churches and temples",
+   "group": "places",
+   "features": 149,
+   "sources": [
+    "Overture Maps places"
+   ],
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "retrieved_at": "2026-12-25T02:08:59Z",
+   "confidence": {
+    "high": 96,
+    "medium": 53
+   }
+  },
+  {
+   "id": "poi_municipal",
+   "title": "Municipal buildings",
+   "group": "places",
+   "features": 37,
+   "sources": [
+    "Overture Maps places"
+   ],
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "retrieved_at": "2026-12-25T02:08:59Z",
+   "confidence": {
+    "high": 24,
+    "medium": 13
+   }
+  },
+  {
+   "id": "poi_pools",
+   "title": "Pools",
+   "group": "places",
+   "features": 14,
+   "sources": [
+    "Overture Maps places"
+   ],
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "retrieved_at": "2026-12-25T02:08:59Z",
+   "confidence": {
+    "high": 8,
+    "medium": 6
+   }
+  },
+  {
+   "id": "poi_gas",
+   "title": "Gas stations",
+   "group": "places",
+   "features": 74,
+   "sources": [
+    "Overture Maps places"
+   ],
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "retrieved_at": "2026-12-25T02:08:59Z",
+   "confidence": {
+    "high": 41,
+    "medium": 33
+   }
+  },
+  {
+   "id": "poi_food",
+   "title": "Food and coffee",
+   "group": "places",
+   "features": 874,
+   "sources": [
+    "Overture Maps places"
+   ],
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "retrieved_at": "2026-12-25T02:08:59Z",
+   "confidence": {
+    "high": 501,
+    "medium": 373
+   }
+  },
+  {
+   "id": "poi_shopping",
+   "title": "Shopping centers",
+   "group": "places",
+   "features": 12,
+   "sources": [
+    "Overture Maps places"
+   ],
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "retrieved_at": "2026-12-25T02:08:59Z",
+   "confidence": {
+    "high": 7,
+    "medium": 5
+   }
+  },
+  {
+   "id": "poi_bike_shops",
+   "title": "Bike shops",
+   "group": "places",
+   "features": 12,
+   "sources": [
+    "Overture Maps places"
+   ],
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "retrieved_at": "2026-12-25T02:08:59Z",
+   "confidence": {
+    "high": 9,
+    "medium": 3
+   }
+  },
+  {
+   "id": "poi_dairy_queen",
+   "title": "Dairy Queen",
+   "group": "places",
+   "features": 5,
+   "sources": [
+    "Overture Maps places"
+   ],
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "retrieved_at": "2026-12-25T02:08:59Z",
+   "confidence": {
+    "high": 4,
+    "medium": 1
+   }
+  },
+  {
+   "id": "poi_named",
+   "title": "Son Rise, Town Hardware, Card$mart",
+   "group": "places",
+   "features": 3,
+   "sources": [
+    "National Address Database (US DOT) via Overture addresses"
+   ],
+   "source_url": "https://www.transportation.gov/gis/national-address-database",
+   "retrieved_at": "2026-12-25T02:09:08Z",
+   "confidence": {
+    "medium": 2,
+    "high": 1
+   }
+  }
+ ]
+}

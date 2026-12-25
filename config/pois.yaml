@@ -1,0 +1,66 @@
+# Rules that turn Overture place records into POI layers.
+# taxonomy: exact values of taxonomy.primary. include/exclude: case-insensitive regexes on the name.
+defaults: {min_confidence: 0.75}
+layers:
+  poi_schools:
+    title: Schools
+    taxonomy: [elementary_school, middle_school, high_school, private_school, public_school, religious_school, montessori_school]
+    exclude: 'district|board of ed|administration|pta\b|pto\b|alumni|class of|football|baseball|band\b|drama|booster|foundation|association|playground|field|gym|driving|academy of (?:dance|music)|karate|swim|tutor|learning center|nursery|daycare|day care|preschool|public schools$|^achs$|^rpsc$|services commission'
+    core_towns_only: true
+  poi_worship:
+    title: Places of worship
+    taxonomy_regex: 'place_of_worship$'
+    exclude: 'ministries inc|daycare|day care|preschool|nursery|school|cemetery|office|thrift|food pantry|youth|\batm\b|bitcoin'
+    core_towns_only: true
+  poi_municipal:
+    title: Municipal buildings
+    taxonomy: [town_hall, government_office, community_and_government, government_department, police_station, fire_station, library]
+    include: 'municipal building|borough hall|town hall|city hall|municipal center|township of|borough of|town of|police (?:department|dept)|fire (?:department|dept|house|headquarters)|volunteer fire|public library|free library|memorial library'
+    exclude: 'school|motor vehicle|friends of|benevolent|pba|union local|court\b|board of health|tax|clerk|recreation|parks|public works|dpw|construction|building dep|auxiliary|county police|emergency management|sewer|engineer|state police|academy|little free|arts board|\boem\b|municipal building union|town of the westfield'
+    core_towns_only: true
+  poi_pools:
+    title: Pools
+    taxonomy: [swimming_pool]
+    exclude: 'service|suppl|llc|renovat|contract|custom|cleaning|patio|infinite|^fspy'
+  poi_gas:
+    title: Gas stations
+    taxonomy: [gas_station, fueling_station]
+    exclude: 'charg|tesla|evgo|propane|\boil\b.*(?:co|inc)|car wash|auto repair|service center|\batm\b|^\d+$|^gas$'
+    one_per_m: 35   # one forecourt, often listed again under an earlier brand
+    core_towns_only: true
+  poi_food:
+    title: Food and coffee
+    basic_category: [restaurant, casual_eatery, coffee_shop, cafe, fast_food_restaurant, smoothie_juice_bar]
+    exclude: 'dairy queen|catering|closed'
+    min_confidence: 0.9
+    core_towns_only: true
+  poi_shopping:
+    title: Shopping centers
+    taxonomy: [shopping_mall, shopping_center]
+    include: 'mall|plaza|center|centre|commons|shopp|square|village|pavilion|crossing'
+    exclude: 'llc|realty|management|medical|dental|learning|nail|liquor|cleaner'
+    require_address: true
+    core_towns_only: true
+  poi_bike_shops:
+    title: Bike shops
+    taxonomy: [bike_store, bike_repair_maintenance]
+    include: 'bik|cycl|trek'
+    exclude: 'motorcycle|new jersey cycles|recycl'
+  poi_dairy_queen:
+    title: Dairy Queen
+    include: '^dairy queen'
+
+# Places named in the brief. Placed on their address point, which is checked against any place record.
+named_places:
+  - {name: Son Rise, address: 615 W Westfield Ave, number: '615', street: West Westfield Avenue, town: Roselle Park, postcode: '07204'}
+  - {name: Town Hardware, address: 26 Westfield Ave, number: '26', street: Westfield Avenue, town: Clark, postcode: '07066', place_regex: '^town hardware'}
+  - {name: 'Card$mart', address: 170 Westfield Ave, number: '170', street: Westfield Avenue, town: Clark, postcode: '07066', place_regex: 'card.?(?:\$|s)?mart'}
+
+# Union County park system, used to shade county parks darker. Verify against NJDEP open space (OWNER).
+county_parks:
+  source: County park list on ucnj.org/parks-activities and Wikipedia "Union County, New Jersey"
+  source_url: https://ucnj.org/parks-activities/
+  confirmed: [Warinanco Park, Nomahegan Park, Echo Lake Park, Rahway River Park, Watchung Reservation, Oak Ridge Park,
+              McConnell Park, Sperry Park, Black Brook Park, Blackbrook Park, Briant Park, Brookside Park, Unami Park, Wheeler Park, Lenape Park]
+  # On the old map or in the area, but not confirmed as county-run by either source above.
+  unconfirmed: [Hampton Park, Mohawk Park, Hidden Valley Park, Ash Brook Reservation, Meisel Avenue Park]

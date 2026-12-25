@@ -1,0 +1,112 @@
+import json
+
+import geopandas as gpd
+import pandas as pd
+import pytest
+import requests
+import shapely
+from PIL import Image
+
+from pipeline import cache, diff_old, export, poster
+from pipeline.config import CRS
+
+
+@pytest.fixture
+def scratch_cache(tmp_path, monkeypatch):
+    monkeypatch.setattr(cache, "RAW", tmp_path / "raw")
+    monkeypatch.setattr(cache, "FETCH_LOG", tmp_path / "log.json")
+    return tmp_path
+
+
+def fetch(produce, **kw):
+    return cache.cached("tiger", "roads", "bin", "https://example.org/x", "q", produce, **kw)
+
+
+def down():
+    raise requests.ConnectionError("no route")
+
+
+def test_cache_records_time_and_checksum_and_is_reused(scratch_cache):
+    first = fetch(lambda: b"abc")
+    assert first.meta["sha256"] == cache.sha256(b"abc") and first.retrieved_at.endswith("Z")
+    assert fetch(down).path == first.path  # not called
+
+
+def test_failed_refresh_keeps_the_old_copy_and_says_so(scratch_cache):
+    first = fetch(lambda: b"abc")
+    assert fetch(down, refresh=True).path == first.path
+    assert cache.read_log()["tiger/roads"]["status"] == "stale"
+
+
+def test_missing_source_is_logged_not_hidden(scratch_cache):
+    with pytest.raises(cache.SourceUnavailable):
+        fetch(down)
+    assert cache.read_log()["tiger/roads"]["status"] == "unavailable"
+
+
+def test_damaged_cache_is_noticed(scratch_cache):
+    fetch(lambda: b"abc").path.write_bytes(b"xyz")
+    with pytest.raises(RuntimeError, match="checksum"):
+        fetch(down)
+
+
+def test_old_map_diff(monkeypatch, tmp_path):
+    monkeypatch.setattr(diff_old, "OLD_MAP", tmp_path / "old.geojson")
+    monkeypatch.setattr(diff_old, "OLD_POIS", tmp_path / "none.csv")
+    monkeypatch.setattr(diff_old, "OLD_PARKS", tmp_path / "parks.csv")
+    monkeypatch.setattr(diff_old, "OLD_ROUTES", tmp_path / "none.csv")
+    at = shapely.Point(-74.30, 40.65)
+    old = gpd.GeoDataFrame(
+        {
+            "name": ["Orange Avenue School", "Moved Shop", "Gone Shop", "Jo Example"],
+            "category": ["school", "shop", "shop", "cyclist fatality"],
+        },
+        geometry=[at, at, at, at],
+        crs=CRS,
+    )
+    old.to_file(diff_old.OLD_MAP, driver="GeoJSON")
+    pd.DataFrame({"name": ["Big Park", "Lost Park"]}).to_csv(diff_old.OLD_PARKS, index=False)
+    new = gpd.GeoDataFrame(
+        {
+            "name": ["Orange Avenue School", "Moved Shop", "Big Park"],
+            "layer": ["poi_schools", "poi_food", "parks"],
+        },
+        geometry=[at, shapely.Point(-74.302, 40.65), at.buffer(0.001)],
+        crs=CRS,
+    )
+    table = diff_old.compare(diff_old.load_old(), new).set_index("old_name")
+    assert table["result"].to_dict() == {
+        "Orange Avenue School": "matches",
+        "Moved Shop": "moved",
+        "Gone Shop": "not in new data",
+        "(crash record, name withheld)": "not in new data",
+        "Big Park": "matches",
+        "Lost Park": "not in new data",
+    }
+    assert 160 < table.loc["Moved Shop", "distance_m"] < 180
+
+
+def test_poster_is_24_by_36_at_300_dpi_without_transit(tmp_path, monkeypatch):
+    used, real = set(), poster.read
+    monkeypatch.setattr(poster, "read", lambda n: used.add(n) or real(n))
+    monkeypatch.setattr(Image, "MAX_IMAGE_PIXELS", None)
+    with Image.open(poster.render(tmp_path / "p.png")) as image:
+        assert image.size == (24 * 300, 36 * 300)
+        assert image.info["dpi"] == pytest.approx((300, 300), abs=0.1)
+    assert {"survey_routes", "streets", "parks", "walnut_extension"} <= used
+    assert not used & {"bus_routes", "train_stations"}
+
+
+def test_data_export_carries_provenance(tmp_path, monkeypatch):
+    monkeypatch.setattr(export, "EXPORTS", tmp_path)
+    monkeypatch.setattr(
+        export, "LAYER_INFO", {n: {} for n in ("survey_routes", "poi_schools", "road_condition")}
+    )
+    export.data()
+    wanted = {"source", "source_url", "retrieved_at", "confidence", "notes"}
+    for name in ("survey_routes", "poi_schools"):
+        assert wanted <= set(pd.read_csv(tmp_path / "layers" / f"{name}.csv").columns)
+        features = json.loads((tmp_path / "layers" / f"{name}.geojson").read_text())["features"]
+        assert features and wanted <= set(features[0]["properties"])
+    assert {"lon", "lat"} <= set(pd.read_csv(tmp_path / "layers" / "poi_schools.csv").columns)
+    assert (tmp_path / "cranford-bike-map-data.zip").exists()

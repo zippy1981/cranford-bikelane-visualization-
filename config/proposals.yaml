@@ -1,0 +1,71 @@
+# Proposed facilities. Geometry is selected from real OSM ways, never typed in as coordinates.
+walnut_broadway:
+  name: Walnut Ave bike lane extension via Broadway
+  description: >-
+    Proposed extension of the Walnut Ave bike lane south along Broadway to Westfield Ave.
+  street: Broadway
+  from_street: Walnut Avenue
+  to_street: Westfield Avenue
+  notes: >-
+    Proposed, approximate. Follows Broadway from the south end of Walnut Ave to the point where Broadway meets
+    Westfield Ave. Broadway runs parallel to Westfield Ave for its last kilometre, so the intended end point
+    should be confirmed.
+
+rail_trails:
+  rahway_valley:
+    name: Rahway Valley Railroad corridor (Summit to Roselle Park)
+    description: Proposed rail trail along the abandoned Rahway Valley Railroad.
+    # The wye and stub near Springfield Rd (w150725088, w1185883190, w1380462518) belong to other branches.
+    osm_ways: [w96045005, w1380462517, w150725091, w1571493699, w96045002, w1571493698]
+    notes: >-
+      Approximate. OSM abandoned and disused railway ways, not an engineered trail alignment. Replace with
+      official geometry from Union County Connects or the county when available.
+    source_ref: https://unioncountyconnects.org/
+  sirt:
+    name: SIRT corridor (Cranford to Linden and Staten Island)
+    description: Proposed rail trail along the inactive Staten Island Rapid Transit freight line.
+    osm_ways: [w95296076, w414886991, w414886992, w414837150, w95776541, w414862512]
+    notes: >-
+      Approximate. The OSM ways are unnamed; they were matched to the SIRT corridor by alignment from Cranford
+      Junction toward Linden and need confirming. Replace with official geometry when available.
+    source_ref: https://unioncountyconnects.org/
+    continues: toward Linden and Staten Island
+
+wadsworth_path:
+  name: Path between North Union Ave and Wadsworth Terrace
+  osm_way: w877357541
+  description: Replace the single sign at the path entrance with dual yellow bollards.
+  notes: >-
+    OSM footway linking North Union Ave to the Wadsworth Terrace area. The brief does not say which entrance has
+    the sign, so both ends are marked as candidates.
+
+# The brief lists a Second Ave bike lane in Roselle Park, but Roselle Park has no Second Ave in OpenStreetMap or
+# the National Address Database. Second Ave is in Roselle (beside Warinanco Park) and in Garwood. Set `town` to the
+# right one, and `confirmed: true`, to draw it. Until then nothing is drawn.
+second_ave_lane:
+  name: Second Ave bike lane
+  confirmed: false
+  town: Roselle
+  osm_names: [2nd Avenue, East 2nd Avenue, West 2nd Avenue]
+  notes: Location confirmed by the project owner. Where the lane starts and stops is unverified.
+
+# Corridors in the Union County Safe Streets for All plan.
+ss4a:
+  source: Union County Safe Streets and Roads for All Action Plan, Appendix H
+  source_url: https://ucnj.org/safe-streets/wp-content/uploads/sites/49/2026/05/UC-SS4A_Appendix-H_Cost-Summary.pdf
+  corridors:
+    - {name: South Ave, route: CR 610, osm_names: [South Avenue East, South Avenue West], town: Cranford, corroborated: true}
+    - {name: Michigan Ave, route: CR 617, osm_names: [Michigan Avenue, North Michigan Avenue], corroborated: true}
+    - {name: Kenilworth Blvd, route: CR 509, osm_names: [Kenilworth Boulevard], corroborated: true}
+    - {name: Springfield Ave, route: CR 615, osm_names: [Springfield Avenue], town: Cranford, corroborated: false}
+  corroboration:
+    source: TAPinto Westfield, "Union County's New Action Plan Aims to Make Streets Safer for All"
+    source_url: https://www.tapinto.net/towns/westfield/sections/union-county-news/articles/union-county-s-new-action-plan-aims-to-make-streets-safer-for-all
+
+# What visitors can vote and comment on. `layer`/`feature` link a card to the map.
+votable:
+  - {id: walnut-broadway, title: Extend the Walnut Ave bike lane down Broadway, group: Proposed facilities, layer: walnut_extension}
+  - {id: rail-trail-rahway-valley, title: Rahway Valley Railroad rail trail, group: Proposed facilities, layer: rail_trails_proposed, match: Rahway}
+  - {id: rail-trail-sirt, title: SIRT corridor rail trail, group: Proposed facilities, layer: rail_trails_proposed, match: SIRT}
+  - {id: wadsworth-bollards, title: Dual yellow bollards at the Wadsworth Terrace path, group: Proposed facilities, layer: wadsworth_path}
+# Every drawn survey road is also votable as "Bike lane on <road>" (ids are survey-<key>).

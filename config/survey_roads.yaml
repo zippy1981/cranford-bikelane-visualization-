@@ -1,0 +1,36 @@
+# Aggregate survey results as stated in the project brief (32 responses).
+# When inputs/survey_responses_cleaned.csv arrives, `uv run scripts/make_public_survey.py` produces the
+# public file and tests assert that its counts equal `requests` below.
+#
+# osm_names:       street names as OSM spells them; every one must match inside Cranford.
+# column_patterns: regexes used to find this road's boolean column in the survey CSV, tried in the order listed here.
+# explicit_patterns: like column_patterns, but tried before every other road.
+# brief_route:     route number given in the brief (to be cross-checked, not trusted).
+# assumed_owner:   owner the old map assumed.
+respondents: 32
+wants_protected: 18
+prefers_non_major: 4
+protected_patterns: ['protect']
+# Never use a bare "minor" here: it would also match a column that marks respondents under 18.
+non_major_patterns: ['non.?major', 'not.?major', 'minor.?(road|street)', 'side.?street', 'quiet']
+
+roads:
+  springfield:  {label: Springfield Ave,  requests: 28, osm_names: [Springfield Avenue], column_patterns: ['springfield'], brief_route: CR 615, assumed_owner: county}
+  walnut:       {label: Walnut Ave,       requests: 24, osm_names: [Walnut Avenue], column_patterns: ['walnut'], brief_route: CR 632, assumed_owner: county}
+  centennial:   {label: Centennial Ave,   requests: 23, osm_names: [Centennial Avenue], column_patterns: ['centennial'], brief_route: CR 615, assumed_owner: county}
+  orange:       {label: Orange Ave,       requests: 23, osm_names: [Orange Avenue], column_patterns: ['orange'], assumed_owner: town}
+  bloomingdale: {label: Bloomingdale Ave, requests: 18, osm_names: [Bloomingdale Avenue], column_patterns: ['bloomingdale'], assumed_owner: town}
+  south_ave:    {label: South Ave,        requests: 3,  osm_names: [South Avenue East, South Avenue West], column_patterns: ['south.?ave'], brief_route: CR 610, assumed_owner: county}
+  # OSM uses both spellings for one continuous road.
+  n_union:      {label: North Union Ave,  requests: 2,  osm_names: [North Union Avenue, Union Avenue North], column_patterns: ['n(orth)?.?union', 'union.*north'], assumed_owner: town}
+  s_union:      {label: South Union Ave,  requests: 1,  osm_names: [South Union Avenue], column_patterns: ['s(outh)?.?union', 'union.*south'], assumed_owner: town}
+  elizabeth:    {label: Elizabeth Ave,    requests: 1,  osm_names: [Elizabeth Avenue], column_patterns: ['elizabeth'], assumed_owner: town}
+  lexington:    {label: Lexington Ave,    requests: 1,  osm_names: [Lexington Avenue], column_patterns: ['lexington'], assumed_owner: town}
+  eastman:      {label: Eastman St,       requests: 1,  osm_names: [Eastman Street], column_patterns: ['eastman'], assumed_owner: town}
+  # One respondent wrote "Union Ave" without saying which half. Counted, never drawn as its own line.
+  union_unspecified: {label: 'Union Ave (north or south not stated)', requests: 1, osm_names: [], explicit_patterns: ['union.*(unspec|not.?(stated|sure|specified)|unclear|either|unknown)'], column_patterns: ['union'], draw: false}
+  # Not a street: resolves to the proposed rail trail layer.
+  rail_trail:   {label: Rail trail,       requests: 2,  osm_names: [], column_patterns: ['rail.?trail'], resolves_to_layer: rail_trails_proposed}
+
+# Offered in the "highlight a road" checklist as well as every survey road.
+highlight_shortlist: [Locust Avenue, Colfax Avenue, Michigan Avenue, Springfield Avenue]

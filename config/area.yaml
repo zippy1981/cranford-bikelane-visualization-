@@ -1,0 +1,17 @@
+# Study area. Everything is clipped to `bounds`; anything running past it gets an edge arrow.
+bounds: [-74.385, 40.600, -74.215, 40.725]   # west, south, east, north (EPSG:4326)
+center: [40.6490, -74.3000]                  # lat, lon; shows Cranford and the Broadway proposal
+metric_crs: 32618                            # UTM 18N, metres
+
+home_town: Cranford
+# Towns the map is about. Bus routes must stop in one of these, and busy POI layers are limited to them.
+core_towns: [Cranford, Garwood, Westfield, Clark, Winfield, Roselle, Roselle Park, Kenilworth,
+             Springfield, Mountainside, Union]
+
+# Pinned so a rebuild is reproducible. Bump to refresh OSM-derived data (Overture releases monthly).
+overture_release: "2026-12-16.0"
+tiger_year: 2025
+fars_years: [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]
+
+# Bus routes the old map drew by hand; they must be present after filtering GTFS.
+required_bus_routes: ["59", "113", "58", "66"]
