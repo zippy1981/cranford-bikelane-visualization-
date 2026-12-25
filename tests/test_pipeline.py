@@ -147,3 +147,21 @@ def test_township_map_is_used_once_exported(tmp_path):
     assert list(got["name"]) == ["River loop"] and got["retrieved_at"].iloc[0] == "2027-01-02"
     with pytest.raises(ValueError, match="exported_on"):
         township_map({**spec, "exported_on": ""}, tmp_path)
+
+
+def test_new_survey_counts_need_no_downloads(tmp_path, monkeypatch):
+    from pipeline.layers import bike
+    from pipeline.provenance import read
+
+    table = pd.DataFrame({k: [1, 0, 1] for k in read("survey_routes")["road_key"]})
+    table.to_csv(tmp_path / "survey_public.csv", index=False)
+    monkeypatch.setattr(bike, "SURVEY_PUBLIC", tmp_path / "survey_public.csv")
+    got = bike.recount(read("survey_routes"))
+    assert set(got["requests"]) == {2} and set(got["respondents"]) == {3}
+    assert got["notes"].str.startswith("Counts from the survey file. ").all()
+
+
+def test_offline_miss_leaves_the_log_alone(scratch_cache):
+    with pytest.raises(cache.SourceUnavailable, match="not been downloaded"):
+        fetch(lambda: b"", offline=True)
+    assert cache.read_log() == {}

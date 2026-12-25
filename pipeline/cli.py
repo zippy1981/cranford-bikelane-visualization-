@@ -4,6 +4,9 @@ import argparse
 import sys
 
 from pipeline import build, diff_old, fetch, report, validate
+from pipeline.cache import SourceUnavailable
+from pipeline.layers.bike import recount
+from pipeline.provenance import read, write
 
 
 def _steps(args) -> int:
@@ -12,15 +15,22 @@ def _steps(args) -> int:
         fetch.fetch_all(**opts)
     # Everything needed is cached by now; building offline keeps one timestamp per source.
     if args.step in ("build", "all"):
-        for name, gdf in build.build(offline=True).items():
+        try:
+            layers = build.build(offline=True)
+        except SourceUnavailable as exc:
+            print(f"Cannot build: {exc}. Run `uv run data` first.")
+            return 1
+        for name, gdf in layers.items():
             print(f"  {name:22} {len(gdf):6}")
-    if args.step in ("diff", "all"):
+    if args.step == "survey":
+        write("survey_routes", recount(read("survey_routes")))
+    if args.step in ("diff", "survey", "all"):
         print(diff_old.run())
     problems = []
-    if args.step in ("validate", "all"):
+    if args.step in ("validate", "survey", "all"):
         problems = validate.run_all()
         print("Validation passed." if not problems else "Validation problems:\n  " + "\n  ".join(problems))
-    if args.step in ("report", "all"):
+    if args.step in ("report", "survey", "all"):
         report.write()
         print("Wrote docs/accuracy_report.md and docs/data_sources.md")
     return 1 if problems else 0
@@ -32,7 +42,7 @@ def main(argv: list[str] | None = None, default: str | None = None) -> None:
         "step",
         nargs="?" if default else None,
         default=default,
-        choices=["fetch", "build", "diff", "validate", "report", "all"],
+        choices=["fetch", "build", "survey", "diff", "validate", "report", "all"],
     )
     parser.add_argument("--refresh", action="store_true", help="download again even if a cached copy exists")
     parser.add_argument("--offline", action="store_true", help="use cached files only")

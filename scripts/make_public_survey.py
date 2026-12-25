@@ -113,7 +113,7 @@ def main(argv: list[str] | None = None) -> int:
         count = int(public[key].sum())
         note = "" if count == expected[key] else f"   <- brief says {expected[key]}"
         print(f"  {key:18} {count:3}  from {found[key]!r}{note}")
-    print(f"Left out {len(table.columns) - len(found)} other columns. Next: uv run pipeline all --offline")
+    print(f"Left out {len(table.columns) - len(found)} other columns. Next: uv run pipeline survey")
     return 0
 
 

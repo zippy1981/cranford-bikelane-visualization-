@@ -19,7 +19,7 @@ are, `uv run pipeline diff` writes a feature by feature comparison to `docs/old_
 ### Added
 
 - 17 county Safe Streets focus corridors.
-- Existing bike paths from OpenStreetMap.
+- Existing bike paths from OpenStreetMap, and the 2nd Ave bike lane, which is in Roselle.
 - Voting and moderated comments on 15 proposals.
 - NJ Office of GIS basemaps.
 - Source, date, confidence and notes on every feature, and a Data sources panel.
@@ -32,5 +32,4 @@ are, `uv run pipeline diff` writes a feature by feature comparison to `docs/old_
 
 ### Not carried over
 
-- The Second Ave bike lane in Roselle Park, because no such street was found there. See `docs/accuracy_report.md`.
 - Springfield Ave as a county Safe Streets corridor, because the county's list does not include it.

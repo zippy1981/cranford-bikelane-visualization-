@@ -1,8 +1,7 @@
 - Springfield Ave is not one of the county's 20 Safe Streets focus corridors, although the brief says it is. South Ave
   is number 8 (mileposts 5 to 6.29), along 82% of the requested stretch. Checked in Appendix H, sheets 1 and 2.
-- The brief places a Second Ave bike lane in Roselle Park. Roselle Park has no Second Ave in OSM, TIGER or the National
-  Address Database. Roselle, Garwood and Linden do. No Second Ave lane is drawn. The Roselle Park Bike Path, beside the
-  railway from Chestnut St to Galloping Hill Rd, is on the map and may be the one meant.
+- The brief places the 2nd Ave bike lane in Roselle Park. The project owner's description, from 2nd and Locust east to
+  almost Warinanco Park, puts it in Roselle. It is drawn from Locust St to the end of East 2nd Ave.
 - The brief speaks of extending the Walnut Ave bike lane. OSM shows no bike lane on Walnut Ave, or on any street in
   Cranford. Only the extension is drawn.
 - Broadway runs beside Westfield Ave and meets it at about the Clark and Rahway line. That point is used as the end.
@@ -34,4 +33,4 @@
 - The files listed in `inputs/README.md`. The survey tests and the comparison with the old map run once they are there.
 - An export of the Cranford Bike Ways Map.
 - Trail alignments from Union County Connects or the county.
-- Where the Second Ave lane is, which entrance needs bollards, and where the Broadway extension should end.
+- Which entrance needs bollards, and where the Broadway extension should end.

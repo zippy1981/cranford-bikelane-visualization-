@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-25T04:55:15Z",
+ "built_at": "2026-12-25T06:00:44Z",
  "bounds": [
   -74.385,
   40.6,
@@ -90,16 +90,17 @@
    "id": "bike_facilities",
    "title": "Existing bike paths and lanes",
    "group": "bike",
-   "features": 71,
+   "features": 72,
    "sources": [
     "OpenStreetMap via Overpass",
     "OpenStreetMap via Overture segments",
-    "Project brief; street line from OpenStreetMap via Overture segments"
+    "Project brief; street line from OpenStreetMap via Overture segments",
+    "Project owner; street line from OpenStreetMap via Overture segments"
    ],
    "source_url": "https://www.openstreetmap.org/way/1098651458",
    "retrieved_at": "2026-12-25T04:16:16Z",
    "confidence": {
-    "medium": 69,
+    "medium": 70,
     "high": 1,
     "low": 1
    }

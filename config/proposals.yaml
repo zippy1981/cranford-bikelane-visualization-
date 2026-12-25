@@ -40,16 +40,16 @@ wadsworth_path:
     OSM footway linking North Union Ave to the Wadsworth Terrace area. The brief does not say which entrance has
     the sign, so both ends are marked as candidates.
 
-# The brief lists a Second Ave bike lane in Roselle Park, but Roselle Park has no Second Ave in OpenStreetMap or
-# the National Address Database. Second Ave is in Roselle (near Warinanco Park) and in Garwood. Set `town` to the
-# right one, and `confirmed: true`, to draw it. Until then nothing is drawn.
-# The Roselle Park Bike Path under `known_paths` may be the one meant.
+# The project owner gave the location: from 2nd and Locust, east to almost Warinanco Park. That is in Roselle, where East
+# 2nd Ave ends about 150 m before the park. The lane is cut from the mapped street between those two points.
 second_ave_lane:
-  name: Second Ave bike lane
-  confirmed: false
+  name: 2nd Ave bike lane
   town: Roselle
-  osm_names: [2nd Avenue, East 2nd Avenue, West 2nd Avenue]
-  notes: Location confirmed by the project owner. Where the lane starts and stops is unverified.
+  osm_names: [East 2nd Avenue, West 2nd Avenue]
+  from_street: Locust Street
+  notes: >-
+    Location from the project owner: from Locust St east to almost Warinanco Park. The east end is taken as the end of
+    2nd Ave, about 150 m short of the park. OpenStreetMap does not tag a bike lane here.
 
 # TODO: Cranford's own bike map, https://cranfordnj.org/2002/Cranford-Bike-Ways-Map, is only published on Scribble Maps.
 # Open it there, export GeoJSON (or KML, converted), save it as `file` and fill in `exported_on`. The next build adds

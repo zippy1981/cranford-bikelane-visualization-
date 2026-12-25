@@ -106,6 +106,8 @@ def cached(
             if isinstance(data, tuple):
                 data, extra = data
             return _store(source, name, ext, url, query, data, extra, have)
+    if offline and not have:
+        raise SourceUnavailable(f"{key} has not been downloaded here")  # not a failed fetch, so not logged
     if have:
         _log(key, {"status": "stale", "error": error, "attempted_at": now(), **have.meta})
         return have

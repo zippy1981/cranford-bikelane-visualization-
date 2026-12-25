@@ -59,6 +59,16 @@ def survey_routes(streets: gpd.GeoDataFrame, njdot: pd.DataFrame | None) -> gpd.
     )
 
 
+def recount(routes: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+    """Put the current survey counts on routes that are already built, so a new survey file needs no downloads."""
+    counts, respondents, origin = survey_counts()
+    out = routes.assign(requests=[counts.get(k, 0) for k in routes["road_key"]], respondents=respondents)
+    out["notes"] = out["notes"].str.replace(
+        r"^Counts from the [^.]+", f"Counts from the {origin}", regex=True
+    )
+    return out
+
+
 def ownership(key: str, road: dict, parts: gpd.GeoDataFrame, njdot: pd.DataFrame | None) -> dict:
     """Owner and route number, with `owner_status` saying how well it is supported.
 
@@ -182,24 +192,10 @@ def facilities(seg, got, streets, town_layer, **opts) -> gpd.GeoDataFrame:
         frames.append(gpd.GeoDataFrame([row], crs=CRS))
 
     spec = load("proposals")["second_ave_lane"]
-    if spec["confirmed"]:
-        second = streets[(streets["town"] == spec["town"]) & streets["name"].isin(spec["osm_names"])]
-        frames.append(
-            gpd.GeoDataFrame(
-                [
-                    {
-                        "name": f"{spec['name']}, {spec['town']}",
-                        "kind": "On-street lane",
-                        "confidence": "low",
-                        "source": f"Project brief; street line from {OSM}",
-                        "notes": spec["notes"],
-                        "source_url": "https://www.openstreetmap.org/copyright",
-                        "geometry": shapely.line_merge(second.union_all()),
-                    }
-                ],
-                crs=CRS,
-            )
-        )
+    row = {"name": f"{spec['name']}, {spec['town']}", "kind": "On-street lane", "notes": spec["notes"]}
+    row |= {"source": f"Project owner; street line from {OSM}", "confidence": "medium"}
+    row |= {"source_url": "https://www.openstreetmap.org/copyright", "geometry": second_ave(spec, streets)}
+    frames.append(gpd.GeoDataFrame([row], crs=CRS))
     frames.append(township_map(load("proposals")["township_map"]))
     try:
         tagged = remote.overpass("bike", **opts)
@@ -209,6 +205,18 @@ def facilities(seg, got, streets, town_layer, **opts) -> gpd.GeoDataFrame:
         frames.append(on_street_lanes(clip(remote.overpass_frame(tagged)), tagged))
     out = gpd.GeoDataFrame(pd.concat(frames, ignore_index=True), crs=CRS)
     return stamp(out, "bike_facilities", source=OSM, source_url="", retrieved_at=got.retrieved_at)
+
+
+def second_ave(spec: dict, streets: gpd.GeoDataFrame):
+    """The street from its crossing with `from_street` to its east end."""
+    town = streets[streets["town"] == spec["town"]].to_crs(METRIC)
+    cross = town[town["name"] == spec["from_street"]].union_all()
+    line = shapely.line_merge(town[town["name"].isin(spec["osm_names"])].union_all())
+    line = next(g for g in shapely.get_parts(line) if g.distance(cross) < 5)
+    if line.coords[0][0] > line.coords[-1][0]:
+        line = line.reverse()  # run west to east
+    start = line.project(line.intersection(cross.buffer(5)).centroid)
+    return gpd.GeoSeries([shapely.ops.substring(line, start, line.length)], crs=METRIC).to_crs(CRS).iloc[0]
 
 
 def township_map(spec: dict, root=ROOT) -> gpd.GeoDataFrame:

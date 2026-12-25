@@ -26,8 +26,10 @@ arrive, the map uses the survey counts from the project brief.
 
 ```sh
 uv run scripts/make_public_survey.py    # keeps the yes/no columns, drops everything else
-uv run pipeline all --offline           # rebuilds, compares with the old map, validates, writes the reports
+uv run pipeline survey                  # updates the counts, compares with the old map, validates, writes the reports
 ```
+
+Neither command downloads anything. What they write is safe to commit: `data/processed/` and `docs/`.
 
 The script prints which survey column it used for each road, and stops if it is unsure. Pick a column by hand with
 `--column walnut='Walnut Avenue'`.
@@ -58,7 +60,7 @@ Common changes:
 | Proposals, existing routes named by hand, county corridors | `config/proposals.yaml` |
 | Survey roads | `config/survey_roads.yaml` |
 
-`uv run pipeline <step>` runs one step: `fetch`, `build`, `diff`, `validate` or `report`.
+`uv run pipeline <step>` runs one step: `fetch`, `build`, `survey`, `diff`, `validate` or `report`.
 
 **Cranford's own bike map** still has to be exported by hand. The steps are in `config/proposals.yaml` under `township_map`.
 

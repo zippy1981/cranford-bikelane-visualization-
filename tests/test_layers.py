@@ -107,3 +107,14 @@ def test_warinanco_park_is_listed_as_an_existing_facility():
     existing = read("bike_facilities").set_index("name")
     assert existing.loc["Warinanco Park roadway", "confidence"] == "low"
     assert existing.loc["Roselle Park Bike Path", "confidence"] == "high"
+
+
+def test_second_ave_lane_runs_from_locust_to_almost_warinanco():
+    layer = read("bike_facilities").to_crs(METRIC).set_index("name")
+    streets, parks = read("streets").to_crs(METRIC), read("parks").to_crs(METRIC)
+    lane = layer.loc["2nd Ave bike lane, Roselle", "geometry"]
+    ends = [shapely.Point(lane.coords[0]), shapely.Point(lane.coords[-1])]
+    locust = streets[(streets["name"] == "Locust Street") & (streets["town"] == "Roselle")].union_all()
+    park = parks[parks["name"] == "Warinanco Park"].union_all()
+    assert ends[0].distance(locust) < 10 and 50 < ends[1].distance(park) < 250
+    assert 1900 < lane.length < 2100
