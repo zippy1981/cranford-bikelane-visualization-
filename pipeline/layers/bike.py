@@ -5,6 +5,7 @@ import math
 import geopandas as gpd
 import pandas as pd
 import shapely
+import shapely.ops
 import yaml
 
 from pipeline.cache import SourceUnavailable
@@ -69,13 +70,23 @@ def ownership(key: str, road: dict, parts: gpd.GeoDataFrame, njdot: pd.DataFrame
     brief = road.get("brief_route")
     if njdot is not None and key in njdot.index:
         row = njdot.loc[key]
-        agree = not refs or row["owner"] == "county"
+        # OpenStreetMap is the second source: it tags county roads with a route number and local roads with none.
+        agree = bool(refs) == (row["owner"] == "county") and (not brief or brief == row["route"])
+        what = f"{row['route']}, a county route" if row["owner"] == "county" else "a local road"
+        note = f"NJDOT's road network lists it as {what} for {row['share']:.0%} of its length."
+        if row["also"]:
+            note += f" Part of it is {row['also']}."
+        note += (
+            " OpenStreetMap agrees."
+            if agree
+            else f" OpenStreetMap differs ({', '.join(refs) or 'no route number'})."
+        )
         return {
             "owner": row["owner"],
             "route": row["route"],
             "owner_status": "confirmed",
             "confidence": "high" if agree else "medium",
-            "note": "Owner from the NJDOT road network.",
+            "note": note,
         }
     if refs:
         agree = brief is None or brief in " / ".join(refs)
@@ -98,37 +109,56 @@ def ownership(key: str, road: dict, parts: gpd.GeoDataFrame, njdot: pd.DataFrame
     }
 
 
-def njdot_ownership(streets: gpd.GeoDataFrame, **opts) -> pd.DataFrame | None:
-    """Owner per survey road from NJDOT route subtypes, matched by overlap with the street line."""
+# NJDOT ROUTE_SUBTYPE, checked against the route names in the data. 8 is ramps, which say nothing about the road.
+SUBTYPE = {
+    1: ("state", "I-"),
+    2: ("state", "US "),
+    3: ("state", "NJ "),
+    4: ("authority", "Toll road "),
+    5: ("county", "CR "),
+    6: ("county", "CR "),
+    7: ("town", ""),
+}
+
+
+def njdot_roads(**opts) -> tuple[gpd.GeoDataFrame, object] | None:
     try:
         got = remote.arcgis("njdot_roads", "roadway", load("sources")["njdot_roads"]["url"], **opts)
     except SourceUnavailable:
         return None
-    state = gpd.read_file(got.path)
-    state.columns = [c.upper() if c != "geometry" else c for c in state.columns]
-    state = state.to_crs(METRIC)
-    # NJDOT ROUTE_SUBTYPE: 1 interstate, 2 US, 3 NJ, 4 toll, 5 county 500 series, 6 county 600 series, 7 local.
-    owner = {1: "state", 2: "state", 3: "state", 4: "authority", 5: "county", 6: "county", 7: "town"}
-    subtype = pd.to_numeric(state["ROUTE_SUBTYPE"], errors="coerce")
+    roads = gpd.read_file(got.path).to_crs(METRIC)
+    roads["ROUTE_SUBTYPE"] = pd.to_numeric(roads["ROUTE_SUBTYPE"], errors="coerce")
+    return roads[roads["ACTIVE"] == "Y"], got
+
+
+def njdot_ownership(streets: gpd.GeoDataFrame, state: gpd.GeoDataFrame | None) -> pd.DataFrame | None:
+    """Owner per survey road from NJDOT route subtypes, matched by overlap with the street line."""
+    if state is None:
+        return None
+    state = state[state["ROUTE_SUBTYPE"].isin(SUBTYPE)]
     local = streets[streets["town"] == HOME].to_crs(METRIC)
     rows = {}
     for key, road in load("survey_roads")["roads"].items():
         if not road["osm_names"]:
             continue
-        zone = local[local["name"].isin(road["osm_names"])].union_all().buffer(12)
+        zone = local[local["name"].isin(road["osm_names"])].union_all().buffer(15)
         near = state[state.intersects(zone)]
         length = near.geometry.intersection(zone).length
-        by_type = length[length > 40].groupby(subtype[near.index]).sum()
-        if by_type.empty or int(by_type.idxmax()) not in owner:
+        near, length = near[length > 60], length[length > 60]  # drops side streets clipped at the corner
+        if near.empty:
             continue
-        top = int(by_type.idxmax())
-        numbers = near.loc[(subtype[near.index] == top) & (length > 40), "ROAD_NUM"].dropna().astype(str)
-        number = numbers.mode().iloc[0].split(".")[0] if len(numbers) and top != 7 else ""
-        prefix = {5: "CR ", 6: "CR ", 3: "NJ ", 2: "US "}.get(top, "")
+        owner = near["ROUTE_SUBTYPE"].map(lambda s: SUBTYPE[int(s)][0])
+        label = near["ROUTE_SUBTYPE"].map(lambda s: SUBTYPE[int(s)][1])
+        label = (label + near["ROAD_NUM"].fillna("").astype(str)).where(owner != "town", "").str.strip()
+        by_owner, by_route = length.groupby(owner).sum(), length.groupby(label).sum()
+        top = by_owner.idxmax()
+        route = by_route[[r for r in by_route.index if r in set(label[owner == top])]].idxmax()
+        also = [r for r, m in by_route.items() if r and r != route and m > 150]
         rows[key] = {
-            "owner": owner[top],
-            "route": f"{prefix}{number}" if number else "",
-            "share": round(by_type.max() / by_type.sum(), 2),
+            "owner": top,
+            "route": route,
+            "share": by_owner.max() / by_owner.sum(),
+            "also": " and ".join(also),
         }
     return pd.DataFrame.from_dict(rows, orient="index") if rows else None
 
@@ -142,6 +172,13 @@ def facilities(seg, got, streets, town_layer, **opts) -> gpd.GeoDataFrame:
     paths["name"] = paths["name"].fillna("Bike path")
     paths["notes"] = ""
     frames = [paths]
+
+    for loop in load("proposals")["park_loops"]:
+        line = shapely.line_merge(streets[streets["name"].isin(loop["osm_names"])].union_all())
+        row = {"name": loop["name"], "kind": loop["kind"], "notes": loop["notes"], "geometry": line}
+        row |= {"source": f"Project brief; street line from {OSM}", "confidence": "low"}
+        row["source_url"] = "https://www.openstreetmap.org/copyright"
+        frames.append(gpd.GeoDataFrame([row], crs=CRS))
 
     spec = load("proposals")["second_ave_lane"]
     if spec["confirmed"]:
@@ -377,43 +414,79 @@ def wadsworth(seg: gpd.GeoDataFrame, got) -> gpd.GeoDataFrame:
     )
 
 
-def ss4a(streets: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
-    spec = load("proposals")["ss4a"]
-    rows = []
-    for road in spec["corridors"]:
-        parts = streets[
-            streets["name"].isin(road["osm_names"])
-            & streets["town"].isin(AREA["core_towns"])
-            & (streets["class"] != "service")
-        ]
-        if "town" in road:
-            parts = parts[parts["town"] == road["town"]]
-        refs = {r for r in parts["route"] if road["route"] in r}
-        # Same-named streets in other towns are not the corridor: keep pieces carrying the route number, if any do.
-        if refs:
-            tagged = parts[parts["route"].isin(refs)]
-            parts = parts[parts["town"].isin(tagged["town"])]
-        note = (
-            "Named in the brief and in press coverage of the plan."
-            if road["corroborated"]
-            else "Named in the brief only; not found in press coverage of the plan."
-        )
+def ss4a(
+    state: gpd.GeoDataFrame | None, retrieved_at: str, town_layer
+) -> tuple[gpd.GeoDataFrame, list[dict]]:
+    """County focus corridors, cut from NJDOT route lines at the mileposts Appendix H lists."""
+    spec, rows, issues = load("proposals")["ss4a"], [], []
+    if state is None:
+        return empty("ss4a_corridors"), issues
+    borders = town_layer.to_crs(METRIC).set_index("name").geometry
+    frame = gpd.GeoSeries([shapely.box(*BOUNDS)], crs=CRS).to_crs(METRIC).iloc[0]
+    for c in spec["corridors"]:
+        line = between_mileposts(state[state["SRI"] == c["sri"]], c["from_mp"], c["to_mp"])
+        if line is None or not line.intersects(frame):
+            continue  # off this map
+        crossed = borders.distance(line) < 40  # some corridors run along a town border
+        listed = [t for t in c["towns"] if t in borders.index]
+        # Town areas stop at the map edge, so a corridor that runs past it cannot be checked.
+        off = [t for t in listed if not crossed[t]] if frame.contains(line) else []
+        if off:
+            issues.append(
+                {
+                    "corridor": c["name"],
+                    "issue": "town mismatch",
+                    "detail": f"does not reach {', '.join(off)}",
+                }
+            )
         rows.append(
             {
-                "name": f"{road['name']} ({road['route']})",
-                "route": road["route"],
-                "geometry": shapely.line_merge(parts.union_all()),
-                "confidence": "medium" if road["corroborated"] else "low",
-                "notes": f"{note} Appendix H itself is not checked yet, so corridor limits are approximate.",
+                "name": f"{c['name']} ({c['route']})",
+                "route": c["route"],
+                "rank": c["rank"],
+                "mileposts": f"{c['from_mp']} to {c['to_mp']}",
+                "cost_estimate": c["cost"],
+                "towns": ", ".join(c["towns"]),
+                "geometry": line,
+                "confidence": "medium" if off else "high",
+                "notes": "Limits are the mileposts in Appendix H, measured along NJDOT's route line. "
+                "Cost is the county's planning-level estimate in 2025 dollars.",
             }
         )
+    layer = clip(gpd.GeoDataFrame(rows, crs=METRIC).to_crs(CRS))
     return stamp(
-        gpd.GeoDataFrame(rows, crs=CRS),
+        layer,
         "ss4a_corridors",
         source=spec["source"],
         source_url=spec["source_url"],
-        retrieved_at=streets["retrieved_at"].iloc[0],
-    )
+        retrieved_at=retrieved_at,
+    ), issues
+
+
+def mark_focus_corridors(routes: gpd.GeoDataFrame, corridors: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+    """Note on each survey road which county focus corridor covers it, if any."""
+    out, zones = routes.copy(), corridors.to_crs(METRIC)
+    out["focus_corridor"] = ""
+    for i, line in routes.geometry.to_crs(METRIC).items():
+        for c in zones.itertuples():
+            share = line.intersection(c.geometry.buffer(20)).length / line.length
+            if share > 0.1:
+                out.loc[i, "focus_corridor"] = f"No. {c.rank} of 20, along {share:.0%} of this road"
+    return out
+
+
+def between_mileposts(route: gpd.GeoDataFrame, start: float, end: float):
+    """Part of a route between two mileposts. NJDOT digitises lines from low to high milepost."""
+    pieces = []
+    for r in route.itertuples():
+        low, high = float(r.MP_START), float(r.MP_END)
+        a, b = max(start, low), min(end, high)
+        line = shapely.line_merge(r.geometry)
+        if a >= b or line.geom_type != "LineString":
+            continue
+        per_mile = line.length / (high - low)
+        pieces.append(shapely.ops.substring(line, (a - low) * per_mile, (b - low) * per_mile))
+    return shapely.line_merge(shapely.union_all(pieces)) if pieces else None
 
 
 def fatalities(**opts) -> tuple[gpd.GeoDataFrame, pd.DataFrame]:
@@ -456,17 +529,24 @@ def fatalities(**opts) -> tuple[gpd.GeoDataFrame, pd.DataFrame]:
         name="Cyclist killed",
         date=listing["date"],
         location=listing["location"],
-        second_source=[checks[c] for c in shown["case_id"]],
+        second_source=[checks[c]["url"] for c in shown["case_id"]],
+        confidence=["high" if checks[c]["read"] else "medium" for c in shown["case_id"]],
+        notes=[
+            "FARS location. The news report was read and agrees."
+            if checks[c]["read"]
+            else "FARS location. A news report matches on date, town and road, going by its search summary; "
+            "the article itself still needs to be read."
+            for c in shown["case_id"]
+        ],
     )
-    keep = ["name", "date", "location", "case_id", "second_source", "source_url", "retrieved_at", "geometry"]
+    keep = ["name", "date", "location", "case_id", "second_source", "source_url", "retrieved_at"]
+    keep += ["confidence", "notes", "geometry"]
     return stamp(
         shown[keep],
         "cyclist_fatalities",
         source="NHTSA FARS",
         source_url="",
         retrieved_at="",
-        confidence="high",
-        notes="Confirmed by a second source",
     ), listing
 
 

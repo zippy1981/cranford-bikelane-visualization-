@@ -27,7 +27,7 @@ def tile_bounds(z: int, x: int, y: int) -> tuple[float, float, float, float]:
     return (-HALF + x * size, HALF - (y + 1) * size, -HALF + (x + 1) * size, HALF - y * size)
 
 
-def image_url(service: str, z: int, x: int, y: int, pixels: int = 256) -> str:
+def image_url(service: str, z: int, x: int, y: int, pixels: int = 512) -> str:
     box = ",".join(f"{v:.3f}" for v in tile_bounds(z, x, y))
     return (
         f"{ROOT_URL}/{service}/MapServer/export?bbox={box}&bboxSR=3857&imageSR=3857&size={pixels},{pixels}"
@@ -39,6 +39,6 @@ def image_url(service: str, z: int, x: int, y: int, pixels: int = 256) -> str:
 def tile(style: str, z: int, x: int, y: int):
     if style not in SERVICES or not 7 <= z <= 20 or not (0 <= x < 2**z and 0 <= y < 2**z):
         abort(404)
-    response = redirect(image_url(SERVICES[style][1], z, x, y, 512))
+    response = redirect(image_url(SERVICES[style][1], z, x, y))
     response.headers["Cache-Control"] = "public, max-age=604800"
     return response

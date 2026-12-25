@@ -20,13 +20,19 @@ def build(**opts) -> dict:
     layers: dict = {}
     issues: list[dict] = []
 
-    towns = layers["towns"] = streets.towns(**opts)
+    towns, town_check = streets.check_towns_against_tiger(streets.towns(**opts), **opts)
+    layers["towns"] = towns
     seg, got = streets.segments(**opts)
     roads = layers["streets"] = streets.streets(seg, got, towns, streets.tiger_road_names(**opts))
-    layers["parks"], park_check = streets.check_parks_against_openspace(streets.parks(**opts), **opts)
+    layers["parks"], park_check, park_issues = streets.check_parks_against_openspace(
+        streets.parks(**opts), **opts
+    )
+    issues += [{"check": "parks", **i} for i in park_issues]
     layers["rail"] = streets.rail(seg, got, **opts)
 
-    layers["survey_routes"] = bike.survey_routes(roads, bike.njdot_ownership(roads, **opts))
+    state = bike.njdot_roads(**opts)
+    state_roads, state_date = (state[0], state[1].retrieved_at) if state else (None, "")
+    layers["survey_routes"] = bike.survey_routes(roads, bike.njdot_ownership(roads, state_roads))
     layers["bike_facilities"] = bike.facilities(seg, got, roads, towns, **opts)
     layers["walnut_extension"] = bike.walnut_extension(roads)
     trails, gaps = bike.rail_trails(seg, got)
@@ -34,30 +40,45 @@ def build(**opts) -> dict:
     layers["edge_arrows"] = bike.edge_arrows(trails)
     layers["rail_trails_proposed"] = bike.clip(trails)
     layers["wadsworth_path"] = bike.wadsworth(seg, got)
-    layers["ss4a_corridors"] = bike.ss4a(roads)
+    layers["ss4a_corridors"], corridor_issues = bike.ss4a(state_roads, state_date, towns)
+    issues += [{"check": "county corridors", **i} for i in corridor_issues]
+    layers["survey_routes"] = bike.mark_focus_corridors(layers["survey_routes"], layers["ss4a_corridors"])
     layers["cyclist_fatalities"], fatal_list = bike.fatalities(**opts)
     layers["road_condition"] = bike.road_condition()
 
     layers["bus_routes"] = transit.bus_routes(towns, roads, **opts)
     layers["train_stations"] = transit.train_stations(**opts)
-    layers.update(places.poi_layers(towns, **opts))
+    pois, osm_only = places.poi_layers(towns, **opts)
+    layers.update(pois)
 
     for name in LAYER_INFO:
         write(name, layers.get(name, empty(name)))
     (WEB / "bus_badges.geojson").write_text(to_geojson(transit.badges(layers["bus_routes"], towns)))
-    _write_checks(layers, issues, park_check, fatal_list)
+    _write_checks(
+        layers,
+        issues,
+        {
+            "parks_vs_njdep": park_check,
+            "towns_vs_tiger": town_check,
+            "fatalities_to_verify": fatal_list,
+            "osm_only_places": osm_only,
+        },
+    )
     index = layer_index(layers)
     (PROCESSED / "layers.json").write_text(json.dumps(index, indent=1) + "\n")
     return layers
 
 
-def _write_checks(layers, issues, park_check, fatal_list) -> None:
+def _write_checks(layers, issues, tables: dict) -> None:
     pd.DataFrame(issues, columns=["check", "corridor", "issue", "detail"]).to_csv(
         CHECKS / "issues.csv", index=False
     )
     pois = [g for n, g in layers.items() if n.startswith("poi_") and "address_offset_m" in g]
     table = pd.concat(
-        [g[["layer", "name", "address", "town", "address_offset_m", "confidence"]] for g in pois]
+        [
+            g[["layer", "name", "address", "town", "address_offset_m", "census_offset_m", "confidence"]]
+            for g in pois
+        ]
     )
     table.sort_values("address_offset_m", ascending=False).to_csv(
         CHECKS / "poi_address_offsets.csv", index=False
@@ -65,7 +86,7 @@ def _write_checks(layers, issues, park_check, fatal_list) -> None:
     layers["bus_routes"][["route", "local_stops", "on_street_share", "confidence"]].to_csv(
         CHECKS / "bus_on_street.csv", index=False
     )
-    for name, frame in (("parks_vs_njdep", park_check), ("fatalities_to_verify", fatal_list)):
+    for name, frame in tables.items():
         path = CHECKS / f"{name}.csv"
         if frame is not None and len(frame):
             frame.to_csv(path, index=False)

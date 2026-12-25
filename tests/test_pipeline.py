@@ -1,4 +1,5 @@
 import json
+from concurrent.futures import ThreadPoolExecutor
 
 import geopandas as gpd
 import pandas as pd
@@ -30,6 +31,22 @@ def test_cache_records_time_and_checksum_and_is_reused(scratch_cache):
     first = fetch(lambda: b"abc")
     assert first.meta["sha256"] == cache.sha256(b"abc") and first.retrieved_at.endswith("Z")
     assert fetch(down).path == first.path  # not called
+
+
+def test_json_downloads_are_not_overwritten_by_their_record(scratch_cache):
+    got = cache.cached("overpass", "bike", "json", "https://example.org", "q", lambda: b'{"elements": []}')
+    assert got.path.read_bytes() == b'{"elements": []}'
+    assert cache.newest("overpass", "bike").meta["sha256"] == got.meta["sha256"]
+
+
+def test_parallel_fetches_do_not_corrupt_the_log(scratch_cache):
+    def one(i):
+        cache.cached("tiger", f"part{i}", "bin", "https://example.org", "q", lambda: b"x" * i)
+        return len(cache.read_log())
+
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(one, range(40)))
+    assert len(cache.read_log()) == 40
 
 
 def test_failed_refresh_keeps_the_old_copy_and_says_so(scratch_cache):

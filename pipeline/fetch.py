@@ -6,6 +6,7 @@ from itertools import groupby
 
 from pipeline.cache import SourceUnavailable
 from pipeline.config import AREA, load
+from pipeline.layers import places, streets
 from pipeline.sources import gtfs, overture, remote
 
 
@@ -26,8 +27,14 @@ def jobs() -> list[tuple[str, object]]:
         ),
     ]
     listed += [(f"fars/{y}", partial(remote.fars, y)) for y in AREA["fars_years"]]
+    listed.append(
+        (
+            "ss4a/appendix_h",
+            partial(remote.document, "ss4a", "appendix_h", load("proposals")["ss4a"]["source_url"]),
+        )
+    )
     for place in load("pois")["named_places"]:
-        slug = place["name"].lower().replace(" ", "_").replace("$", "s")
+        slug = places.slug(place["name"])
         address = f"{place['address']}, {place['town']}, NJ {place['postcode']}"
         listed.append((f"census_geocoder/{slug}", partial(remote.census_geocode, address, slug)))
     return listed
@@ -53,4 +60,7 @@ def fetch_all(**opts) -> list[str]:
     groups = [list(g) for _, g in groupby(jobs(), key=lambda j: j[0].split("/")[0])]
     with ThreadPoolExecutor(max_workers=len(groups)) as pool:
         done = [r for results in pool.map(lambda g: _run_source(g, opts), groups) for r in results]
+    # This one needs the business listings fetched above.
+    batch = lambda **o: places.fetch_census_batch(streets.towns(offline=True), **o)  # noqa: E731
+    done += _run_source([("census_geocoder/batch", batch)], opts)
     return [name for name, reason in done if reason]

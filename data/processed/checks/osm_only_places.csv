@@ -1,0 +1,71 @@
+layer,name,town,osm,result
+poi_schools,Beth Shalom School,Union,n357718613,left out: imported from an old gazetteer
+poi_schools,Westfield Board of Education,Westfield,n357721263,left out: imported from an old gazetteer
+poi_schools,Grant School,Westfield,n357722581,left out: imported from an old gazetteer
+poi_schools,Doctor Charles C Polk School,Roselle,n357724792,left out: imported from an old gazetteer
+poi_schools,Mountainside School,Mountainside,n357726292,left out: imported from an old gazetteer
+poi_schools,Saint Annes School,Garwood,n357728328,left out: imported from an old gazetteer
+poi_schools,Saint Christophers School,Mountainside,n357728459,left out: imported from an old gazetteer
+poi_schools,Saint Michaels School,Union,n357729124,left out: imported from an old gazetteer
+poi_schools,Deron School of New Jersey I,Union,n357748864,left out: imported from an old gazetteer
+poi_schools,Featherbed Lane School,Clark,n357748950,left out: imported from an old gazetteer
+poi_schools,Westfield YMCA Childrens Center School,Westfield,n357749166,left out: imported from an old gazetteer
+poi_schools,Holy Cross Christian Kindergarten School,Springfield,n357750372,left out: imported from an old gazetteer
+poi_schools,Cornerstone Day School,Springfield,n357750375,left out: imported from an old gazetteer
+poi_schools,Temple Beth Ahm Preschool,Springfield,n357750377,left out: imported from an old gazetteer
+poi_schools,Presbyterian Kindergarten School,Westfield,n357750390,left out: imported from an old gazetteer
+poi_schools,Jardine Academy School - Cranford,Cranford,n357750408,left out: imported from an old gazetteer
+poi_schools,Geraldine Nursery School,Cranford,n357750411,left out: imported from an old gazetteer
+poi_schools,Saint Agnes School,Clark,n357750750,left out: imported from an old gazetteer
+poi_schools,Westlake School,Westfield,n357750753,left out: imported from an old gazetteer
+poi_schools,Saint Pauls Day School,Westfield,n357751312,left out: imported from an old gazetteer
+poi_schools,Westfield Day Care Center School,Westfield,n357751511,left out: imported from an old gazetteer
+poi_schools,Westfield High School,Westfield,n8423051529,added from OpenStreetMap
+poi_schools,Deerfield Elementary School,Mountainside,w258696526,added from OpenStreetMap
+poi_schools,Westfield YMCA Childrens Center School,Westfield,w557734313,added from OpenStreetMap
+poi_schools,Edward V Walton Elementary School,Springfield,w585717374,left out: imported from an old gazetteer
+poi_schools,Lincoln School,Cranford,w688228218,added from OpenStreetMap
+poi_schools,Redeemer Lutheran School,Westfield,w758751419,left out: probably the same as Trivium Academy of New Jersey
+poi_schools,Winfield Township School,Winfield,w984788788,added from OpenStreetMap
+poi_worship,Bethlehem Church,Clark,n357718676,left out: imported from an old gazetteer
+poi_worship,Christ Church,Union,n357719759,left out: imported from an old gazetteer
+poi_worship,Saint Paul's United Church of Christ,Garwood,n357743430,left out: imported from an old gazetteer
+poi_worship,Congregation B'nai Ahavath,Union,n357743494,left out: imported from an old gazetteer
+poi_worship,Saint Luke's Episcopal Church,Roselle,n357744093,left out: imported from an old gazetteer
+poi_worship,Parish Community of St Helen,Westfield,n1283532509,added from OpenStreetMap
+poi_worship,Menorah Chapels At Millburn,Union,w256086756,added from OpenStreetMap
+poi_worship,Springfield Presbyterian,Springfield,w542159684,added from OpenStreetMap
+poi_worship,Greek Orthodox Metropolis of New Jersey,Westfield,w546914572,added from OpenStreetMap
+poi_worship,Presbyterian Church-Springfield,Springfield,w578200897,left out: probably the same as Great Shepherd Church
+poi_worship,Elmora Hills Minyan Inc,Union,w751442763,left out: probably the same as Congregation Beis Hillel
+poi_municipal,Roselle Police Department,Roselle,n505577099,left out: probably the same as Roselle Borough Hall
+poi_municipal,Clark Municipal Building,Clark,n631384002,added from OpenStreetMap
+poi_municipal,Springfield Fire Station,Springfield,n1227313658,added from OpenStreetMap
+poi_municipal,Garwood Police,Garwood,n4632362541,left out: probably the same as Garwood Municipal Building
+poi_municipal,Mountainside Police Headquarters,Mountainside,n13726499687,added from OpenStreetMap
+poi_municipal,Mountainside Municipal Building,Mountainside,w247250719,left out: probably the same as Mountainside Public Library
+poi_municipal,Union County Police Department,Westfield,w256763984,added from OpenStreetMap
+poi_municipal,Nancy Thompson Library,Union,w271661896,added from OpenStreetMap
+poi_municipal,Garwood Volunteer Fire Station,Garwood,w474470584,left out: probably the same as Garwood Fire Department
+poi_municipal,Springfield Municipal Building,Springfield,w578259221,left out: probably the same as Springfield Police Department
+poi_municipal,Kean Police,Union,w979646477,added from OpenStreetMap
+poi_municipal,Clark Municipal Court and Police Station,Clark,w1190404311,left out: probably the same as Clark Police Department
+poi_municipal,Union Township Fire Headquarters,Union,w1190616284,left out: probably the same as Union Fire Department
+poi_municipal,Union Public Library,Union,w1190616781,added from OpenStreetMap
+poi_municipal,Vauxhall Branch Library of the Union Public Library,Union,w1311411331,added from OpenStreetMap
+poi_municipal,Winfield Township Municipal Building,Winfield,w1327051367,left out: probably the same as Winfield Police Department
+poi_pools,Manor Park Pool,Westfield,w352865697,added from OpenStreetMap
+poi_gas,Exxon,Clark,n1079001481,left out: probably the same as CLARK TIGER MART
+poi_gas,Exxon,Cranford,n1909451924,"left out: probably the same as CRANFORD FUEL, LLC"
+poi_gas,Delta,Springfield,n1929919939,left out: probably the same as Sunoco
+poi_gas,Speedway,Union,n3969880550,added from OpenStreetMap
+poi_gas,Exxon,Westfield,n4203548819,left out: probably the same as Amoco
+poi_gas,Fuel 1,Roselle Park,n6760864767,added from OpenStreetMap
+poi_gas,Sunoco Gas Station,Westfield,w544636884,left out: probably the same as Shell
+poi_gas,Valero,Springfield,w578196310,added from OpenStreetMap
+poi_gas,Delta,Cranford,w715620731,added from OpenStreetMap
+poi_gas,Costco Gasoline,Union,w720625759,added from OpenStreetMap
+poi_gas,QuickChek,Cranford,w1189974595,added from OpenStreetMap
+poi_gas,Dalta,Union,w1190616286,added from OpenStreetMap
+poi_gas,Delta,Roselle Park,w1222366249,added from OpenStreetMap
+poi_gas,Wawa,Union,w1451859977,added from OpenStreetMap

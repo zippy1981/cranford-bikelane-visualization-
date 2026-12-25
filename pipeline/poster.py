@@ -136,10 +136,19 @@ class Labels:
         self.taken.append(box)
         return True
 
-    def road(self, geometry, text: str, size: float, color: str = "black", required: bool = True) -> None:
+    def road(
+        self,
+        geometry,
+        text: str,
+        size: float,
+        color: str = "black",
+        required: bool = True,
+        beside: bool = False,
+    ) -> None:
         """Along the road's longest piece at the first free spot; a required label may also sit beside the road."""
         line = max(shapely.get_parts(geometry), key=lambda p: p.length)
-        sizes, sides = ((size, size * 0.72), (0, 1, -1, 2, -2)) if required else ((size,), (0,))
+        sizes = (size, size * 0.72) if required else (size,)
+        sides = (1, -1, 2, -2, 0) if beside else (0, 1, -1, 2, -2) if required else (0,)
         spots = (0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8, 0.1, 0.9)
         for side, points, share in itertools.product(sides, sizes, spots):
             mid = line.length * share
@@ -177,7 +186,8 @@ class Labels:
             )
 
         side = min((1, -1), key=hidden)
-        self.fits(at.x + side * (gap + half), at.y, text, size)
+        x = at.x + side * (gap + half)
+        self.taken.append(shapely.box(x - half, at.y - gap, x + half, at.y + gap))
         style = {"fontsize": size, "weight": "bold", "path_effects": HALO, "zorder": 45}
         self.ax.text(at.x + side * gap, at.y, text, ha="left" if side > 0 else "right", va="center", **style)
 
@@ -335,9 +345,9 @@ def draw_map(ax) -> None:
     for r in routes.itertuples():
         labels.road(r.geometry, r.name, 15)
     for r in layer["walnut_extension"].itertuples():
-        labels.road(r.geometry, "Broadway (proposed)", 15, "#8a4500")
+        labels.road(r.geometry, "Broadway (proposed)", 10, "#8a4500", beside=True)
     for r in layer["rail_trails_proposed"].itertuples():
-        labels.road(r.geometry, f"{r.name.split(' (')[0]} (approximate)", 16, "#8a4500")
+        labels.road(r.geometry, f"{r.name.split(' (')[0]} (approximate)", 16, "#8a4500", beside=True)
     lines_to_keep_clear = shapely.union_all(
         [g for n in ("survey_routes", "walnut_extension", "rail_trails_proposed") for g in layer[n].geometry]
     )
@@ -427,7 +437,7 @@ def legend(fig, top: float) -> None:
     ax.text(
         0,
         4,
-        "Blue: county road.  Green: town road (assumed).",
+        "Blue: county road.  Green: town road.  Owner: NJDOT.",
         fontsize=size - 3,
         va="center",
         color="#333333",
@@ -453,7 +463,7 @@ def legend(fig, top: float) -> None:
         linestyle=(0, (0.1, 1.9)),
         dash="round",
     )
-    line_row(x, 62, "County Safe Streets corridor", color="#ffe066", linewidth=24)
+    line_row(x, 62, "County Safe Streets focus corridor", color="#ffe066", linewidth=24)
     draw_icon(ax, "bollard", x + 3, 53, 0.3)
     ax.text(x + 7.2, 53, "Proposed yellow bollards", fontsize=size, va="center")
     heading(x, 42, "Base map")
@@ -478,7 +488,7 @@ def legend(fig, top: float) -> None:
         draw_icon(ax, icon, x + 1.2, y, 0.3)
         ax.text(x + 3.6, y, text, fontsize=size, va="center")
     credit = (
-        "Streets, parks, rail: © OpenStreetMap contributors (ODbL), Overture Maps. Places: Overture Maps. Addresses: US DOT "
+        "Streets, parks, rail: © OpenStreetMap contributors (ODbL), Overture Maps. Places: Overture Maps. Road owners: NJDOT. County parks: NJDEP. Addresses: US DOT "
         f"National Address Database. Proposed routes are approximate. Printed {date.today():%B %-d, %Y}."
     )
     ax.text(x, 7, textwrap.fill(credit, 62), fontsize=12.5, va="center", color="#444444", linespacing=1.35)

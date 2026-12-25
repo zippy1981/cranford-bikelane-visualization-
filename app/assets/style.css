@@ -24,7 +24,7 @@ button, input, textarea, select { font: inherit; }
 .hint { margin: 4px 0 10px; color: var(--muted); font-size: 13.5px; }
 main { min-width: 0; min-height: 0; position: relative; }
 .map-wrap { position: absolute; inset: 0; }
-.map { height: 100%; width: 100%; background: #f4f4f1; }
+.map { height: 100%; width: 100%; background: #f5f5f5; } /* same as the NJGIS light map, so tile seams do not show */
 
 /* Checklists double as the legend */
 .checks label { display: flex; align-items: center; gap: 8px; padding: 4px 0; cursor: pointer; }

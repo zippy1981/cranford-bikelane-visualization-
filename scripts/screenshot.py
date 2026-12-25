@@ -29,7 +29,11 @@ VIEWS = {
 def shoot(name: str, view: dict, url: str, out: Path, scale: float) -> str:
     width, height = view.get("size", (1440, 900))
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=os.environ.get("BIKEMAP_CHROMIUM") or None)
+        proxy = os.environ.get("HTTPS_PROXY")
+        browser = p.chromium.launch(
+            executable_path=os.environ.get("BIKEMAP_CHROMIUM") or None,
+            proxy={"server": proxy, "bypass": "127.0.0.1,localhost"} if proxy else None,
+        )
         page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=scale)
         problems = []
         page.on("pageerror", lambda e: problems.append(f"page error: {e}"))
@@ -61,7 +65,7 @@ def shoot(name: str, view: dict, url: str, out: Path, scale: float) -> str:
             page.get_by_text(view["tab"], exact=True).click()
             if view["tab"] == "Proposals":
                 page.locator(".proposal summary").first.click()
-        page.wait_for_timeout(1800)
+        page.wait_for_timeout(5000)  # basemap images come from NJGIS
         page.screenshot(path=out / f"{name}.png")
         browser.close()
     return f"{name:12} ready in {loaded:.1f}s" + "".join(f"\n    {p}" for p in dict.fromkeys(problems))

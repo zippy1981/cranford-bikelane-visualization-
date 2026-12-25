@@ -10,6 +10,7 @@ from pipeline.layers.places import similar
 from pipeline.provenance import CONFIDENCE, LAYER_INFO, REQUIRED, read
 
 ISO = re.compile(r"^\d{4}-\d{2}-\d{2}T")
+MIXED = {"wadsworth_path"}  # a path and its bollard points
 PII = {
     "email": re.compile(r"[\w.+-]+@[\w-]+\.\w{2,}"),
     "phone": re.compile(r"(?<!\d)(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}(?!\d)"),
@@ -25,6 +26,9 @@ def geometry() -> list[str]:
         gdf = read(name)
         if gdf.empty:
             continue
+        kinds = set(gdf.geom_type.str.removeprefix("Multi"))
+        if len(kinds) > 1 and name not in MIXED or name.startswith("poi_") and kinds != {"Point"}:
+            out.append(f"{name}: unexpected geometry types {sorted(kinds)}")
         for label, bad in (
             ("empty", gdf.geometry.is_empty | gdf.geometry.isna()),
             ("invalid", ~gdf.geometry.is_valid),

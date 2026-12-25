@@ -4,8 +4,10 @@ Each returns cached bytes or raises SourceUnavailable; the build carries on with
 records the gap, it never fills one in.
 """
 
+import csv
 import io
 import json
+import time
 import zipfile
 
 import geopandas as gpd
@@ -26,30 +28,40 @@ OVERPASS_QUERIES = {
       way["highway"]["cycleway:right"]({b}); way["highway"]["cycleway:both"]({b});
       way["highway"~"path|footway"]["bicycle"="designated"]({b});""",
     "rail": 'way["railway"]({b});',
-    "surface": 'way["highway"]["smoothness"]({b}); way["highway"]["surface:condition"]({b});',
     "amenities": """
       nwr["amenity"~"^(school|place_of_worship|townhall|fuel|cafe|restaurant|fast_food|library|police|fire_station)$"]({b});
       nwr["leisure"="swimming_pool"]["name"]({b}); nwr["leisure"="water_park"]({b});
       nwr["shop"~"^(bicycle|mall)$"]({b});""",
-    "barriers": 'node["barrier"~"bollard|cycle_barrier"]({b});',
 }
+
+
+_overpass_down = False
 
 
 def overpass(name: str, **opts) -> Cached:
     box = f"{SOUTH},{WEST},{NORTH},{EAST}"
     query = f"[out:json][timeout:180];({OVERPASS_QUERIES[name].format(b=box)});out tags geom;"
 
-    def produce() -> bytes:
+    def produce() -> tuple[bytes, dict]:
+        # The free public servers are often busy, so take turns with growing pauses instead of giving up at once.
+        # Once every server has failed a full round for one query, later queries get a single try each.
+        global _overpass_down
         errors = []
-        for url in OVERPASS:
-            try:
-                r = requests.post(url, data={"data": query}, timeout=240, headers={"User-Agent": USER_AGENT})
-                r.raise_for_status()
-                if "elements" in r.json():
-                    return r.content
-            except (requests.RequestException, ValueError) as exc:
-                errors.append(exc)
-        raise errors[0] if errors else SourceUnavailable("no Overpass server answered")
+        for wait in (0,) if _overpass_down else (0, 20, 60, 120):
+            time.sleep(wait)
+            for url in OVERPASS:
+                try:
+                    r = requests.post(
+                        url, data={"data": query}, timeout=240, headers={"User-Agent": USER_AGENT}
+                    )
+                    r.raise_for_status()
+                    if "elements" in r.json() and "remark" not in r.json():
+                        return r.content, {"url": url}
+                    errors.append(ValueError(r.json().get("remark", "no elements in the reply")))
+                except (requests.RequestException, ValueError) as exc:
+                    errors.append(exc)
+        _overpass_down = True
+        raise SourceUnavailable(f"all Overpass servers failed, last error {type(errors[-1]).__name__}")
 
     return cached("overpass", name, "json", OVERPASS[0], " ".join(query.split()), produce, **opts)
 
@@ -91,6 +103,43 @@ def census_geocode(address: str, slug: str, **opts) -> Cached:
 def census_point(got: Cached) -> shapely.Point | None:
     matches = json.loads(got.path.read_text())["result"]["addressMatches"]
     return shapely.Point(matches[0]["coordinates"]["x"], matches[0]["coordinates"]["y"]) if matches else None
+
+
+def census_batch(rows: list[tuple[str, str, str, str]], **opts) -> Cached:
+    """Geocode (id, street, town, zip) rows in one request. Business addresses only, never survey data."""
+    url = "https://geocoding.geo.census.gov/geocoder/locations/addressbatch"
+    text = io.StringIO()
+    csv.writer(text).writerows((i, street, town, "NJ", postcode) for i, street, town, postcode in rows)
+
+    def produce() -> bytes:
+        response = requests.post(
+            url,
+            files={"addressFile": ("addresses.csv", text.getvalue(), "text/csv")},
+            data={"benchmark": "Public_AR_Current"},
+            timeout=600,
+            headers={"User-Agent": USER_AGENT},
+        )
+        response.raise_for_status()
+        if len(response.text.splitlines()) < len(rows) / 2:
+            raise ValueError("the batch geocoder returned too few rows")
+        return response.content
+
+    return cached("census_geocoder", "batch", "csv", url, f"{len(rows)} business addresses", produce, **opts)
+
+
+def census_batch_points(got: Cached) -> dict[str, shapely.Point]:
+    """Input address text -> point, for the rows that matched."""
+    found = {}
+    for row in csv.reader(io.StringIO(got.path.read_text())):
+        if len(row) > 5 and row[2] == "Match":
+            lon, lat = row[5].split(",")
+            found[row[0]] = shapely.Point(float(lon), float(lat))
+    return found
+
+
+def document(source: str, name: str, url: str, **opts) -> Cached:
+    """A plan or map document we quote from, kept with its checksum so a changed edition is noticed."""
+    return cached(source, name, "pdf", url, "document", lambda: http_get(url), **opts)
 
 
 def arcgis(source: str, name: str, layer_url: str, where: str = "1=1", **opts) -> Cached:
@@ -143,7 +192,8 @@ def fars_cyclist_deaths(got: Cached) -> gpd.GeoDataFrame:
 
     def table(stem: str) -> pd.DataFrame:
         member = next(n for n in archive.namelist() if n.lower().split("/")[-1] == f"{stem}.csv")
-        df = pd.read_csv(io.BytesIO(archive.read(member)), encoding="latin-1", low_memory=False)
+        raw = archive.read(member).removeprefix(b"\xef\xbb\xbf")  # some years start with a byte-order mark
+        df = pd.read_csv(io.BytesIO(raw), encoding="latin-1", low_memory=False)
         df.columns = [c.upper() for c in df.columns]
         return df[df["STATE"] == 34]
 

@@ -9,7 +9,7 @@ import shapely
 from rapidfuzz import fuzz
 
 from pipeline.cache import SourceUnavailable
-from pipeline.config import AREA, METRIC, load
+from pipeline.config import AREA, CRS, METRIC, load
 from pipeline.provenance import clip, share_near, stamp
 from pipeline.sources import gtfs, overture, remote
 
@@ -205,20 +205,85 @@ def parks(**opts) -> gpd.GeoDataFrame:
 
 def check_parks_against_openspace(
     park_layer: gpd.GeoDataFrame, **opts
-) -> tuple[gpd.GeoDataFrame, pd.DataFrame | None]:
-    """Raise confidence where NJDEP's parkland layer covers the OSM polygon."""
+) -> tuple[gpd.GeoDataFrame, pd.DataFrame | None, list[dict]]:
+    """Use NJDEP's parkland parcels to confirm parks, decide which are county-run, and add county parks OSM lacks."""
     try:
         got = remote.arcgis("njdep_openspace", "openspace", load("sources")["njdep_openspace"]["url"], **opts)
     except SourceUnavailable:
-        return park_layer, None
-    state = gpd.read_file(got.path).to_crs(METRIC)
-    state["geometry"] = shapely.make_valid(state.geometry.values)
-    cover = shapely.union_all(state.geometry.values)
-    metric = park_layer.to_crs(METRIC)
-    share = metric.geometry.intersection(cover).area / metric.area
-    park_layer = park_layer.copy()
-    park_layer.loc[share > 0.6, "confidence"] = "high"
-    return park_layer, pd.DataFrame({"name": park_layer["name"], "share_in_njdep": share.round(2)})
+        return park_layer, None, []
+    parcels = gpd.read_file(got.path).to_crs(METRIC)
+    parcels["geometry"] = shapely.make_valid(parcels.geometry.values)
+    county = parcels[(parcels["MANAGETYPE"] == "County") & parcels["FEE_SIMPLE_NAME"].notna()]
+    county = county[~county["FEE_SIMPLE_NAME"].str.contains("Cemetery|Golf|Open Space")]
+    county = county.dissolve("FEE_SIMPLE_NAME")
+    cover, county_cover = parcels.union_all(), county.union_all()
+
+    out, metric = park_layer.copy(), park_layer.to_crs(METRIC).geometry
+    share = metric.intersection(cover).area / metric.area
+    county_share = metric.intersection(county_cover).area / metric.area
+    out.loc[share > 0.6, "confidence"] = "high"
+    by_state = county_share > 0.5
+    # The state's parcel records outrank a name on a list.
+    conflict = out["county_park"] & (share > 0.6) & ~by_state
+    issues = [
+        {
+            "corridor": name,
+            "issue": "listed as a county park",
+            "detail": "but NJDEP records another manager, so it is drawn as a local park",
+        }
+        for name in out.loc[conflict, "name"]
+    ]
+    out.loc[conflict, "county_park"] = False
+    out.loc[conflict, "notes"] = "Listed as a county park, but NJDEP records another manager"
+    out.loc[by_state & ~out["county_park"], "notes"] = "County-run according to NJDEP"
+    out["county_park"] |= by_state
+    for i in out.index[by_state & (out["name"] == "")]:
+        out.loc[i, "name"] = county.geometry.intersection(metric[i]).area.idxmax()
+        out.loc[i, "notes"] = "County-run according to NJDEP, which also supplies the name"
+
+    # What is left of each county park after OSM's polygons, without parcel-edge slivers.
+    left = county.geometry.difference(metric.union_all().buffer(5)).buffer(-12).buffer(12)
+    left = left[left.area > 10_000]
+    extra = gpd.GeoDataFrame({"name": left.index}, geometry=left.values, crs=METRIC).to_crs(CRS)
+    extra = stamp(
+        clip(extra),
+        "parks",
+        source="NJDEP State, Local and Nonprofit Open Space",
+        source_url=got.meta["url"],
+        retrieved_at=got.retrieved_at,
+        notes="County parkland parcels that OpenStreetMap does not map as a park",
+    )
+    extra["county_park"] = True
+    joined = pd.concat([out, extra], ignore_index=True)
+    joined["feature_id"] = [f"parks-{i:05d}" for i in range(len(joined))]
+    table = pd.DataFrame(
+        {"name": out["name"], "share_in_njdep": share.round(2), "share_county_run": county_share.round(2)}
+    )
+    return joined, table, issues
+
+
+def check_towns_against_tiger(
+    town_layer: gpd.GeoDataFrame, **opts
+) -> tuple[gpd.GeoDataFrame, pd.DataFrame | None]:
+    """Compare OSM town areas with Census county subdivisions."""
+    try:
+        census = remote.tiger_frame(remote.tiger("cousub", **opts))
+    except SourceUnavailable:
+        return town_layer, None
+    census = clip(census[["NAMELSAD", "NAME", "geometry"]]).to_crs(METRIC)
+    out, rows = town_layer.copy(), []
+    for i, town in town_layer.to_crs(METRIC).iterrows():
+        same = census[census["NAME"] == town["name"]]
+        overlap = 0.0
+        if len(same):
+            other = same.union_all()
+            overlap = town.geometry.intersection(other).area / town.geometry.union(other).area
+        rows.append({"name": town["name"], "overlap": round(overlap, 3)})
+        if overlap > 0.95:
+            out.loc[i, "confidence"] = "high"
+        else:
+            out.loc[i, "notes"] = f"Overlap with the Census boundary is only {overlap:.0%}"
+    return out, pd.DataFrame(rows)
 
 
 def rail(seg: gpd.GeoDataFrame, got, **opts) -> gpd.GeoDataFrame:

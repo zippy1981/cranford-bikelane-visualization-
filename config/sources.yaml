@@ -77,6 +77,13 @@ njgis_basemap:
   license_url: https://www.nj.gov/njgin/edata/maps/
   attribution: NJ Office of Information Technology, Office of GIS
   decision: add
+ss4a:
+  title: Union County Safe Streets for All Action Plan, Appendix H (focus corridors)
+  url: https://ucnj.org/safe-streets/action-plan/
+  license: County public document; facts (road, mileposts, cost) quoted
+  license_url: https://ucnj.org/safe-streets/action-plan/
+  attribution: Union County, NJ
+  decision: add
 survey:
   title: Cranford resident bike lane survey (aggregate counts)
   url: ''

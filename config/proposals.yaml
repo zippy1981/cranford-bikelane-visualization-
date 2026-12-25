@@ -27,8 +27,11 @@ rail_trails:
     osm_ways: [w95296076, w414886991, w414886992, w414837150, w95776541, w414862512]
     notes: >-
       Approximate. The OSM ways are unnamed; they were matched to the SIRT corridor by alignment from Cranford
-      Junction toward Linden and need confirming. Replace with official geometry when available.
-    source_ref: https://unioncountyconnects.org/
+      Junction toward Linden, and one is tagged as former B&O, the SIRT's parent railroad. Roselle Borough received a
+      $1.25 million state grant in 2024 to turn its part into a bikeway, with first work planned between Chestnut St
+      and St. George Ave. The council later voted down the design contract. Replace with official geometry when
+      available.
+    source_ref: https://www.tapinto.net/towns/roselle/articles/roselle-council-approves-uez-application-co-op-purchasing-of-police-vehicle-with-cranford
     continues: toward Linden and Staten Island
 
 wadsworth_path:
@@ -40,8 +43,10 @@ wadsworth_path:
     the sign, so both ends are marked as candidates.
 
 # The brief lists a Second Ave bike lane in Roselle Park, but Roselle Park has no Second Ave in OpenStreetMap or
-# the National Address Database. Second Ave is in Roselle (beside Warinanco Park) and in Garwood. Set `town` to the
+# the National Address Database. Second Ave is in Roselle (near Warinanco Park) and in Garwood. Set `town` to the
 # right one, and `confirmed: true`, to draw it. Until then nothing is drawn.
+# Roselle Park does have an unnamed 767 m paved bike path beside the railway, from about Chestnut St to Galloping
+# Hill Rd (OSM way 886560812). It is already on the map as an existing path and may be the one meant.
 second_ave_lane:
   name: Second Ave bike lane
   confirmed: false
@@ -49,18 +54,41 @@ second_ave_lane:
   osm_names: [2nd Avenue, East 2nd Avenue, West 2nd Avenue]
   notes: Location confirmed by the project owner. Where the lane starts and stops is unverified.
 
-# Corridors in the Union County Safe Streets for All plan.
+# Listed by the brief as existing places to ride. OpenStreetMap has the road but no bike tags on it.
+park_loops:
+  - name: Warinanco Park roadway
+    kind: Park loop road
+    osm_names: [Warinanco Park Roadway, Warinanco Park Road]
+    notes: >-
+      Listed as an existing facility in the project brief. OpenStreetMap shows the loop road but no bike lane or
+      path on it, so what is marked on the ground needs checking.
+
+# The county's 20 focus corridors, copied from Appendix H (cost summary, sheets 1 and 2). `sri` is NJDOT's route id,
+# so the limits can be measured along the state's own route line. Springfield Ave (CR 615) is not on the list.
 ss4a:
-  source: Union County Safe Streets and Roads for All Action Plan, Appendix H
+  source: Union County Safe Streets for All Action Plan, Appendix H; route line from NJDOT
   source_url: https://ucnj.org/safe-streets/wp-content/uploads/sites/49/2026/05/UC-SS4A_Appendix-H_Cost-Summary.pdf
   corridors:
-    - {name: South Ave, route: CR 610, osm_names: [South Avenue East, South Avenue West], town: Cranford, corroborated: true}
-    - {name: Michigan Ave, route: CR 617, osm_names: [Michigan Avenue, North Michigan Avenue], corroborated: true}
-    - {name: Kenilworth Blvd, route: CR 509, osm_names: [Kenilworth Boulevard], corroborated: true}
-    - {name: Springfield Ave, route: CR 615, osm_names: [Springfield Avenue], town: Cranford, corroborated: false}
-  corroboration:
-    source: TAPinto Westfield, "Union County's New Action Plan Aims to Make Streets Safer for All"
-    source_url: https://www.tapinto.net/towns/westfield/sections/union-county-news/articles/union-county-s-new-action-plan-aims-to-make-streets-safer-for-all
+    - {rank: 1, name: 'South Broad St', route: CR 623, sri: '20000623__', from_mp: 0, to_mp: 1.01, towns: [Elizabeth], cost: 4900000}
+    - {rank: 2, name: 'Kenilworth Blvd and Galloping Hill Rd', route: CR 509, sri: '00000509__', from_mp: 9.98, to_mp: 12.37, towns: [Cranford, Kenilworth, Union], cost: 4900000}
+    - {rank: 3, name: 'Morris Ave', route: CR 629, sri: '20000629__', from_mp: 0, to_mp: 0.74, towns: [Elizabeth, Union], cost: 2100000}
+    - {rank: 4, name: 'West Milton Ave', route: CR 648, sri: '20000648__', from_mp: 0.12, to_mp: 0.82, towns: [Rahway], cost: 2000000}
+    - {rank: 5, name: 'Faitoute Ave and Michigan Ave', route: CR 617, sri: '20000617__', from_mp: 4.85, to_mp: 7.14, towns: [Kenilworth, Roselle Park], cost: 2500000}
+    - {rank: 6, name: 'Salem Rd and Liberty Ave', route: CR 509, sri: '00000509__', from_mp: 13.97, to_mp: 14.65, towns: [Hillside, Union], cost: 3400000}
+    - {rank: 7, name: 'North Martine Ave and Park Ave', route: CR 655, sri: '20000655__', from_mp: 3.42, to_mp: 4.68, towns: [Fanwood, Scotch Plains], cost: 4000000}
+    - {rank: 8, name: 'South Ave', route: CR 610, sri: '20000610__', from_mp: 5, to_mp: 6.29, towns: [Cranford], cost: 4500000}
+    - {rank: 9, name: 'Locust St', route: CR 619, sri: '20000619__', from_mp: 1.93, to_mp: 2.9, towns: [Roselle, Roselle Park], cost: 1800000}
+    - {rank: 10, name: 'Jersey Ave and West Jersey St', route: CR 612, sri: '20000612__', from_mp: 2.18, to_mp: 3.06, towns: [Elizabeth], cost: 2000000}
+    - {rank: 11, name: 'Magie Ave', route: CR 618, sri: '20000618__', from_mp: 1.19, to_mp: 1.9, towns: [Elizabeth, Union], cost: 2800000}
+    - {rank: 12, name: 'Pearl St', route: CR 614, sri: '20000614__', from_mp: 0.17, to_mp: 0.92, towns: [Elizabeth], cost: 3000000}
+    - {rank: 13, name: 'Park Ave', route: CR 531, sri: '00000531__', from_mp: 6.94, to_mp: 8.41, towns: [Plainfield], cost: 2200000}
+    - {rank: 14, name: 'North Wood Ave', route: CR 617, sri: '20000617__', from_mp: 1.43, to_mp: 2.87, towns: [Linden, Roselle], cost: 8400000}
+    - {rank: 15, name: 'Raritan Rd', route: CR 607, sri: '20000607__', from_mp: 2.64, to_mp: 4.4, towns: [Cranford, Clark, Linden], cost: 3200000}
+    - {rank: 16, name: '7th St', route: CR 601, sri: '20000601__', from_mp: 1.48, to_mp: 2.36, towns: [Plainfield], cost: 3200000}
+    - {rank: 17, name: 'Central Ave, Brant Ave, Westfield Ave and West Grand Ave', route: CR 613, sri: '20000613__', from_mp: 3.77, to_mp: 6.66, towns: [Clark, Rahway], cost: 7700000}
+    - {rank: 18, name: '1st Ave and West Grand St', route: CR 610, sri: '20000610__', from_mp: 7.4, to_mp: 9.7, towns: [Roselle, Elizabeth], cost: 6200000}
+    - {rank: 19, name: 'East Front St', route: CR 620, sri: '20000620__', from_mp: 1.89, to_mp: 2.78, towns: [Plainfield, Scotch Plains], cost: 1400000}
+    - {rank: 20, name: 'Lake Ave', route: CR 655, sri: '20000655__', from_mp: 0, to_mp: 0.67, towns: [Clark, Scotch Plains], cost: 3600000}
 
 # What visitors can vote and comment on. `layer`/`feature` link a card to the map.
 votable:

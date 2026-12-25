@@ -91,13 +91,19 @@ window.dashExtensions = Object.assign({}, window.dashExtensions, {
         add("Jurisdiction", `${p.owner === "county" ? "County road" : p.owner === "town" ? "Town road" : p.owner}, ${p.owner_status}`);
       }
       add("Route", p.route);
+      add("County focus corridor", p.focus_corridor);
       add("Type", p.kind);
       add("Status", p.status);
       add("Address", p.address);
       add("Town", p.town);
       add("Date", p.date);
       add("Location", p.location);
-      add("Second source", p.second_source);
+      const second = safeUrl(p.second_source);
+      if (second) rows.push(`<dt>Second source</dt><dd><a href="${second}" target="_blank" rel="noopener">News report</a></dd>`);
+      add("Mileposts", p.mileposts);
+      add("Towns", p.towns);
+      add("County rank", p.rank && `${p.rank} of 20 focus corridors`);
+      add("Cost estimate", p.cost_estimate && `$${(p.cost_estimate / 1e6).toFixed(1)} million`);
       add("Length", p.length_km && `${p.length_km} km`);
       add("Confidence", p.confidence);
       const url = safeUrl(p.source_url);

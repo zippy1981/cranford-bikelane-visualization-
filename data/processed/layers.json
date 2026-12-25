@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-25T02:21:33Z",
+ "built_at": "2026-12-25T04:33:06Z",
  "bounds": [
   -74.385,
   40.6,
@@ -15,14 +15,16 @@
    "id": "parks",
    "title": "Parks",
    "group": "base",
-   "features": 167,
+   "features": 185,
    "sources": [
+    "NJDEP State, Local and Nonprofit Open Space",
     "OpenStreetMap via Overture land use"
    ],
-   "source_url": "https://www.openstreetmap.org/way/440553862",
-   "retrieved_at": "2026-12-25T02:08:52Z",
+   "source_url": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/1",
+   "retrieved_at": "2026-12-25T04:03:17Z",
    "confidence": {
-    "medium": 167
+    "high": 127,
+    "medium": 58
    }
   },
   {
@@ -36,7 +38,8 @@
    "source_url": "https://www.openstreetmap.org/relation/170513",
    "retrieved_at": "2026-12-25T02:09:01Z",
    "confidence": {
-    "medium": 29
+    "high": 24,
+    "medium": 5
    }
   },
   {
@@ -50,7 +53,8 @@
    "source_url": "s3://overturemaps-us-west-2/release/2026-12-16.0/theme=transportation/type=segment",
    "retrieved_at": "2026-12-25T02:08:48Z",
    "confidence": {
-    "medium": 4898
+    "high": 4303,
+    "medium": 595
    }
   },
   {
@@ -79,22 +83,24 @@
    "source_url": "https://www.openstreetmap.org/copyright",
    "retrieved_at": "2026-12-25T02:08:48Z",
    "confidence": {
-    "low": 7,
-    "medium": 4
+    "high": 11
    }
   },
   {
    "id": "bike_facilities",
    "title": "Existing bike paths and lanes",
    "group": "bike",
-   "features": 69,
+   "features": 71,
    "sources": [
-    "OpenStreetMap via Overture segments"
+    "OpenStreetMap via Overpass",
+    "OpenStreetMap via Overture segments",
+    "Project brief; street line from OpenStreetMap via Overture segments"
    ],
    "source_url": "https://www.openstreetmap.org/way/1098651458",
-   "retrieved_at": "2026-12-25T02:08:48Z",
+   "retrieved_at": "2026-12-25T04:16:16Z",
    "confidence": {
-    "medium": 69
+    "medium": 70,
+    "low": 1
    }
   },
   {
@@ -158,23 +164,29 @@
    "id": "ss4a_corridors",
    "title": "County Safe Streets corridors",
    "group": "bike",
-   "features": 4,
+   "features": 17,
    "sources": [
-    "Union County Safe Streets and Roads for All Action Plan, Appendix H"
+    "Union County Safe Streets for All Action Plan, Appendix H; route line from NJDOT"
    ],
    "source_url": "https://ucnj.org/safe-streets/wp-content/uploads/sites/49/2026/05/UC-SS4A_Appendix-H_Cost-Summary.pdf",
-   "retrieved_at": "2026-12-25T02:08:48Z",
+   "retrieved_at": "2026-12-25T04:03:26Z",
    "confidence": {
-    "medium": 3,
-    "low": 1
+    "high": 17
    }
   },
   {
    "id": "cyclist_fatalities",
    "title": "Cyclist fatalities",
    "group": "safety",
-   "features": 0,
-   "empty_reason": "No point is shown until a second source confirms it (config/fatality_checks.yaml)."
+   "features": 3,
+   "sources": [
+    "NHTSA FARS"
+   ],
+   "source_url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2018/National/FARS2018NationalCSV.zip",
+   "retrieved_at": "2026-12-25T04:03:37Z",
+   "confidence": {
+    "medium": 3
+   }
   },
   {
    "id": "road_condition",
@@ -192,7 +204,7 @@
     "NJ Transit bus GTFS"
    ],
    "source_url": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-new-jersey-new-jersey-transit-nj-transit-gtfs-508.zip?alt=media",
-   "retrieved_at": "2026-12-25T02:09:09Z",
+   "retrieved_at": "2026-12-25T04:32:43Z",
    "confidence": {
     "medium": 15
    }
@@ -206,7 +218,7 @@
     "NJ Transit rail GTFS"
    ],
    "source_url": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-new-jersey-new-jersey-transit-nj-transit-gtfs-509.zip?alt=media",
-   "retrieved_at": "2026-12-25T02:09:10Z",
+   "retrieved_at": "2026-12-25T04:32:44Z",
    "confidence": {
     "high": 9
    }
@@ -215,75 +227,82 @@
    "id": "poi_schools",
    "title": "Schools",
    "group": "places",
-   "features": 74,
+   "features": 79,
    "sources": [
+    "OpenStreetMap via Overpass",
     "Overture Maps places"
    ],
    "source_url": "https://docs.overturemaps.org/guides/places/",
    "retrieved_at": "2026-12-25T02:08:59Z",
    "confidence": {
-    "high": 53,
-    "medium": 21
+    "high": 60,
+    "medium": 19
    }
   },
   {
    "id": "poi_worship",
    "title": "Churches and temples",
    "group": "places",
-   "features": 149,
+   "features": 153,
    "sources": [
+    "OpenStreetMap via Overpass",
     "Overture Maps places"
    ],
    "source_url": "https://docs.overturemaps.org/guides/places/",
    "retrieved_at": "2026-12-25T02:08:59Z",
    "confidence": {
-    "high": 96,
-    "medium": 53
+    "high": 126,
+    "medium": 24,
+    "low": 3
    }
   },
   {
    "id": "poi_municipal",
    "title": "Municipal buildings",
    "group": "places",
-   "features": 37,
+   "features": 45,
    "sources": [
+    "OpenStreetMap via Overpass",
     "Overture Maps places"
    ],
    "source_url": "https://docs.overturemaps.org/guides/places/",
    "retrieved_at": "2026-12-25T02:08:59Z",
    "confidence": {
-    "high": 24,
-    "medium": 13
+    "high": 34,
+    "medium": 11
    }
   },
   {
    "id": "poi_pools",
    "title": "Pools",
    "group": "places",
-   "features": 14,
+   "features": 15,
    "sources": [
+    "OpenStreetMap via Overpass",
     "Overture Maps places"
    ],
    "source_url": "https://docs.overturemaps.org/guides/places/",
    "retrieved_at": "2026-12-25T02:08:59Z",
    "confidence": {
     "high": 8,
-    "medium": 6
+    "medium": 6,
+    "low": 1
    }
   },
   {
    "id": "poi_gas",
    "title": "Gas stations",
    "group": "places",
-   "features": 74,
+   "features": 83,
    "sources": [
+    "OpenStreetMap via Overpass",
     "Overture Maps places"
    ],
    "source_url": "https://docs.overturemaps.org/guides/places/",
    "retrieved_at": "2026-12-25T02:08:59Z",
    "confidence": {
-    "high": 41,
-    "medium": 33
+    "high": 62,
+    "medium": 21
    }
   },
   {
@@ -297,8 +316,9 @@
    "source_url": "https://docs.overturemaps.org/guides/places/",
    "retrieved_at": "2026-12-25T02:08:59Z",
    "confidence": {
-    "high": 501,
-    "medium": 373
+    "high": 726,
+    "medium": 126,
+    "low": 22
    }
   },
   {
@@ -313,7 +333,8 @@
    "retrieved_at": "2026-12-25T02:08:59Z",
    "confidence": {
     "high": 7,
-    "medium": 5
+    "medium": 4,
+    "low": 1
    }
   },
   {
@@ -327,8 +348,7 @@
    "source_url": "https://docs.overturemaps.org/guides/places/",
    "retrieved_at": "2026-12-25T02:08:59Z",
    "confidence": {
-    "high": 9,
-    "medium": 3
+    "high": 12
    }
   },
   {
@@ -342,8 +362,7 @@
    "source_url": "https://docs.overturemaps.org/guides/places/",
    "retrieved_at": "2026-12-25T02:08:59Z",
    "confidence": {
-    "high": 4,
-    "medium": 1
+    "high": 5
    }
   },
   {

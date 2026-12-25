@@ -2,10 +2,12 @@
 
 import json
 
+import geopandas as gpd
 import pytest
+import shapely
 
 from pipeline import validate
-from pipeline.config import PROCESSED, load
+from pipeline.config import BOUNDS, CRS, METRIC, PROCESSED, load
 from pipeline.provenance import LAYER_INFO, read
 
 # From the project brief: requests out of 32 responses.
@@ -73,3 +75,36 @@ def test_fatalities_never_name_anyone_and_need_a_second_source():
     assert set(layer["name"]) <= {"Cyclist killed"}
     if len(layer):
         assert (layer["second_source"].fillna("") != "").all()
+        # An article nobody has opened yet cannot make a point high confidence.
+        checks = load("fatality_checks")
+        for r in layer.itertuples():
+            assert r.confidence == ("high" if checks[r.case_id]["read"] else "medium")
+
+
+def test_county_corridors_match_their_mileposts():
+    """Length on the map should equal the milepost span, except where the map edge cuts a corridor."""
+    layer = read("ss4a_corridors").to_crs(METRIC)
+    frame = gpd.GeoSeries([shapely.box(*BOUNDS)], crs=CRS).to_crs(METRIC).iloc[0].buffer(-50)
+    whole = layer[layer.within(frame)]
+    assert len(layer) >= 15 and len(whole) >= 10
+    for r in whole.itertuples():
+        start, end = (float(x) for x in r.mileposts.split(" to "))
+        assert abs(r.geometry.length / 1609.344 - (end - start)) < 0.05, r.name
+
+
+def test_road_owners_and_focus_corridors():
+    routes = read("survey_routes").set_index("name")
+    county = {
+        "Springfield Ave": "CR 615",
+        "Walnut Ave": "CR 632",
+        "Centennial Ave": "CR 615",
+        "South Ave": "CR 610",
+    }
+    assert dict(routes.loc[routes["owner"] == "county", "route"]) == county
+    assert (routes["owner_status"] == "confirmed").all()
+    assert list(routes.index[routes["focus_corridor"] != ""]) == ["South Ave"]
+
+
+def test_warinanco_park_is_listed_as_an_existing_facility():
+    existing = read("bike_facilities").set_index("name")
+    assert existing.loc["Warinanco Park roadway", "confidence"] == "low"

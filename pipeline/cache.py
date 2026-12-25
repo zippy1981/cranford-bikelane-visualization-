@@ -1,6 +1,6 @@
 """Download cache: every raw file is stored with a timestamp, the query that produced it and a checksum.
 
-Layout: data/raw/<source>/<name>/<UTC timestamp>.<ext> plus a .json sidecar. Reruns reuse the newest file, so
+Layout: data/raw/<source>/<name>/<UTC timestamp>.<ext> plus a .meta.json sidecar. Reruns reuse the newest file, so
 the pipeline works offline once data is cached. A failed refresh falls back to the newest cached copy, and
 the substitution is written to data/processed/fetch_log.json where the app and reports can show it.
 """
@@ -55,11 +55,14 @@ def _log(key: str, entry: dict) -> None:
         log = read_log()
         log[key] = entry
         FETCH_LOG.parent.mkdir(parents=True, exist_ok=True)
-        FETCH_LOG.write_text(json.dumps(dict(sorted(log.items())), indent=1) + "\n")
+        # Swap the file in whole: other threads read it without taking the lock.
+        partial = FETCH_LOG.with_suffix(".part")
+        partial.write_text(json.dumps(dict(sorted(log.items())), indent=1) + "\n")
+        partial.replace(FETCH_LOG)
 
 
 def newest(source: str, name: str) -> Cached | None:
-    sidecars = sorted((RAW / source / name).glob("*.json"))
+    sidecars = sorted((RAW / source / name).glob("*.meta.json"))
     if not sidecars:
         return None
     meta = json.loads(sidecars[-1].read_text())
@@ -140,7 +143,7 @@ def _store(source, name, ext, url, query, data: bytes, extra: dict, have: Cached
         "sha256": digest,
         **extra,
     }
-    (folder / f"{Path(file).stem}.json").write_text(json.dumps(meta, indent=1))
+    (folder / f"{Path(file).stem}.meta.json").write_text(json.dumps(meta, indent=1))
     _log(f"{source}/{name}", _ok(meta))
     return Cached(folder / file, meta)
 

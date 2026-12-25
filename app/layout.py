@@ -169,6 +169,9 @@ def the_map() -> html.Div:
             dl.TileLayer(
                 url=f"/basemap/{k}/{{z}}/{{x}}/{{y}}",
                 attribution=basemap.ATTRIBUTION,
+                # 512 px tiles from one zoom level up, so NJGIS labels keep the size they were drawn at.
+                tileSize=512,
+                zoomOffset=-1,
                 maxZoom=19,
                 minZoom=12,
                 opacity=0.55 if k == "color" else 1,
