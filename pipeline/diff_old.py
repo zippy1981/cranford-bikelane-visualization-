@@ -121,4 +121,5 @@ def run() -> str:
             f"| {r.old_name} | {r.old_kind} | {r.result} | {getattr(r, 'new_layer', '')} | {getattr(r, 'distance_m', '')} |"
         )
     (DOCS / "old_map_diff.md").write_text("\n".join(lines) + "\n")
-    return f"Old map comparison: {dict(counts)}. See docs/old_map_diff.md"
+    summary = ", ".join(f"{n} {k}" for k, n in counts.items())
+    return f"Old map comparison: {summary}. See docs/old_map_diff.md"
